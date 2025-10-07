@@ -536,16 +536,26 @@ class EventStudyAnalysis:
 
         return sector_results
 
-    def create_visualizations(self, sector_results):
-        """Create comprehensive visualizations for event study results."""
+    def create_visualizations(
+        self,
+        sector_results,
+        title_suffix: str = "Combined",
+        outfile: str = "reports/figures/event_study_analysis.png",
+    ):
+        """Create comprehensive visualizations for event study results with improved readability."""
         print("\n=== CREATING VISUALIZATIONS ===")
 
-        # Set up the plotting style
-        plt.style.use("seaborn-v0_8")
-        fig, axes = plt.subplots(2, 2, figsize=(15, 12))
+        # Improved styling
+        try:
+            import seaborn as _sns
+
+            _sns.set_theme(style="whitegrid")
+        except Exception:
+            plt.style.use("default")
+        fig, axes = plt.subplots(2, 2, figsize=(12, 10))
         fig.suptitle(
-            "Event Study Analysis: Market Reactions to Climate Events",
-            fontsize=16,
+            f"Event Study Analysis ({title_suffix})",
+            fontsize=14,
             fontweight="bold",
         )
 
@@ -558,7 +568,8 @@ class EventStudyAnalysis:
                 daily_stats["abnormal_return_mean"],
                 marker="o",
                 label=f"{symbol}",
-                linewidth=2,
+                linewidth=2.5,
+                markersize=4,
             )
             ax1.fill_between(
                 daily_stats["relative_day"],
@@ -566,7 +577,7 @@ class EventStudyAnalysis:
                 - daily_stats["abnormal_return_std"],
                 daily_stats["abnormal_return_mean"]
                 + daily_stats["abnormal_return_std"],
-                alpha=0.3,
+                alpha=0.15,
             )
 
         ax1.axhline(y=0, color="black", linestyle="--", alpha=0.5)
@@ -574,7 +585,7 @@ class EventStudyAnalysis:
         ax1.set_xlabel("Days Relative to Event")
         ax1.set_ylabel("Abnormal Return")
         ax1.set_title("Abnormal Returns by Sector")
-        ax1.legend()
+        ax1.legend(loc="upper left", bbox_to_anchor=(1.02, 1.0))
         ax1.grid(True, alpha=0.3)
 
         # 2. Cumulative Abnormal Returns
@@ -586,7 +597,8 @@ class EventStudyAnalysis:
                 daily_stats["cumulative_abnormal_return"],
                 marker="s",
                 label=f"{symbol}",
-                linewidth=2,
+                linewidth=2.5,
+                markersize=4,
             )
 
         ax2.axhline(y=0, color="black", linestyle="--", alpha=0.5)
@@ -594,7 +606,7 @@ class EventStudyAnalysis:
         ax2.set_xlabel("Days Relative to Event")
         ax2.set_ylabel("Cumulative Abnormal Return")
         ax2.set_title("Cumulative Abnormal Returns")
-        ax2.legend()
+        ax2.legend(loc="upper left", bbox_to_anchor=(1.02, 1.0))
         ax2.grid(True, alpha=0.3)
 
         # 3. Event Day Abnormal Returns by Sector
@@ -616,7 +628,7 @@ class EventStudyAnalysis:
             event_df = pd.DataFrame(event_day_data)
             colors = ["red" if p < 0.05 else "blue" for p in event_df["p_value"]]
             bars = ax3.bar(
-                event_df["sector"], event_df["abnormal_return"], color=colors, alpha=0.7
+                event_df["sector"], event_df["abnormal_return"], color=colors, alpha=0.8
             )
             ax3.axhline(y=0, color="black", linestyle="-", alpha=0.5)
             ax3.set_xlabel("Sector")
@@ -657,8 +669,8 @@ class EventStudyAnalysis:
                     day_0_ar["severity_score"],
                     day_0_ar["abnormal_return"],
                     label=f"{symbol}",
-                    alpha=0.7,
-                    s=60,
+                    alpha=0.4,
+                    s=20,
                 )
 
         ax4.axhline(y=0, color="black", linestyle="--", alpha=0.5)
@@ -669,12 +681,10 @@ class EventStudyAnalysis:
         ax4.grid(True, alpha=0.3)
 
         plt.tight_layout()
-        plt.savefig(
-            "reports/figures/event_study_analysis.png", dpi=300, bbox_inches="tight"
-        )
+        plt.savefig(outfile, dpi=300, bbox_inches="tight")
         plt.show()
 
-        print("✓ Visualizations saved to reports/figures/event_study_analysis.png")
+        print(f"✓ Visualizations saved to {outfile}")
 
     def generate_report(self, sector_results):
         """Generate comprehensive event study report."""
@@ -793,8 +803,13 @@ class EventStudyAnalysis:
             print("❌ No valid results found. Check data quality.")
             return None
 
-        # Create visualizations
-        self.create_visualizations(sector_results)
+        # Create visualizations for combined
+        os.makedirs("reports/figures", exist_ok=True)
+        self.create_visualizations(
+            sector_results,
+            title_suffix="US+EU Combined",
+            outfile="reports/figures/event_study_analysis_combined.png",
+        )
 
         # Generate report
         report = self.generate_report(sector_results)
@@ -838,7 +853,7 @@ class EventStudyAnalysis:
         print("\n🎉 EVENT STUDY ANALYSIS COMPLETED!")
         print("=" * 50)
         print("📊 Results saved to:")
-        print("  - reports/figures/event_study_analysis.png")
+        print("  - reports/figures/event_study_analysis_combined.png")
         print("  - reports/event_study_report.md")
         print("\n📈 Key findings:")
 
@@ -852,7 +867,54 @@ class EventStudyAnalysis:
                 direction = "negative" if ar < 0 else "positive"
                 print(f"  - {symbol}: {direction} {ar:.4f} ({significance})")
 
+        # Additionally generate separate US-only and EU-only visualizations
+        try:
+            # US-only
+            us_runner = EventStudyAnalysis(
+                estimation_window=self.estimation_window,
+                event_window=self.event_window,
+                market_index=self.market_index,
+                symbols=[
+                    s
+                    for s in ["XLE", "SPY", "QQQ"]
+                    if s in self.market_data["symbol"].unique()
+                ],
+            )
+            us_runner.run_visual_only()
+
+            # EU-only
+            eu_runner = EventStudyAnalysis(
+                estimation_window=self.estimation_window,
+                event_window=self.event_window,
+                market_index=self.market_index,
+                symbols=[
+                    s
+                    for s in ["EZU", "VGK"]
+                    if s in self.market_data["symbol"].unique()
+                ],
+            )
+            eu_runner.run_visual_only(eu_mode=True)
+        except Exception as e:
+            print(f"⚠ Could not generate separate US/EU visualizations: {e}")
+
         return sector_results
+
+    def run_visual_only(self, eu_mode: bool = False):
+        # Load and prepare
+        self.load_data()
+        self.prepare_market_data()
+        # Analyze
+        results = self.analyze_sector_differences()
+        if not results:
+            return
+        # Visualize only
+        suffix = "EU-only" if eu_mode else "US-only"
+        outfile = (
+            "reports/figures/event_study_analysis_eu.png"
+            if eu_mode
+            else "reports/figures/event_study_analysis_us.png"
+        )
+        self.create_visualizations(results, title_suffix=suffix, outfile=outfile)
 
 
 def main():
@@ -879,9 +941,11 @@ def main():
     )
     parser.add_argument(
         "--event-window",
-        type=str,
-        default="-5,5",
-        help="Event window start,end in days (default -5,5)",
+        nargs=2,
+        type=int,
+        metavar=("START", "END"),
+        default=[-5, 5],
+        help="Event window start and end in days (default -5 5)",
     )
     parser.add_argument(
         "--estimation-window",
@@ -892,8 +956,7 @@ def main():
     )
     args = parser.parse_args()
 
-    ew_tokens = [t.strip() for t in args.event_window.split(",")]
-    event_window = (int(ew_tokens[0]), int(ew_tokens[1]))
+    event_window = (int(args.event_window[0]), int(args.event_window[1]))
     symbols = [s.strip() for s in args.symbols.split(",") if s.strip()]
 
     # Initialize event study

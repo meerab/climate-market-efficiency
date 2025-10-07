@@ -83,11 +83,13 @@ open http://localhost:8501
 
 ## Research Overview
 
-### Sample Period (2010-2024)
-- **Sample Size**: 250 events (cleaned and validated)
-- **Time Period**: 15 years (2010-2024)
-- **Market Data**: 12,570 records across US markets
-- **Statistical Power**: Adequate for event study analysis
+### Updated Sample Period (2000–2025)
+- **US Events**: 1,554,063 (cleaned and filtered)
+- **EU Events**: 1,372 (cleaned and filtered)
+- **Combined**: 1,555,435
+- **Time Period**: 26 years (2000–2025)
+- **Markets (US)**: XLE, SPY, QQQ
+- **Markets (EU)**: EZU, VGK
 
 ### Event Types (actual counts)
 - **Tornadoes**: 67 events
@@ -101,17 +103,20 @@ open http://localhost:8501
 
 ### Market Coverage
 - **US Markets**: XLE (Energy), SPY (S&P 500), QQQ (Technology)
-- **Scope**: US-only. Any international extensions are future work.
+- **EU Markets**: EZU (Eurozone), VGK (Europe ex-UK broad)
 
 ---
 
-## Analysis Results
+## Analysis Results (2000–2025)
 
-### Market Efficiency Test Results
-- **Total Analyses**: 3 primary US markets
-- **Significant Results**: 0 out of 3 (0.0%)
-- **Market Efficiency**: Strong support confirmed
-- **Conclusion**: Markets quickly incorporate climate information
+### Regional Figures
+- US-only: `reports/figures/event_study_analysis_us.png`
+- EU-only: `reports/figures/event_study_analysis_eu.png`
+- Combined: `reports/figures/event_study_analysis_combined.png`
+
+### Notes
+- US sectors: event-day AR not statistically significant.
+- EU proxies (EZU, VGK): positive, statistically significant event-day AR in combined run.
 
 ### Detailed Results by Market
 

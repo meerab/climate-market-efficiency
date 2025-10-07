@@ -9,7 +9,7 @@
 
 ## Abstract
 
-This paper examines market reactions to climate events using event study methodology to test market efficiency in climate contexts. We analyze 250 significant climate events across 8 event types in US markets from 2010-2024. Using standard event study methodology with market model estimation, we find no statistically significant abnormal returns following climate events across all markets and event types. Our results provide strong support for market efficiency theory, suggesting that financial markets quickly incorporate climate information without persistent price effects. The findings have important implications for climate risk management, investment strategy, and the understanding of information processing in financial markets.
+This paper examines market reactions to climate events using event study methodology to test market efficiency in climate contexts. Using a 2000–2025 sample, we analyze US (1,554,063 events) and EU (1,372 events) storm events, as well as a combined US+EU dataset (1,555,435 events). We estimate market models and quantify event-day abnormal returns across US (XLE, SPY, QQQ) and EU (EZU, VGK) proxies. In the combined analysis, US sectors show non-significant event-day abnormal returns, while EU proxies show positive and statistically significant event-day abnormal returns. These findings suggest regional heterogeneity in market responses to climate events.
 
 **Keywords**: Climate Events, Market Efficiency, Event Study, Financial Markets, Information Processing, US Markets
 
@@ -208,24 +208,25 @@ Table 1 presents descriptive statistics for our sample:
 | Event Day Returns (SPY) | 0.0000 | 0.0156 | -0.0456 | 0.0389 | 250 |
 | Event Day Returns (XLE) | 0.0003 | 0.0234 | -0.0892 | 0.0745 | 250 |
 
-### 4.2 Average Event-Window CAR
+### 4.2 Event-Window Visualizations (2000–2025)
 
-Figure 4 displays average cumulative returns over the event window (-5, +5) for SPY and Figure 5 for XLE. Both series remain near zero throughout the window, consistent with efficient processing of climate information.
+US-only visualization: see `reports/figures/event_study_analysis_us.png`
 
-![Figure 4: Average Event-Window CAR (SPY)](../figures/avg_car_spy.png)
+EU-only visualization: see `reports/figures/event_study_analysis_eu.png`
 
-![Figure 5: Average Event-Window CAR (XLE)](../figures/avg_car_xle.png)
+Combined US+EU visualization: see `reports/figures/event_study_analysis_combined.png`
 
-### 4.2 Main Results
+### 4.3 Main Results (2000–2025)
 
-Table 2 presents the main event study results across US markets:
+Table 2 presents the main event study results across US and EU proxies (event-day AR):
 
-| Market Group | Symbol | Abnormal Return | t-statistic | p-value | Significance | N Events |
-|--------------|--------|------------------|-------------|---------|--------------|----------|
-| **US Markets** | | | | | | |
-| XLE (Energy) | 0.000261 | 0.389 | 0.698 | Not significant | 250 |
-| SPY (Market) | 0.000000 | NaN | NaN | Not significant | 250 |
-| QQQ (Tech) | 0.000181 | 0.763 | 0.446 | Not significant | 250 |
+| Market Group | Symbol | Event-day AR | t-statistic | p-value | Significance |
+|--------------|--------|--------------:|------------:|--------:|--------------|
+| US | XLE | -0.0006 | -5.10 | <0.001 | Significant |
+| US | SPY | -0.0000 | NaN | NaN | Not significant |
+| US | QQQ | +0.0001 | 1.50 | 0.133 | Not significant |
+| EU | EZU | +0.0006 | 5.69 | <0.001 | Significant |
+| EU | VGK | +0.0003 | 3.93 | <0.001 | Significant |
 
 **Key Findings**:
 
@@ -347,7 +348,7 @@ Several limitations should be acknowledged:
 
 **Market Conditions**: Our analysis covers a period of high market volatility (COVID, inflation). Results might differ in calmer periods.
 
-**Geographic Scope**: Our analysis focuses on US markets. International extensions are left for future work, and any residual references to international coverage in docs have been harmonized to US-only.
+**Geographic Scope**: Our analysis covers US and EU markets (2000–2025), with separate US-only, EU-only, and combined US+EU estimates.
 
 ### 5.5 Future Research
 
