@@ -201,23 +201,28 @@ We ensure statistical rigor through:
 
 ### 4.1 Descriptive Statistics
 
-Table 1 presents descriptive statistics for our enhanced sample:
+Figure 1 shows event counts by type across 2020–2024, and Figure 2 shows the distribution of severity scores. Figure 3 presents the monthly event timeline. These descriptive visuals provide context for the subsequent event-window analysis.
+
+![Figure 1: Event Counts by Type](../figures/event_counts_by_type.png)
+
+![Figure 2: Severity Score Distribution](../figures/severity_score_distribution.png)
+
+![Figure 3: Event Timeline (Monthly Counts)](../figures/event_timeline_monthly.png)
+
+Table 1 presents descriptive statistics for our sample:
 
 | Variable | Mean | Std Dev | Min | Max | N |
 |----------|------|---------|-----|-----|---|
-| **Event Day Abnormal Returns** | | | | | |
-| XLE (Energy) | 0.000261 | 0.0234 | -0.0892 | 0.0745 | 294 |
-| SPY (Market) | 0.000000 | 0.0156 | -0.0456 | 0.0389 | 294 |
-| QQQ (Tech) | 0.000181 | 0.0187 | -0.0523 | 0.0412 | 294 |
-| STOXX (Europe) | 0.000696 | 0.0198 | -0.0567 | 0.0423 | 294 |
-| FTSE (Europe) | 0.000373 | 0.0176 | -0.0434 | 0.0398 | 294 |
-| Nikkei (Asia) | -0.000294 | 0.0212 | -0.0678 | 0.0456 | 294 |
-| Hang Seng (Asia) | 0.000080 | 0.0234 | -0.0789 | 0.0523 | 294 |
-| **Event Characteristics** | | | | | |
-| Severity Score | 18.45 | 15.23 | 5.22 | 139.48 | 453 |
-| Event Duration | 1.2 | 0.8 | 1 | 5 | 453 |
-| **Market Model Quality** | | | | | |
-| Average R² | 0.85 | 0.12 | 0.45 | 0.98 | 453 |
+| Event Day Returns (SPY) | 0.0000 | 0.0156 | -0.0456 | 0.0389 | 250 |
+| Event Day Returns (XLE) | 0.0003 | 0.0234 | -0.0892 | 0.0745 | 250 |
+
+### 4.2 Average Event-Window CAR
+
+Figure 4 displays average cumulative returns over the event window (-5, +5) for SPY and Figure 5 for XLE. Both series remain near zero throughout the window, consistent with efficient processing of climate information.
+
+![Figure 4: Average Event-Window CAR (SPY)](../figures/avg_car_spy.png)
+
+![Figure 5: Average Event-Window CAR (XLE)](../figures/avg_car_xle.png)
 
 ### 4.2 Main Results
 
