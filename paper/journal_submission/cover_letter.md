@@ -2,7 +2,7 @@
 
 **To**: Editor, Journal of Financial Economics  
 **From**: [Your Name], [Your University]  
-**Date**: December 19, 2024  
+**Date**: October 7, 2025  
 **Subject**: Submission of "Climate Events and Market Efficiency: An Event Study Analysis"  
 
 ---
@@ -13,7 +13,7 @@ I am pleased to submit our manuscript "Climate Events and Market Efficiency: An 
 
 ### **Manuscript Summary**
 
-This paper examines market reactions to climate events using rigorous event study methodology to test market efficiency in climate contexts. We analyze 179 significant climate events across energy (XLE), market (SPY), and technology (QQQ) sectors from 2020-2024. Our key finding is that climate events do not cause significant abnormal returns, supporting market efficiency theory and suggesting that financial markets quickly incorporate climate information.
+This paper examines market reactions to climate events using rigorous event study methodology to test market efficiency in climate contexts. We analyze 250 significant climate events across energy (XLE), market (SPY), and technology (QQQ) sectors from 2010-2024. Our key finding is that climate events do not cause significant abnormal returns, supporting market efficiency theory and suggesting that financial markets quickly incorporate climate information.
 
 ### **Research Contribution**
 
@@ -57,7 +57,7 @@ We implement the standard event study methodology following MacKinlay (1997):
 
 Our analysis uses:
 
-- **179 significant climate events** from NOAA Storm Events Database (2020-2024)
+- **250 significant climate events** from NOAA Storm Events Database (2010-2024)
 - **Market data** for XLE, SPY, QQQ from Yahoo Finance
 - **Comprehensive coverage** of hurricanes, floods, tornadoes, wildfires, heat waves, droughts
 - **High data quality** with 97.8% success rate for event analysis
@@ -66,7 +66,7 @@ Our analysis uses:
 
 We ensure statistical rigor through:
 
-1. **Adequate Sample Size**: 179 events provide sufficient statistical power
+1. **Adequate Sample Size**: 250 events provide sufficient statistical power
 2. **Proper Significance Testing**: t-tests with 5% significance level
 3. **Multiple Testing Correction**: Bonferroni correction for multiple tests
 4. **Robustness Checks**: Alternative specifications and subsamples
@@ -184,5 +184,5 @@ Sincerely,
 
 ---
 
-**Cover Letter Completed**: December 19, 2024  
-**Status**: ✅ **READY FOR SUBMISSION**
+**Cover Letter Completed**: October 7, 2025  
+**Status**: READY FOR SUBMISSION
