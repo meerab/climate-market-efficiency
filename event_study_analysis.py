@@ -73,24 +73,33 @@ class EventStudyAnalysis:
         print("=== LOADING DATA FOR EVENT STUDY ===")
 
         try:
-            # Load storm events data
+            # Load storm events data (prefer combined US+EU if available)
             try:
-                self.storm_events = pd.read_csv(
-                    "data/raw/noaa_storm_events_extended.csv"
-                )
+                self.storm_events = pd.read_csv("data/raw/all_storm_events.csv")
                 print(
-                    f"✓ Loaded {len(self.storm_events)} storm events from extended dataset"
+                    f"✓ Loaded {len(self.storm_events)} storm events from combined US+EU dataset"
                 )
             except FileNotFoundError:
+                # Fall back to extended/noaa datasets
                 try:
-                    self.storm_events = pd.read_csv("data/raw/noaa_storm_events.csv")
+                    self.storm_events = pd.read_csv(
+                        "data/raw/noaa_storm_events_extended.csv"
+                    )
                     print(
-                        f"✓ Loaded {len(self.storm_events)} storm events from original dataset"
+                        f"✓ Loaded {len(self.storm_events)} storm events from extended dataset"
                     )
                 except FileNotFoundError:
-                    raise FileNotFoundError(
-                        "No storm events data found. Please ensure data files exist in data/raw/"
-                    )
+                    try:
+                        self.storm_events = pd.read_csv(
+                            "data/raw/noaa_storm_events.csv"
+                        )
+                        print(
+                            f"✓ Loaded {len(self.storm_events)} storm events from original dataset"
+                        )
+                    except FileNotFoundError:
+                        raise FileNotFoundError(
+                            "No storm events data found. Please ensure data files exist in data/raw/"
+                        )
 
             # Load market data
             try:
