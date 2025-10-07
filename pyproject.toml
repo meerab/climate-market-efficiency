@@ -1,0 +1,4 @@
+[tool.black]
+target-version = ["py39"]
+line-length = 88
+include = '\\.pyi?$'
