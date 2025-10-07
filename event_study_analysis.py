@@ -16,6 +16,7 @@ Date: December 19, 2024
 
 import os
 import warnings
+from typing import List, Optional
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -35,7 +36,13 @@ class EventStudyAnalysis:
     to examine how markets react to specific events (climate disasters).
     """
 
-    def __init__(self, estimation_window=250, event_window=(-5, 5), market_index="SPY"):
+    def __init__(
+        self,
+        estimation_window: int = 250,
+        event_window: tuple = (-5, 5),
+        market_index: str = "SPY",
+        symbols: Optional[List[str]] = None,
+    ):
         """
         Initialize Event Study Analysis.
 
@@ -51,6 +58,7 @@ class EventStudyAnalysis:
         self.estimation_window = estimation_window
         self.event_window = event_window
         self.market_index = market_index
+        self.symbols = symbols or ["XLE", "SPY", "QQQ"]
 
         # Storage for results
         self.storm_events = None
@@ -107,8 +115,8 @@ class EventStudyAnalysis:
             except Exception as e:
                 raise ValueError(f"Error processing dates: {str(e)}")
 
-            # Filter for key symbols
-            key_symbols = ["XLE", "SPY", "QQQ"]
+            # Filter for configured symbols
+            key_symbols = self.symbols
             original_count = len(self.market_data)
             self.market_data = self.market_data[
                 self.market_data["symbol"].isin(key_symbols)
@@ -147,17 +155,21 @@ class EventStudyAnalysis:
         market_pivot["date"] = pd.to_datetime(market_pivot["date"]).dt.tz_localize(None)
 
         # Calculate daily returns if not present
-        for symbol in ["XLE", "SPY", "QQQ"]:
+        for symbol in self.symbols:
             close_col = f"{symbol}_close"
             returns_col = f"{symbol}_returns"
 
             if returns_col not in market_pivot.columns:
                 market_pivot[returns_col] = market_pivot[close_col].pct_change()
 
-        # Remove rows with missing returns
-        market_pivot = market_pivot.dropna(
-            subset=["XLE_returns", "SPY_returns", "QQQ_returns"]
-        )
+        # Remove rows with missing returns for selected symbols
+        drop_subset = [
+            f"{s}_returns"
+            for s in self.symbols
+            if f"{s}_returns" in market_pivot.columns
+        ]
+        if drop_subset:
+            market_pivot = market_pivot.dropna(subset=drop_subset)
 
         print(f"✓ Prepared market data: {len(market_pivot)} trading days")
         print(f"  Columns: {market_pivot.columns.tolist()}")
@@ -450,7 +462,7 @@ class EventStudyAnalysis:
         """Compare event study results across sectors."""
         print("\n=== ANALYZING SECTOR DIFFERENCES ===")
 
-        symbols = ["XLE", "SPY", "QQQ"]
+        symbols = self.symbols
         sector_results = {}
 
         for symbol in symbols:
