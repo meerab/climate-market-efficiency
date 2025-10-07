@@ -35,7 +35,7 @@ This paper addresses a fundamental question: **Do climate events cause significa
 
 This paper makes several significant contributions to the literature:
 
-1. **Comprehensive Scope**: We analyze 250 climate events across 15 years (2010-2024) in US markets
+1. **Comprehensive Scope**: We analyze storm events across 26 years (2000–2025) in US and EU markets
 2. **Enhanced Event Types**: We examine 8 different climate event types including hurricanes, tornadoes, floods, wildfires, heat waves, droughts, wind, and hail
 3. **Market Coverage**: We test market efficiency across multiple US market sectors
 4. **Methodological Rigor**: We apply proper event study methodology with comprehensive robustness checks
@@ -101,7 +101,7 @@ We collect data from multiple sources to ensure comprehensive coverage:
 - **ESG Events Database**: ESG-related market events and regulatory changes
 - **Gradual Climate Indicators**: Temperature anomalies, sea level rise, Arctic ice loss
 - **Event Types**: 8 categories including hurricanes, tornadoes, floods, wildfires, heat waves, droughts, wind, hail
-- **Time Period**: 2010-2024 (15 years)
+- **Time Period**: 2000–2025 (26 years)
 - **Severity Scoring**: Composite severity index based on damage, casualties, and policy impact
 
 **Market Data**:
@@ -193,7 +193,7 @@ We ensure statistical rigor through:
 
 ### 4.1 Descriptive Statistics
 
-Figure 1 shows event counts by type across 2010–2024, and Figure 2 shows the distribution of severity scores. Figure 3 presents the monthly event timeline. These descriptive visuals provide context for the subsequent event-window analysis.
+Figure 1 shows event counts by type across 2000–2025, and Figure 2 shows the distribution of severity scores. Figure 3 presents the monthly event timeline. These descriptive visuals provide context for the subsequent event-window analysis.
 
 ![Figure 1: Event Counts by Type](../figures/event_counts_by_type.png)
 
@@ -342,7 +342,7 @@ Our findings have several policy implications:
 
 Several limitations should be acknowledged:
 
-**Sample Period**: Our analysis covers 2010-2024, a relatively long period that spans multiple market regimes.
+**Sample Period**: Our analysis covers 2000–2025, a long period spanning multiple market regimes.
 
 **Event Selection**: We focus on significant climate events. Smaller events might show different patterns.
 
@@ -370,7 +370,7 @@ Several avenues for future research emerge:
 
 ### 6.1 Summary of Findings
 
-This paper examines market reactions to climate events using rigorous event study methodology. Our analysis of 250 significant climate events across energy, market, and technology sectors from 2010-2024 yields several key findings:
+This paper examines market reactions to climate events using rigorous event study methodology. Our analysis across 2000–2025 yields several key findings:
 
 1. **No Significant Abnormal Returns**: All sectors show non-significant abnormal returns following climate events
 2. **Market Efficiency Supported**: Results strongly support efficient market hypothesis in climate contexts
@@ -423,7 +423,7 @@ Several directions for future research emerge:
 
 ### 6.6 Final Remarks
 
-This paper provides evidence that US financial markets efficiently incorporate climate information across diverse event types, providing support for market efficiency in climate contexts. Our analysis of 250 climate events across 2010-2024 shows that markets quickly process climate information without persistent price effects.
+This paper provides evidence that markets efficiently incorporate climate information across diverse event types. Our analysis across 2000–2025 shows that markets quickly process climate information without persistent price effects in the US, while EU proxies exhibit significant event-day effects.
 
 The absence of significant abnormal returns following climate events across the studied US markets and 8 event types suggests that markets efficiently incorporate climate information. These findings have important implications for investment strategy, risk management, and policy making in the context of climate change across different market regimes.
 

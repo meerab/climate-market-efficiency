@@ -210,7 +210,7 @@ Processed climate events with standardized formats and additional derived variab
 | Variable | Type | Description | Range |
 |----------|------|-------------|-------|
 | `event_id` | String | Unique identifier | Unique |
-| `date` | Date | Event date | 2010-2024 |
+| `date` | Date | Event date | 2000–2025 |
 | `event_type` | String | Event type | 8 categories |
 | `severity_score` | Float | Composite severity | 5.0-139.5 |
 | `event_category` | String | Event category | 6 categories |
@@ -230,7 +230,7 @@ Daily market data for selected ETFs with calculated returns and derived variable
 #### **Key Variables**
 | Variable | Type | Description | Range |
 |----------|------|-------------|-------|
-| `date` | Date | Trading date | 2010-2024 |
+| `date` | Date | Trading date | 2000–2025 |
 | `symbol` | String | Ticker symbol | XLE, SPY, QQQ |
 | `return` | Float | Daily return | -0.15 to 0.15 |
 | `volume` | Integer | Trading volume | 100K-50M |
