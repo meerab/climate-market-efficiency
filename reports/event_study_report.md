@@ -8,32 +8,49 @@
 
 ## Executive Summary
 
-This event study analyzes market reactions to 65 significant climate events.
+This event study analyzes market reactions to 19148 significant climate events.
 
 ### XLE (Energy Sector)
 
-- **Event Day Abnormal Return**: -0.0038 (-0.38%)
-- **Statistical Significance**: not significant (p = 0.1349)
+- **Event Day Abnormal Return**: -0.0002 (-0.02%)
+- **Statistical Significance**: not significant (p = 0.0521)
 - **Direction**: negative abnormal returns
-- **Valid Events**: 63
+- **Valid Events**: 14617
 
 ### SPY
 
-- **Event Day Abnormal Return**: 0.0000 (0.00%)
+- **Event Day Abnormal Return**: -0.0000 (-0.00%)
 - **Statistical Significance**: not significant (p = nan)
 - **Direction**: positive abnormal returns
-- **Valid Events**: 63
+- **Valid Events**: 14617
 
 ### QQQ
 
-- **Event Day Abnormal Return**: 0.0004 (0.04%)
-- **Statistical Significance**: not significant (p = 0.7064)
+- **Event Day Abnormal Return**: -0.0001 (-0.01%)
+- **Statistical Significance**: significant (p = 0.0132)
+- **Direction**: negative abnormal returns
+- **Valid Events**: 14617
+
+### EZU
+
+- **Event Day Abnormal Return**: 0.0003 (0.03%)
+- **Statistical Significance**: significant (p = 0.0001)
 - **Direction**: positive abnormal returns
-- **Valid Events**: 63
+- **Valid Events**: 14617
+
+### VGK
+
+- **Event Day Abnormal Return**: 0.0002 (0.02%)
+- **Statistical Significance**: significant (p = 0.0275)
+- **Direction**: positive abnormal returns
+- **Valid Events**: 14617
 
 ## Key Findings
 
-### No statistically significant results found at 5% level.
+### Statistically Significant Results:
+- **QQQ**: negative abnormal returns of -0.0001 (p = 0.0132)
+- **EZU**: positive abnormal returns of 0.0003 (p = 0.0001)
+- **VGK**: positive abnormal returns of 0.0002 (p = 0.0275)
 
 ## Methodology
 
