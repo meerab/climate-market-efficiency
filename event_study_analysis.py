@@ -14,6 +14,7 @@ Author: Research Assistant
 Date: December 19, 2024
 """
 
+import argparse
 import os
 import warnings
 from typing import List, Optional
@@ -852,11 +853,46 @@ def main():
     print("Hypothesis: Negative abnormal returns for energy sector (XLE)")
     print("=" * 60)
 
+    # CLI for symbols/market index
+    parser = argparse.ArgumentParser(description="Run climate event study analysis")
+    parser.add_argument(
+        "--symbols",
+        type=str,
+        default="XLE,SPY,QQQ",
+        help="Comma-separated symbols (e.g., XLE,SPY,QQQ or EZU,VGK)",
+    )
+    parser.add_argument(
+        "--market-index",
+        dest="market_index",
+        type=str,
+        default="SPY",
+        help="Market index symbol for market model (e.g., SPY or EZU)",
+    )
+    parser.add_argument(
+        "--event-window",
+        type=str,
+        default="-5,5",
+        help="Event window start,end in days (default -5,5)",
+    )
+    parser.add_argument(
+        "--estimation-window",
+        dest="estimation_window",
+        type=int,
+        default=250,
+        help="Estimation window length in trading days (default 250)",
+    )
+    args = parser.parse_args()
+
+    ew_tokens = [t.strip() for t in args.event_window.split(",")]
+    event_window = (int(ew_tokens[0]), int(ew_tokens[1]))
+    symbols = [s.strip() for s in args.symbols.split(",") if s.strip()]
+
     # Initialize event study
     event_study = EventStudyAnalysis(
-        estimation_window=250,  # 1 year of trading days
-        event_window=(-5, 5),  # 5 days before to 5 days after
-        market_index="SPY",  # S&P 500 as market index
+        estimation_window=args.estimation_window,
+        event_window=event_window,
+        market_index=args.market_index,
+        symbols=symbols,
     )
 
     # Run complete analysis
