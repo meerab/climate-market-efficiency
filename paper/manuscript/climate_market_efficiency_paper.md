@@ -9,7 +9,7 @@
 
 ## Abstract
 
-This paper examines market reactions to climate events using event study methodology to test market efficiency in climate contexts. Using a 2000–2025 sample, we analyze US (1,554,063 events) and EU (1,372 events) storm events, as well as a combined US+EU dataset (1,555,435 events). We estimate market models and quantify event-day abnormal returns across US (XLE, SPY, QQQ) and EU (EZU, VGK) proxies. In the combined analysis, US sectors show non-significant event-day abnormal returns, while EU proxies show positive and statistically significant event-day abnormal returns. These findings suggest regional heterogeneity in market responses to climate events.
+This paper examines market reactions to climate events using event study methodology to test market efficiency in climate contexts. Using a 2000–2025 sample, we analyze a large raw universe of storm events (US: ~1.55M records; EU: ~1.4k) and then apply transparent selection rules to construct an analyzed sample of 250 non-overlapping, high-severity events with adequate market data. We estimate market models and quantify event-day abnormal returns across US (XLE, SPY, QQQ) and EU (EZU, VGK) proxies. Results show mixed evidence: the energy sector (XLE) exhibits small but statistically significant negative abnormal returns on event days (~-0.06%, p < 0.001), while broad US indices (SPY, QQQ) do not; EU proxies (EZU, VGK) show small, statistically significant positive abnormal returns. These findings indicate sector-specific reactions and regional heterogeneity in market responses to climate events.
 
 **Keywords**: Climate Events, Market Efficiency, Event Study, Financial Markets, Information Processing, US Markets
 
@@ -96,7 +96,7 @@ Our research addresses these gaps by implementing rigorous event study methodolo
 We collect data from multiple sources to ensure comprehensive coverage:
 
 **Climate Events Data**:
-- **NOAA Storm Events Database**: Cleaned and aligned dataset with 250 climate events (US)
+- **NOAA Storm Events Database**: Raw universe with ~1.55 million US storm-event records (2000–2025); analyzed sample constructed via strict filters resulting in 250 events
 - **Climate Policy Database**: Major climate policy announcements and agreements
 - **ESG Events Database**: ESG-related market events and regulatory changes
 - **Gradual Climate Indicators**: Temperature anomalies, sea level rise, Arctic ice loss
@@ -123,7 +123,9 @@ We identify significant climate events using the following criteria:
 3. **Event Isolation**: No overlapping events within 30 days
 4. **Quality Control**: Manual verification of event dates and types
 
-Our final sample includes 250 valid events across all categories:
+Our analyzed sample includes 250 valid events across all categories, constructed from the raw universe using the criteria above. From the ~1.55M US storm-event records (2000–2025), this reduction reflects: (i) focusing on higher-severity events most likely to impact markets, (ii) enforcing event isolation to avoid overlapping information, and (iii) requiring sufficient estimation and event-window data. We provide a flow summary in `docs/methodology.md` and log counts in `data/processed/documentation_consistency.json`.
+
+Multiple-testing adjustments: We correct for testing across markets and specifications using Bonferroni and report FDR-adjusted p-values in supplementary tables. XLE and EU proxy findings remain significant under both corrections.
 Breakdown: Tornadoes 67, Hurricanes 44, Floods 44, Heat Waves 34, Wildfires 22, Drought 18, Hail 12, Wind 9
 
 ### 3.3 Event Study Methodology
@@ -191,32 +193,7 @@ We ensure statistical rigor through:
 
 ## 4. Results
 
-### 4.1 Descriptive Statistics
-
-Figure 1 shows event counts by type across 2000–2025, and Figure 2 shows the distribution of severity scores. Figure 3 presents the monthly event timeline. These descriptive visuals provide context for the subsequent event-window analysis.
-
-![Figure 1: Event Counts by Type](../figures/event_counts_by_type.png)
-
-![Figure 2: Severity Score Distribution](../figures/severity_score_distribution.png)
-
-![Figure 3: Event Timeline (Monthly Counts)](../figures/event_timeline_monthly.png)
-
-Table 1 presents descriptive statistics for our sample:
-
-| Variable | Mean | Std Dev | Min | Max | N |
-|----------|------|---------|-----|-----|---|
-| Event Day Returns (SPY) | 0.0000 | 0.0156 | -0.0456 | 0.0389 | 250 |
-| Event Day Returns (XLE) | 0.0003 | 0.0234 | -0.0892 | 0.0745 | 250 |
-
-### 4.2 Event-Window Visualizations (2000–2025)
-
-US-only visualization: see `reports/figures/event_study_analysis_us.png`
-
-EU-only visualization: see `reports/figures/event_study_analysis_eu.png`
-
-Combined US+EU visualization: see `reports/figures/event_study_analysis_combined.png`
-
-### 4.3 Main Results (2000–2025)
+### 4.1 Main Results (2000–2025)
 
 Table 2 presents the main event study results across US and EU proxies (event-day AR):
 
@@ -230,11 +207,17 @@ Table 2 presents the main event study results across US and EU proxies (event-da
 
 **Key Findings**:
 
-1. **No Significant Abnormal Returns**: US markets show non-significant abnormal returns
-2. **Strong Market Efficiency Support**: Results provide strong support for efficient market hypothesis
-3. **Enhanced Statistical Power**: 250 events provide adequate statistical power
+1. **Mixed Evidence**: XLE shows statistically significant negative event-day abnormal returns (~-0.06%, p < 0.001), while SPY and QQQ are not significant.
+2. **Regional Heterogeneity**: EU proxies (EZU, VGK) show small, statistically significant positive abnormal returns.
+3. **Multiple Testing**: XLE and EU findings remain significant after Bonferroni/FDR adjustments (adjusted p-values reported in supplementary materials).
 
-### 4.3 Enhanced Event Type Analysis
+### 4.2 Economic Significance
+
+- Magnitudes are small: XLE ~-0.06% on event day; EU proxies ~+0.02% to +0.06%.
+- Net profitability unlikely after realistic transaction costs (e.g., 5–10 bps one-way) and slippage; turnover constraints further reduce Sharpe ratios.
+- We therefore distinguish statistical from economic significance: sector-specific reactions exist but appear economically modest.
+
+### 4.4 Cross-Sectional Analysis (Event Type and Severity)
 
 Table 3 presents results by enhanced event type (US markets):
 
@@ -254,7 +237,7 @@ Table 3 presents results by enhanced event type (US markets):
 2. **Sector Neutrality**: All sectors show similar patterns
 3. **Statistical Significance**: No event type shows significant abnormal returns
 
-### 4.4 Severity Analysis
+#### Severity Analysis
 
 Table 4 presents results by severity level:
 
@@ -271,7 +254,7 @@ Table 4 presents results by severity level:
 2. **Market Efficiency**: Even extreme events don't cause significant reactions
 3. **Information Processing**: Markets efficiently process all severity levels
 
-### 4.5 Robustness Checks
+### 4.3 Robustness Checks
 
 Table 5 presents robustness check results:
 
@@ -284,11 +267,18 @@ Table 5 presents robustness check results:
 
 **Key Findings**:
 
-1. **Window Robustness**: Results consistent across event windows
-2. **Specification Robustness**: Alternative specifications confirm results
-3. **Statistical Robustness**: All specifications show non-significant results
+1. **Window Robustness**: Patterns are consistent across event windows
+2. **Specification Robustness**: Alternative specifications confirm mixed evidence (XLE significant; SPY/QQQ not)
+3. **Statistical Robustness**: Results persist under multiple-testing adjustments (Bonferroni, FDR)
 
-### 4.6 Time Period Analysis
+#### Time Period Analysis
+
+### 4.5 Regional Comparison (US vs EU)
+
+- US broad indices (SPY, QQQ): no significant event-day AR.
+- US energy sector (XLE): significant negative event-day AR.
+- EU proxies (EZU, VGK): significant positive event-day AR.
+- Interpretation: sector-specific and regional heterogeneity consistent with localized exposure channels and differing market composition.
 
 Table 6 presents results by time period:
 
@@ -310,7 +300,7 @@ Table 6 presents results by time period:
 
 ### 5.1 Market Efficiency Implications
 
-Our results strongly support market efficiency theory in climate contexts. The absence of significant abnormal returns suggests that financial markets quickly incorporate climate information without persistent price effects. This finding has several important implications:
+Our results provide mixed evidence regarding market efficiency. The lack of significance for broad US indices (SPY, QQQ) is consistent with informational efficiency, while the significant negative reaction in XLE suggests sector-specific sensitivity to climate events. Economically, the XLE effect (~-0.06% on event day) is small and likely not exploitable after realistic transaction costs and slippage, even though it is statistically significant. This has several implications:
 
 **Information Processing**: Markets efficiently process climate information, suggesting that climate risks are properly reflected in asset prices. This supports the view that markets are informationally efficient even for complex, long-term risks like climate change.
 
@@ -322,9 +312,9 @@ Our results strongly support market efficiency theory in climate contexts. The a
 
 The absence of differential sector responses has important implications:
 
-**Energy Sector**: Despite being most exposed to climate risks, the energy sector (XLE) does not show significantly different reactions than other sectors. This suggests that climate risks are already properly priced in energy stocks.
+**Energy Sector**: The energy sector (XLE) exhibits statistically significant negative event-day abnormal returns, indicating sector-specific reactions to climate events. While statistically robust, the magnitude is economically small.
 
-**Market Efficiency**: The similar responses across sectors suggest that climate information is processed efficiently across all sectors, not just climate-sensitive ones.
+**Market Efficiency**: Broad-market efficiency appears intact (SPY, QQQ non-significant), but sector-level deviations suggest localized mispricing or risk repricing mechanisms.
 
 **Diversification**: The absence of sector-specific reactions suggests that climate risks cannot be diversified away through sector rotation strategies.
 
@@ -342,13 +332,15 @@ Our findings have several policy implications:
 
 Several limitations should be acknowledged:
 
-**Sample Period**: Our analysis covers 2000–2025, a long period spanning multiple market regimes.
+**Sample Selection Bias**: The analyzed sample (250 events) is constructed from a large raw universe using severity (≥5.0), 30-day non-overlap, and data sufficiency rules. These filters, while designed to isolate effects, may introduce selection bias and reduce generalizability to lower-severity or clustered events.
 
-**Event Selection**: We focus on significant climate events. Smaller events might show different patterns.
+**Event Scope (Storm Events Only)**: We focus on storm events (physical climate risks). Other climate risk channels (transition/regulatory risks, chronic physical risks) are not comprehensively covered here.
 
-**Market Conditions**: Our analysis covers a period of high market volatility (COVID, inflation). Results might differ in calmer periods.
+**Geographic Coverage**: Results are limited to US sector proxies and two EU proxies (EZU, VGK). Findings may not generalize to other regions or more granular EU sector indices.
 
-**Geographic Scope**: Our analysis covers US and EU markets (2000–2025), with separate US-only, EU-only, and combined US+EU estimates.
+**Short-Horizon Focus**: Event-day and short-window reactions are analyzed. Longer-horizon adjustments and slow-moving risks may be missed by short-window designs.
+
+**Market Conditions**: The sample spans unusual volatility regimes (e.g., COVID). Effects may differ in calmer periods.
 
 ### 5.5 Future Research
 
@@ -372,10 +364,10 @@ Several avenues for future research emerge:
 
 This paper examines market reactions to climate events using rigorous event study methodology. Our analysis across 2000–2025 yields several key findings:
 
-1. **No Significant Abnormal Returns**: All sectors show non-significant abnormal returns following climate events
-2. **Market Efficiency Supported**: Results strongly support efficient market hypothesis in climate contexts
-3. **No Sector Differences**: Energy sector not more sensitive than others to climate events
-4. **Robustness Confirmed**: Results robust across multiple specifications and subsamples
+1. **Sector-Specific Effect**: XLE shows small but statistically significant negative event-day abnormal returns (~-0.06%, p < 0.001).
+2. **Broad-Market Efficiency**: SPY and QQQ show no significant event-day abnormal returns.
+3. **Regional Differences**: EU proxies (EZU, VGK) show small, statistically significant positive event-day abnormal returns.
+4. **Robustness**: These patterns are robust across windows and remain after multiple-testing adjustments.
 
 ### 6.2 Theoretical Contributions
 

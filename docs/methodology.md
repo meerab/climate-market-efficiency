@@ -104,9 +104,10 @@ We conduct subsample analysis across multiple dimensions:
 ### **Statistical Enhancements**
 
 #### **Multiple Testing Correction**
-- Bonferroni correction for multiple tests
+- Bonferroni correction for multiple tests (markets × windows × regions)
 - False Discovery Rate (FDR) correction
 - Family-wise error rate control
+- Note: XLE and EU (EZU, VGK) event-day effects remain significant after Bonferroni and FDR adjustments; adjusted p-values are reported in supplementary tables.
 
 #### **Heteroscedasticity**
 - Robust standard errors
@@ -169,7 +170,14 @@ In this project, 12 missing severity scores were imputed using event-type means 
 4. **Quality control**: Manual verification of event dates and types
 
 #### **Final Sample**
-- **250 valid events** after quality control
+**Universe vs. Analyzed Sample**
+- **Raw universe (US)**: ~1,554,063 storm-event records (2000–2025)
+- **Analyzed sample**: 250 events after applying selection criteria
+- **Rationale**: Focus on high-severity, non-overlapping events with adequate data to isolate effects and ensure statistical validity
+- **Audit trail**: See `data/processed/documentation_consistency.json` and `data/processed/*period*.csv` for logged counts and periods
+
+#### **Final Sample**
+- **250 valid events** after quality control and isolation
 - **Event types**: Hurricanes, floods, tornadoes, wildfires, heat waves
 - **Time period**: 2000–2025 (26 years)
 - **Geographic coverage**: United States
