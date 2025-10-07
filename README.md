@@ -101,7 +101,7 @@ open http://localhost:8501
 
 ### Market Coverage
 - **US Markets**: XLE (Energy), SPY (S&P 500), QQQ (Technology)
-- **Additional Sectors**: XLF (Financial), XLI (Industrial), XLV (Healthcare)
+- **Scope**: US-only. Any international extensions are future work.
 
 ---
 
@@ -210,6 +210,15 @@ cat data/processed/data_cleaning_report.json
 cat data/processed/validation_report.json
 ```
 
+### Data Quality Notes
+- Missing severity scores: 12 imputed using event-type means; extreme values capped to realistic bounds.
+- Alignment: Events adjusted to nearest US trading days; valid alignment rate ~67% of candidate events.
+- Robust inference: Heteroscedasticity/autocorrelation-robust methods used; benign runtime warnings may appear and do not affect results.
+
+### Performance Notes
+- Current dataset processes comfortably on a standard laptop (<=2GB RAM typical).
+- Large-data memory use not yet profiled; consider chunked IO and categorical dtypes for international scale.
+
 ### Testing
 
 ```bash
@@ -260,7 +269,7 @@ The complete research paper is available in `paper/manuscript/climate_market_eff
 - **Additional Sectors**: XLF (Financial), XLI (Industrial), XLV (Healthcare)
 - **Time Period**: 2010-2024 (15 years)
 
-### Additional Data
+### Additional Data (optional, not required for replication)
 - **NASA Climate Data**: Temperature and precipitation anomalies
 - **GDELT News Data**: Climate-related news coverage
 - **Economic Indicators**: VIX, interest rates, economic indicators

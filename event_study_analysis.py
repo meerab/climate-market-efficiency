@@ -14,6 +14,7 @@ Author: Research Assistant
 Date: December 19, 2024
 """
 
+import os
 import warnings
 
 import matplotlib.pyplot as plt
@@ -775,6 +776,42 @@ class EventStudyAnalysis:
 
         # Generate report
         report = self.generate_report(sector_results)
+
+        # Write streamlined summary CSV for replication artifacts
+        try:
+            os.makedirs("data/processed", exist_ok=True)
+
+            summary_rows = []
+            for symbol, results in sector_results.items():
+                day_0 = results["daily_stats"][
+                    results["daily_stats"]["relative_day"] == 0
+                ]
+                if len(day_0) == 0:
+                    continue
+                summary_rows.append(
+                    {
+                        "symbol": symbol,
+                        "abnormal_return": float(day_0["abnormal_return_mean"].iloc[0]),
+                        "t_statistic": float(day_0["t_statistic"].iloc[0]),
+                        "p_value": float(day_0["p_value"].iloc[0]),
+                        "valid_events": int(results["valid_events"]),
+                        "total_events": int(results["n_events"]),
+                        "estimation_window": int(self.estimation_window),
+                        "event_window_start": int(self.event_window[0]),
+                        "event_window_end": int(self.event_window[1]),
+                        "generated_at": pd.Timestamp.now().isoformat(),
+                    }
+                )
+
+            if summary_rows:
+                pd.DataFrame(summary_rows).to_csv(
+                    "data/processed/streamlined_results_summary.csv", index=False
+                )
+                print(
+                    "✓ Streamlined results saved to data/processed/streamlined_results_summary.csv"
+                )
+        except Exception as e:
+            print(f"⚠ Could not write streamlined results summary: {e}")
 
         print("\n🎉 EVENT STUDY ANALYSIS COMPLETED!")
         print("=" * 50)

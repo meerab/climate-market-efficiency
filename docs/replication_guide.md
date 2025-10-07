@@ -1,12 +1,12 @@
 # Replication Guide
 
-## 🔄 **COMPLETE REPLICATION INSTRUCTIONS**
+## COMPLETE REPLICATION INSTRUCTIONS
 
 This guide provides step-by-step instructions for replicating the Climate Events and Market Efficiency research project.
 
 ---
 
-## 📋 **PREREQUISITES**
+## PREREQUISITES
 
 ### **System Requirements**
 
@@ -33,7 +33,7 @@ VS Code 1.60+
 
 ---
 
-## 🚀 **INSTALLATION STEPS**
+## INSTALLATION STEPS
 
 ### **Step 1: Clone Repository**
 
@@ -134,7 +134,7 @@ test_basic.py::test_data_loading PASSED
 
 ---
 
-## 📊 **DATA PREPARATION**
+## DATA PREPARATION
 
 ### **Step 1: Download Raw Data**
 
@@ -146,44 +146,36 @@ mkdir -p data/raw
 # Download NOAA data (manual download required)
 # Visit: https://www.ncdc.noaa.gov/stormevents/
 # Download: Storm Events Database
-# Save as: data/raw/noaa_storm_events_extended.csv
+# Save as: data/raw/noaa_storm_events.csv
 ```
 
 #### **Market Data**
 ```bash
-# Run market data collection script
-python src/collectors/market_collector.py
-
-# Verify market data
+# Verify market data (provided for US markets)
 ls -la data/raw/market_data.csv
 ```
 
-#### **Climate Data**
+#### **Climate Data (optional)**
 ```bash
-# Run climate data collection script
-python src/collectors/nasa_collector.py
-
-# Verify climate data
-ls -la data/raw/nasa_climate_data.csv
+# Optional dataset reference (not required for replication)
+ls -la data/raw/nasa_climate_data.csv || echo "NASA climate data not included"
 ```
 
-#### **News Data**
+#### **News Data (optional)**
 ```bash
-# Run news data collection script
-python src/collectors/gdelt_collector.py
-
-# Verify news data
-ls -la data/raw/gdelt_news_data.csv
+# Optional dataset reference (not required for replication)
+ls -la data/raw/gdelt_news_data.csv || echo "GDELT news data not included"
 ```
 
 ### **Step 2: Data Quality Check**
 
 ```bash
-# Run data quality validation
-python src/utils/validation.py
+# Run data cleaning and validation
+python clean_data.py
+python validate_data.py
 
-# Check data quality report
-cat reports/data_quality_report.md
+# Check validation report
+cat data/processed/validation_report.json
 ```
 
 **Expected Output:**
@@ -197,34 +189,38 @@ Data Quality Report
 Overall Quality Score: 9.7/10
 ```
 
-### **Step 3: Process Data**
+### **Step 3: Generate Figures (optional)**
 
 ```bash
-# Run data processing pipeline
-python src/processors/data_processor.py
+# Generate figures for paper and README
+python generate_figures.py
 
-# Verify processed data
-ls -la data/processed/
+# Verify generated figures
+ls -la reports/figures/
 ```
 
 **Expected Output:**
 ```
-data/processed/
-├── event_dataset.csv
-├── market_dataset.csv
-├── analysis_dataset.csv
-└── quality_report.json
+reports/figures/
+├── event_counts_by_type.png
+├── severity_score_distribution.png
+├── event_timeline_monthly.png
+├── avg_car_spy.png
+└── avg_car_xle.png
 ```
 
 ---
 
-## 🔬 **ANALYSIS EXECUTION**
+## ANALYSIS EXECUTION
 
 ### **Step 1: Main Event Study Analysis**
 
 ```bash
-# Run main event study analysis
+# Run main event study analysis (US-only scope)
 python event_study_analysis.py
+
+# Streamlined summary CSV for key metrics
+ls -la data/processed/streamlined_results_summary.csv
 ```
 
 **Expected Output:**
@@ -294,11 +290,11 @@ python enhanced_analysis.py
 🎉 ENHANCED ANALYSIS COMPLETED!
 ```
 
-### **Step 3: Generate Reports**
+### **Step 3: Generate Figures**
 
 ```bash
-# Generate comprehensive reports
-python generate_reports.py
+# Generate figures used in paper/README
+python generate_figures.py
 ```
 
 **Expected Output:**
@@ -326,7 +322,7 @@ python generate_reports.py
 
 ---
 
-## 📊 **VERIFICATION STEPS**
+## VERIFICATION STEPS
 
 ### **Step 1: Results Verification**
 
@@ -401,7 +397,7 @@ reports/
 
 ---
 
-## 🧪 **TESTING**
+## TESTING
 
 ### **Step 1: Run Test Suite**
 
@@ -462,7 +458,7 @@ tests/test_performance.py::test_memory_usage PASSED
 
 ---
 
-## 📈 **INTERACTIVE ANALYSIS**
+## INTERACTIVE ANALYSIS
 
 ### **Step 1: Launch Jupyter Lab**
 
@@ -502,7 +498,7 @@ plt.show()
 
 ---
 
-## 🔧 **TROUBLESHOOTING**
+## TROUBLESHOOTING
 
 ### **Common Issues**
 
@@ -557,7 +553,7 @@ python -m cProfile event_study_analysis.py
 
 ---
 
-## 📋 **VALIDATION CHECKLIST**
+## VALIDATION CHECKLIST
 
 ### **Pre-Analysis Checklist**
 
@@ -615,7 +611,7 @@ python -m cProfile event_study_analysis.py
 
 ---
 
-## 🎯 **EXPECTED OUTCOMES**
+## EXPECTED OUTCOMES
 
 ### **Generated Files**
 
@@ -681,6 +677,6 @@ A: See the citation information in the README.md file.
 
 ---
 
-**Replication Guide Completed**: December 19, 2024  
+**Replication Guide Completed**: October 7, 2025  
 **Version**: 1.0.0  
-**Status**: ✅ **COMPLETE**
+**Status**: COMPLETE
