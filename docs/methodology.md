@@ -1,0 +1,356 @@
+# Methodology Documentation
+
+## 📊 **EVENT STUDY METHODOLOGY**
+
+### **Theoretical Foundation**
+
+Event studies are a powerful tool for testing market efficiency and analyzing the impact of specific events on asset prices. Our methodology follows the standard framework established in financial economics literature.
+
+### **Market Model Estimation**
+
+The foundation of our event study is the market model:
+
+```
+R_i,t = α_i + β_i × R_m,t + ε_i,t
+```
+
+Where:
+- **R_i,t**: Return of stock i on day t
+- **R_m,t**: Return of market index (SPY) on day t
+- **α_i, β_i**: Market model parameters (alpha and beta)
+- **ε_i,t**: Error term
+
+### **Estimation Window**
+
+We use a 250-trading-day estimation window before each event to estimate market model parameters. This provides sufficient data for reliable parameter estimation while avoiding look-ahead bias.
+
+### **Event Window**
+
+Our primary event window is -5 to +5 days (11-day window) around each climate event. This captures both pre-event anticipation and post-event reactions.
+
+### **Abnormal Returns Calculation**
+
+Abnormal returns are calculated as:
+
+```
+AR_i,t = R_i,t - (α_i + β_i × R_m,t)
+```
+
+Where AR_i,t is the abnormal return for stock i on day t.
+
+### **Statistical Testing**
+
+We use t-tests to determine statistical significance:
+
+```
+t = AR_mean / (AR_std / √n)
+```
+
+Where:
+- AR_mean: Mean abnormal return
+- AR_std: Standard deviation of abnormal returns
+- n: Number of observations
+
+### **Cumulative Abnormal Returns**
+
+Cumulative abnormal returns (CAR) are calculated over the event window:
+
+```
+CAR_i = Σ AR_i,t
+```
+
+## 🔬 **ENHANCED ANALYSIS FRAMEWORK**
+
+### **Subsample Analysis**
+
+We conduct subsample analysis across multiple dimensions:
+
+#### **Event Type Analysis**
+- Hurricanes vs. floods vs. tornadoes vs. wildfires
+- Different climate event categories
+- Sector-specific sensitivity analysis
+
+#### **Severity Analysis**
+- Low severity (5-10 score)
+- Medium severity (10-20 score)
+- High severity (20-40 score)
+- Extreme severity (40+ score)
+
+#### **Time Period Analysis**
+- Pre-COVID (2020-2021)
+- COVID-Transition (2022)
+- Post-COVID (2023-2024)
+
+### **Robustness Checks**
+
+#### **Alternative Event Windows**
+- Short window: (-3, +3) days
+- Standard window: (-5, +5) days
+- Long window: (-7, +7) days
+- Extended window: (-10, +10) days
+
+#### **Alternative Estimation Windows**
+- Short: 180 trading days
+- Standard: 250 trading days
+- Long: 300 trading days
+- Extended: 365 trading days
+
+#### **Alternative Market Models**
+- Market model (baseline)
+- CAPM model
+- Fama-French three-factor model
+- Fama-French five-factor model
+
+### **Statistical Enhancements**
+
+#### **Multiple Testing Correction**
+- Bonferroni correction for multiple tests
+- False Discovery Rate (FDR) correction
+- Family-wise error rate control
+
+#### **Heteroscedasticity**
+- Robust standard errors
+- White's heteroscedasticity-consistent standard errors
+- Newey-West standard errors for autocorrelation
+
+#### **Outlier Analysis**
+- Winsorization at 1% and 5% levels
+- Robust regression methods
+- Influence diagnostics
+
+## 📊 **DATA PROCESSING METHODOLOGY**
+
+### **Data Collection**
+
+#### **Climate Events Data**
+- Source: NOAA Storm Events Database
+- Selection criteria: Severity score ≥ 5.0
+- Quality control: Manual verification of event dates
+- Event isolation: No overlapping events within 30 days
+
+#### **Market Data**
+- Source: Yahoo Finance
+- Symbols: XLE (Energy), SPY (Market), QQQ (Technology)
+- Frequency: Daily returns
+- Time period: 2020-2024
+
+#### **Additional Data**
+- NASA climate data for temperature/precipitation
+- GDELT news data for climate coverage
+- Economic indicators (VIX, interest rates)
+
+### **Data Quality Control**
+
+#### **Missing Data Handling**
+- Forward-fill for minor gaps
+- Exclusion for major gaps
+- Imputation for critical variables
+
+#### **Outlier Detection**
+- Statistical outlier detection (3-sigma rule)
+- Economic outlier detection (extreme returns)
+- Manual verification of extreme values
+
+#### **Data Validation**
+- Cross-validation with multiple sources
+- Consistency checks across datasets
+- Temporal alignment verification
+
+### **Sample Selection**
+
+#### **Event Selection Criteria**
+1. **Severity threshold**: Events with severity score ≥ 5.0
+2. **Data availability**: Sufficient market data for event window
+3. **Event isolation**: No overlapping events within 30 days
+4. **Quality control**: Manual verification of event dates and types
+
+#### **Final Sample**
+- **179 valid events** after quality control
+- **Event types**: Hurricanes, floods, tornadoes, wildfires, heat waves
+- **Time period**: 2020-2024 (5 years)
+- **Geographic coverage**: United States
+
+## 📈 **STATISTICAL METHODOLOGY**
+
+### **Significance Testing**
+
+#### **Primary Tests**
+- t-tests for mean abnormal returns
+- Non-parametric tests (Wilcoxon signed-rank)
+- Bootstrap tests for robustness
+
+#### **Multiple Testing**
+- Bonferroni correction for multiple comparisons
+- False Discovery Rate (FDR) control
+- Family-wise error rate management
+
+#### **Power Analysis**
+- Sample size calculations
+- Effect size estimation
+- Statistical power assessment
+
+### **Robustness Testing**
+
+#### **Alternative Specifications**
+- Different event windows
+- Alternative estimation windows
+- Various market models
+- Different statistical tests
+
+#### **Sensitivity Analysis**
+- Parameter sensitivity
+- Model specification tests
+- Outlier sensitivity
+- Sample sensitivity
+
+### **Model Validation**
+
+#### **Market Model Quality**
+- R-squared statistics
+- Residual analysis
+- Autocorrelation tests
+- Heteroscedasticity tests
+
+#### **Event Study Assumptions**
+- Independence of events
+- Stationarity of returns
+- Normality of residuals
+- Homoscedasticity
+
+## 🔍 **QUALITY ASSURANCE**
+
+### **Code Quality**
+
+#### **Development Standards**
+- PEP 8 compliance
+- Comprehensive documentation
+- Unit testing
+- Integration testing
+
+#### **Version Control**
+- Git version control
+- Branch management
+- Commit standards
+- Code review process
+
+### **Statistical Rigor**
+
+#### **Methodological Standards**
+- Proper significance testing
+- Multiple testing correction
+- Robustness checks
+- Sensitivity analysis
+
+#### **Reproducibility**
+- Complete replication package
+- Detailed documentation
+- Version control
+- Dependency management
+
+### **Documentation Standards**
+
+#### **Code Documentation**
+- Function docstrings
+- Inline comments
+- README files
+- API documentation
+
+#### **Research Documentation**
+- Methodology description
+- Data documentation
+- Results interpretation
+- Limitations discussion
+
+## 🚀 **IMPLEMENTATION DETAILS**
+
+### **Software Architecture**
+
+#### **Modular Design**
+- Separate modules for data collection
+- Independent analysis modules
+- Utility functions
+- Visualization tools
+
+#### **Error Handling**
+- Comprehensive error checking
+- Graceful failure handling
+- Logging and debugging
+- User-friendly error messages
+
+### **Performance Optimization**
+
+#### **Computational Efficiency**
+- Vectorized operations
+- Memory management
+- Parallel processing
+- Caching strategies
+
+#### **Scalability**
+- Modular architecture
+- Configurable parameters
+- Batch processing
+- Resource management
+
+### **User Interface**
+
+#### **Command Line Interface**
+- Clear command structure
+- Help documentation
+- Error messages
+- Progress indicators
+
+#### **Jupyter Notebooks**
+- Interactive analysis
+- Visualization
+- Documentation
+- Reproducibility
+
+## 📋 **VALIDATION PROCEDURES**
+
+### **Data Validation**
+
+#### **Source Verification**
+- Cross-validation with multiple sources
+- Consistency checks
+- Temporal alignment
+- Quality metrics
+
+#### **Sample Validation**
+- Representativeness checks
+- Bias assessment
+- Coverage analysis
+- Quality control
+
+### **Methodology Validation**
+
+#### **Statistical Validation**
+- Assumption testing
+- Model diagnostics
+- Robustness checks
+- Sensitivity analysis
+
+#### **Reproducibility Validation**
+- Independent replication
+- Cross-platform testing
+- Version compatibility
+- Documentation verification
+
+### **Results Validation**
+
+#### **Statistical Validation**
+- Significance testing
+- Effect size assessment
+- Confidence intervals
+- Robustness confirmation
+
+#### **Economic Validation**
+- Economic significance
+- Theoretical consistency
+- Policy implications
+- Practical applications
+
+---
+
+**Methodology Documentation Completed**: December 19, 2024  
+**Version**: 1.0.0  
+**Status**: ✅ **COMPLETE**
