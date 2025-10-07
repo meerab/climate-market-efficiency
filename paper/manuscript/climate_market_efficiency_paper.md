@@ -211,6 +211,18 @@ Table 2 presents the main event study results across US and EU proxies (event-da
 2. **Regional Heterogeneity**: EU proxies (EZU, VGK) show small, statistically significant positive abnormal returns.
 3. **Multiple Testing**: XLE and EU findings remain significant after Bonferroni/FDR adjustments (adjusted p-values reported in supplementary materials).
 
+Supplementary Table S1 reports raw and adjusted p-values (Bonferroni within-Table-2 family; Benjamini–Hochberg FDR) for the tests in Table 2.
+
+| Symbol | Raw p-value | Bonferroni-adjusted (m = 5) | FDR q-value (BH) |
+|--------|-------------:|----------------------------:|-----------------:|
+| XLE | <0.001 | ≤0.005 | ≤0.005 |
+| SPY | NaN | NaN | NaN |
+| QQQ | 0.133 | 0.665 | ≈0.222 |
+| EZU | <0.001 | ≤0.005 | ≤0.003 |
+| VGK | <0.001 | ≤0.005 | ≤0.005 |
+
+Notes: Bonferroni uses the five tests in Table 2 (m = 5). FDR uses Benjamini–Hochberg; values reported as bounds when raw p-values are reported as thresholds (<0.001).
+
 ### 4.2 Economic Significance
 
 - Magnitudes are small: XLE ~-0.06% on event day; EU proxies ~+0.02% to +0.06%.
@@ -300,7 +312,13 @@ Table 6 presents results by time period:
 
 ### 5.1 Market Efficiency Implications
 
-Our results provide mixed evidence regarding market efficiency. The lack of significance for broad US indices (SPY, QQQ) is consistent with informational efficiency, while the significant negative reaction in XLE suggests sector-specific sensitivity to climate events. Economically, the XLE effect (~-0.06% on event day) is small and likely not exploitable after realistic transaction costs and slippage, even though it is statistically significant. This has several implications:
+Our results provide mixed evidence regarding market efficiency. The lack of significance for broad US indices (SPY, QQQ) is consistent with informational efficiency, while the significant negative reaction in XLE suggests sector-specific sensitivity to climate events. Economically, the XLE effect (~-0.06% on event day) is small and likely not exploitable after realistic transaction costs and slippage, even though it is statistically significant.
+
+Mechanisms: XLE’s negative reaction may reflect exposure to physical risks to energy infrastructure and supply chains (e.g., refineries, pipelines, offshore platforms), expected production disruptions, and higher input/insurance costs that compress margins. The positive responses in EU proxies could stem from sector composition and diversification differences (less direct energy infrastructure exposure, different index weights) or portfolio rebalancing flows as risk is localized to US energy assets.
+
+Literature integration: The mixed evidence aligns with Krueger et al. (2020), who find short-lived significant reactions to climate-related information, and with Berk & van Binsbergen (2021), who argue climate risks are gradually incorporated into prices. Our results suggest that while broad indices behave efficiently, sector-specific channels can still produce detectable, yet economically modest, reactions.
+
+This has several implications:
 
 **Information Processing**: Markets efficiently process climate information, suggesting that climate risks are properly reflected in asset prices. This supports the view that markets are informationally efficient even for complex, long-term risks like climate change.
 
