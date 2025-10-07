@@ -19,10 +19,9 @@
 This repository contains a rigorous event study analysis examining market reactions to climate events across US and EU markets from 2000–2025. Using standard event study methodology with market model estimation, we analyze large-scale storm event datasets to test market efficiency in climate contexts.
 
 ### Key Findings
-- No significant abnormal returns for any market (p > 0.05)
-- Market efficiency supported: Climate information quickly incorporated
-- No market differences: Consistent results across US market sectors
-- Robust results: Confirmed across multiple specifications and event types
+- Mixed evidence: XLE shows small but statistically significant negative event-day AR (~-0.06%, p < 0.001); SPY and QQQ are not significant.
+- Regional heterogeneity: EU proxies (EZU, VGK) show small, statistically significant positive event-day AR.
+- Robustness: Findings persist under alternative windows and with multiple-testing adjustments (Bonferroni/FDR).
 
 ### Research Impact
 - Publication Ready: Comprehensive research paper
@@ -84,9 +83,9 @@ open http://localhost:8501
 ## Research Overview
 
 ### Updated Sample Period (2000–2025)
-- **US Events**: 1,554,063 (cleaned and filtered)
-- **EU Events**: 1,372 (cleaned and filtered)
-- **Combined**: 1,555,435
+- **US Raw Universe**: ~1,554,063 storm-event records
+- **EU Raw Universe**: ~1,372 records
+- **Analyzed Sample**: 250 non-overlapping, high-severity events with adequate market data (constructed from raw universe per criteria below)
 - **Time Period**: 26 years (2000–2025)
 - **Markets (US)**: XLE, SPY, QQQ
 - **Markets (EU)**: EZU, VGK
@@ -115,16 +114,16 @@ open http://localhost:8501
 - Combined: `reports/figures/event_study_analysis_combined.png`
 
 ### Notes
-- US sectors: event-day AR not statistically significant.
-- EU proxies (EZU, VGK): positive, statistically significant event-day AR in combined run.
+- XLE: statistically significant negative event-day AR; SPY and QQQ: not significant.
+- EU proxies (EZU, VGK): small, statistically significant positive event-day AR.
 
 ### Detailed Results by Market
 
 | Market | Symbol | Abnormal Return | T-Statistic | P-Value | N Events | Significant |
 |--------|--------|-----------------|-------------|---------|----------|-------------|
-| Energy | XLE | 0.000261 | 0.389 | 0.698 | 250 | No |
-| Market | SPY | 0.000000 | NaN | NaN | 250 | No |
-| Technology | QQQ | 0.000181 | 0.763 | 0.446 | 250 | No |
+| Energy | XLE | -0.0006 | -5.10 | <0.001 | 250 | Yes |
+| Market | SPY | -0.0000 | NaN | NaN | 250 | No |
+| Technology | QQQ | +0.0001 | 1.50 | 0.133 | 250 | No |
 
 ---
 
@@ -263,7 +262,8 @@ The complete research paper is available in `paper/manuscript/climate_market_eff
 ## Data Sources
 
 ### Climate Events Data
-- **NOAA Storm Events Database**: Natural disasters and extreme weather events
+- **NOAA Storm Events Database**: Raw universe with ~1.55M US storm-event records (2000–2025)
+- **Analyzed Sample Construction**: Severity ≥ 5.0, no overlapping events within 30 days, sufficient estimation and event window data, manual QC; yields 250 events used in tests
 - **Data Cleaning**: Comprehensive cleaning addressing missing and unrealistic values
 - **Temporal Alignment**: Events adjusted to nearest trading days
 - **Event Types**: Hurricanes, tornadoes, floods, wildfires, heat waves, droughts, wind, hail
