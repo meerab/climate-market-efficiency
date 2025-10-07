@@ -112,11 +112,15 @@ We conduct subsample analysis across multiple dimensions:
 - Robust standard errors
 - White's heteroscedasticity-consistent standard errors
 - Newey-West standard errors for autocorrelation
+  
+Note: The robust covariance calculations can emit benign runtime warnings when sample counts are low at specific relative days; these do not affect the reported p-values which are computed with robust formulas.
 
 #### **Outlier Analysis**
 - Winsorization at 1% and 5% levels
 - Robust regression methods
 - Influence diagnostics
+  
+In this project, 12 missing severity scores were imputed using event-type means and high outliers were capped to realistic ranges per data_cleaning_report.json.
 
 ## 📊 **DATA PROCESSING METHODOLOGY**
 

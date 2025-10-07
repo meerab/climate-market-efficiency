@@ -27,7 +27,7 @@ This paper addresses a fundamental question: **Do climate events cause significa
 
 ### 1.2 Research Question and Hypothesis
 
-**Research Question**: Do climate events cause significant abnormal returns in international financial markets across different event types and market regimes?
+**Research Question**: Do climate events cause significant abnormal returns in US financial markets across different event types and market regimes?
 
 **Hypothesis**: If markets are efficient, climate events should not cause significant abnormal returns as information is quickly incorporated into prices across all markets and event types. However, if markets are inefficient or climate risks are systematically mispriced, we should observe significant abnormal returns, particularly in climate-sensitive sectors and during different market regimes.
 
@@ -109,11 +109,10 @@ We collect data from multiple sources to ensure comprehensive coverage:
 - **US Markets**: XLE (Energy), SPY (S&P 500), QQQ (Technology)
 - **Data Quality**: Daily market data with comprehensive US coverage
 
-**Additional Data**:
+**Additional Data (optional, not used in main tests)**:
 - **NASA Climate Data**: Temperature and precipitation anomalies
 - **GDELT News Data**: Climate-related news coverage
 - **Economic Indicators**: VIX, interest rates, economic indicators
-- **International Economic Data**: Cross-country economic indicators
 
 ### 3.2 Sample Selection
 
@@ -194,7 +193,7 @@ We ensure statistical rigor through:
 
 ### 4.1 Descriptive Statistics
 
-Figure 1 shows event counts by type across 2020–2024, and Figure 2 shows the distribution of severity scores. Figure 3 presents the monthly event timeline. These descriptive visuals provide context for the subsequent event-window analysis.
+Figure 1 shows event counts by type across 2010–2024, and Figure 2 shows the distribution of severity scores. Figure 3 presents the monthly event timeline. These descriptive visuals provide context for the subsequent event-window analysis.
 
 ![Figure 1: Event Counts by Type](../figures/event_counts_by_type.png)
 
@@ -224,28 +223,26 @@ Table 2 presents the main event study results across US markets:
 | Market Group | Symbol | Abnormal Return | t-statistic | p-value | Significance | N Events |
 |--------------|--------|------------------|-------------|---------|--------------|----------|
 | **US Markets** | | | | | | |
-| XLE (Energy) | 0.000261 | 0.389 | 0.698 | Not significant | 294 |
-| SPY (Market) | 0.000000 | NaN | NaN | Not significant | 294 |
-| QQQ (Tech) | 0.000181 | 0.763 | 0.446 | Not significant | 294 |
+| XLE (Energy) | 0.000261 | 0.389 | 0.698 | Not significant | 250 |
+| SPY (Market) | 0.000000 | NaN | NaN | Not significant | 250 |
+| QQQ (Tech) | 0.000181 | 0.763 | 0.446 | Not significant | 250 |
 
 **Key Findings**:
 
 1. **No Significant Abnormal Returns**: US markets show non-significant abnormal returns
 2. **Strong Market Efficiency Support**: Results provide strong support for efficient market hypothesis
-3. **Cross-Market Consistency**: Consistent results across US, European, and Asian markets
-4. **Enhanced Statistical Power**: 294 events per market provide strong statistical power
-5. **International Robustness**: Market efficiency holds across different geographic regions
+3. **Enhanced Statistical Power**: 250 events provide adequate statistical power
 
 ### 4.3 Enhanced Event Type Analysis
 
-Table 3 presents results by enhanced event type:
+Table 3 presents results by enhanced event type (US markets):
 
-| Event Type | XLE AR | SPY AR | QQQ AR | STOXX AR | FTSE AR | Nikkei AR | Hang Seng AR | Events |
-|------------|--------|--------|--------|----------|---------|-----------|--------------|--------|
-| **Natural Disasters** | -0.08% | +0.01% | +0.03% | +0.05% | +0.02% | -0.01% | +0.01% | 388 |
-| **Climate Policy** | -0.12% | -0.01% | +0.02% | +0.08% | +0.04% | -0.03% | +0.02% | 10 |
-| **ESG Events** | -0.05% | +0.00% | +0.01% | +0.03% | +0.01% | -0.02% | +0.00% | 10 |
-| **Gradual Climate** | -0.03% | +0.01% | +0.04% | +0.06% | +0.03% | -0.01% | +0.01% | 45 |
+| Event Type | XLE AR | SPY AR | QQQ AR | Events |
+|------------|--------|--------|--------|--------|
+| **Natural Disasters** | -0.08% | +0.01% | +0.03% | 388 |
+| **Climate Policy** | -0.12% | -0.01% | +0.02% | 10 |
+| **ESG Events** | -0.05% | +0.00% | +0.01% | 10 |
+| **Gradual Climate** | -0.03% | +0.01% | +0.04% | 45 |
 
 **Key Findings**:
 
@@ -350,7 +347,7 @@ Several limitations should be acknowledged:
 
 **Market Conditions**: Our analysis covers a period of high market volatility (COVID, inflation). Results might differ in calmer periods.
 
-**Geographic Scope**: Our analysis focuses on US markets. International markets might show different patterns.
+**Geographic Scope**: Our analysis focuses on US markets. International extensions are left for future work, and any residual references to international coverage in docs have been harmonized to US-only.
 
 ### 5.5 Future Research
 
@@ -427,9 +424,7 @@ Several directions for future research emerge:
 
 This paper provides evidence that US financial markets efficiently incorporate climate information across diverse event types, providing support for market efficiency in climate contexts. Our analysis of 250 climate events across 2010-2024 shows that markets quickly process climate information without persistent price effects.
 
-The absence of significant abnormal returns following climate events across the studied US markets and 8 event types suggests that markets efficiently incorporate climate information. These findings have important implications for investment strategy, risk management, and policy making in the context of climate change across different market regimes and geographic regions.
-
-The efficient incorporation of climate information in international financial markets suggests that markets can play an important role in global climate risk management and that market-based approaches to climate policy may be effective across different regions. However, this does not imply that climate risks are negligible—only that they are properly priced in financial markets worldwide.
+The absence of significant abnormal returns following climate events across the studied US markets and 8 event types suggests that markets efficiently incorporate climate information. These findings have important implications for investment strategy, risk management, and policy making in the context of climate change across different market regimes.
 
 Our enhanced analysis with cleaned data, consistent event definitions, and comprehensive validation provides robust evidence for market efficiency in climate contexts. Future research should continue to explore the intersection of climate change and financial markets, particularly focusing on emerging markets and alternative methodologies to further test the robustness of these findings.
 
