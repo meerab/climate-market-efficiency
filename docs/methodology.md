@@ -136,7 +136,7 @@ In this project, 12 missing severity scores were imputed using event-type means 
 - Source: Yahoo Finance
 - Symbols: XLE (Energy), SPY (Market), QQQ (Technology)
 - Frequency: Daily returns
-- Time period: 2010-2024
+- Time period: 2000–2025
 
 #### **Additional Data**
 - NASA climate data for temperature/precipitation
@@ -171,7 +171,7 @@ In this project, 12 missing severity scores were imputed using event-type means 
 #### **Final Sample**
 - **250 valid events** after quality control
 - **Event types**: Hurricanes, floods, tornadoes, wildfires, heat waves
-- **Time period**: 2010-2024 (15 years)
+- **Time period**: 2000–2025 (26 years)
 - **Geographic coverage**: United States
 
 ## 📈 **STATISTICAL METHODOLOGY**

@@ -13,7 +13,7 @@ I am pleased to submit our manuscript "Climate Events and Market Efficiency: An 
 
 ### **Manuscript Summary**
 
-This paper examines market reactions to climate events using rigorous event study methodology to test market efficiency in climate contexts. We analyze 250 significant climate events across energy (XLE), market (SPY), and technology (QQQ) sectors from 2010-2024. Our key finding is that climate events do not cause significant abnormal returns, supporting market efficiency theory and suggesting that financial markets quickly incorporate climate information.
+This paper examines market reactions to climate events using rigorous event study methodology to test market efficiency in climate contexts. We analyze storm events across US and EU markets from 2000–2025, focusing on energy (XLE), market (SPY), technology (QQQ), and EU proxies (EZU, VGK). Our key findings: US sectors show non-significant event-day abnormal returns, while EU proxies exhibit statistically significant positive event-day abnormal returns, indicating regional heterogeneity in market responses.
 
 ### **Research Contribution**
 
@@ -57,7 +57,7 @@ We implement the standard event study methodology following MacKinlay (1997):
 
 Our analysis uses:
 
-- **250 significant climate events** from NOAA Storm Events Database (2010-2024)
+- **US+EU storm events** from NOAA and EM-DAT (2000–2025)
 - **Market data** for XLE, SPY, QQQ from Yahoo Finance
 - **Comprehensive coverage** of hurricanes, floods, tornadoes, wildfires, heat waves, droughts
 - **High data quality** with 97.8% success rate for event analysis

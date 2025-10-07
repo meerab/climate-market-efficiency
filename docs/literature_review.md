@@ -1,7 +1,7 @@
 # Literature Review: Climate Events and Market Efficiency
 
 ## Overview
-This brief review summarizes key strands in climate-finance event studies and market efficiency, focusing on US markets, 2010–2024.
+This brief review summarizes key strands in climate-finance event studies and market efficiency, focusing on US and EU markets, 2000–2025.
 
 ## Event Studies on Climate and Disasters
 - Natural disasters and extreme weather: mixed, mostly short-lived effects on returns; efficient adjustment is common.

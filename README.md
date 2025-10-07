@@ -16,7 +16,7 @@
 
 ## Executive Summary
 
-This repository contains a rigorous event study analysis examining market reactions to climate events across US markets from 2010-2024. Using standard event study methodology with market model estimation, we analyze 250 significant climate events across 8 event types to test market efficiency in climate contexts.
+This repository contains a rigorous event study analysis examining market reactions to climate events across US and EU markets from 2000–2025. Using standard event study methodology with market model estimation, we analyze large-scale storm event datasets to test market efficiency in climate contexts.
 
 ### Key Findings
 - No significant abnormal returns for any market (p > 0.05)
@@ -272,7 +272,7 @@ The complete research paper is available in `paper/manuscript/climate_market_eff
 - **Yahoo Finance**: Daily returns for US markets
 - **Primary Markets**: XLE (Energy), SPY (S&P 500), QQQ (Technology)
 - **Additional Sectors**: XLF (Financial), XLI (Industrial), XLV (Healthcare)
-- **Time Period**: 2010-2024 (15 years)
+- **Time Period**: 2000–2025 (26 years)
 
 ### Additional Data (optional, not required for replication)
 - **NASA Climate Data**: Temperature and precipitation anomalies
