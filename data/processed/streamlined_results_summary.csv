@@ -1,0 +1,4 @@
+symbol,abnormal_return,t_statistic,p_value,valid_events,total_events,estimation_window,event_window_start,event_window_end,generated_at
+XLE,-0.003785,-1.5212466194798007,0.13489785506915153,63,65,250,-5,5,2025-10-07T12:49:54.050078
+SPY,0.0,,,63,65,250,-5,5,2025-10-07T12:49:54.050360
+QQQ,0.000357,0.3789441632002998,0.7064358918064455,63,65,250,-5,5,2025-10-07T12:49:54.050613
