@@ -22,10 +22,11 @@ Date: October 7, 2025
 """
 
 import os
-from typing import Tuple, List
-import pandas as pd
-import numpy as np
+from typing import List, Tuple
+
 import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
 import seaborn as sns
 
 sns.set(style="whitegrid")
@@ -52,7 +53,9 @@ def load_data() -> Tuple[pd.DataFrame, pd.DataFrame]:
     market = pd.read_csv(MARKET_PATH)
 
     # Normalize dates (timezone-naive)
-    events["date"] = pd.to_datetime(events["date"])  # aligned file should be naive already
+    events["date"] = pd.to_datetime(
+        events["date"]
+    )  # aligned file should be naive already
     market["date"] = pd.to_datetime(market["date"], utc=True).dt.tz_localize(None)
 
     # Basic validations
@@ -70,11 +73,11 @@ def compute_returns(market: pd.DataFrame) -> pd.DataFrame:
     # If returns already present, keep it. Else compute from close.
     if "returns" not in market.columns:
         if "close" not in market.columns:
-            raise ValueError("Market data missing 'returns' and 'close' columns; cannot compute returns.")
+            raise ValueError(
+                "Market data missing 'returns' and 'close' columns; cannot compute returns."
+            )
         market = market.sort_values(["symbol", "date"]).copy()
-        market["returns"] = (
-            market.groupby("symbol")["close"].pct_change().astype(float)
-        )
+        market["returns"] = market.groupby("symbol")["close"].pct_change().astype(float)
     return market
 
 
@@ -98,7 +101,9 @@ def plot_event_counts_by_type(events: pd.DataFrame) -> None:
 def plot_severity_distribution(events: pd.DataFrame) -> None:
     if "severity_score" in events.columns:
         fig, ax = plt.subplots(figsize=(10, 6))
-        sns.histplot(events["severity_score"].dropna(), bins=30, kde=True, ax=ax, color="#72B7B2")
+        sns.histplot(
+            events["severity_score"].dropna(), bins=30, kde=True, ax=ax, color="#72B7B2"
+        )
         ax.set_title("Severity Score Distribution")
         ax.set_xlabel("Severity Score")
         ax.set_ylabel("Frequency")
@@ -106,7 +111,11 @@ def plot_severity_distribution(events: pd.DataFrame) -> None:
 
 
 def plot_event_timeline(events: pd.DataFrame) -> None:
-    daily_counts = events.groupby(events["date"].dt.to_period("M")).size().reset_index(name="count")
+    daily_counts = (
+        events.groupby(events["date"].dt.to_period("M"))
+        .size()
+        .reset_index(name="count")
+    )
     daily_counts["date"] = daily_counts["date"].dt.to_timestamp()
     fig, ax = plt.subplots(figsize=(10, 4))
     ax.plot(daily_counts["date"], daily_counts["count"], color="#F58518", lw=2)
@@ -117,9 +126,9 @@ def plot_event_timeline(events: pd.DataFrame) -> None:
 
 
 def extract_event_window_returns(
-    market: pd.DataFrame, 
-    events: pd.DataFrame, 
-    symbol: str, 
+    market: pd.DataFrame,
+    events: pd.DataFrame,
+    symbol: str,
     window: Tuple[int, int] = EVENT_WINDOW,
 ) -> pd.DataFrame:
     """Compute event-window raw returns for a given symbol around each event date."""
@@ -132,7 +141,11 @@ def extract_event_window_returns(
     all_series = []
     for dt in events["date"].dropna().unique():
         # Construct window dates from dt-5 ... dt+5
-        dates = pd.date_range(dt + pd.Timedelta(days=window[0]), dt + pd.Timedelta(days=window[1]), freq="D")
+        dates = pd.date_range(
+            dt + pd.Timedelta(days=window[0]),
+            dt + pd.Timedelta(days=window[1]),
+            freq="D",
+        )
         # Align to available trading days
         sub = sym_df.reindex(dates)[["returns"]].rename(columns={"returns": "ret"})
         sub["relative_day"] = np.arange(window[0], window[1] + 1)
@@ -140,7 +153,7 @@ def extract_event_window_returns(
         all_series.append(sub.reset_index(drop=True))
 
     if not all_series:
-        return pd.DataFrame(columns=["relative_day", "ret", "event_date"]) 
+        return pd.DataFrame(columns=["relative_day", "ret", "event_date"])
 
     out = pd.concat(all_series, axis=0, ignore_index=True)
     return out.dropna(subset=["ret"])  # drop missing trading days
