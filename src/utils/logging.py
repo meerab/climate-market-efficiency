@@ -9,17 +9,18 @@ import logging
 import sys
 from pathlib import Path
 from typing import Optional
+
 from .config import get_settings
 
 
 def setup_logging(
     level: Optional[str] = None,
     log_file: Optional[str] = None,
-    format_string: Optional[str] = None
+    format_string: Optional[str] = None,
 ) -> None:
     """
     Set up logging configuration for the application.
-    
+
     Parameters
     ----------
     level : str, optional
@@ -31,42 +32,42 @@ def setup_logging(
         Log message format string. If None, uses value from configuration.
     """
     settings = get_settings()
-    
+
     # Use provided values or fall back to configuration
     log_level = level or settings.logging.level
     log_file_path = log_file or settings.logging.file
     log_format = format_string or settings.logging.format
-    
+
     # Create logs directory if it doesn't exist
     log_path = Path(log_file_path)
     log_path.parent.mkdir(parents=True, exist_ok=True)
-    
+
     # Configure logging
     logging.basicConfig(
         level=getattr(logging, log_level.upper()),
         format=log_format,
         handlers=[
             logging.FileHandler(log_file_path),
-            logging.StreamHandler(sys.stdout)
-        ]
+            logging.StreamHandler(sys.stdout),
+        ],
     )
-    
+
     # Set specific logger levels for external libraries
-    logging.getLogger('urllib3').setLevel(logging.WARNING)
-    logging.getLogger('requests').setLevel(logging.WARNING)
-    logging.getLogger('matplotlib').setLevel(logging.WARNING)
-    logging.getLogger('PIL').setLevel(logging.WARNING)
+    logging.getLogger("urllib3").setLevel(logging.WARNING)
+    logging.getLogger("requests").setLevel(logging.WARNING)
+    logging.getLogger("matplotlib").setLevel(logging.WARNING)
+    logging.getLogger("PIL").setLevel(logging.WARNING)
 
 
 def get_logger(name: str) -> logging.Logger:
     """
     Get a logger instance for the specified module.
-    
+
     Parameters
     ----------
     name : str
         Name of the logger (typically __name__ of the calling module).
-        
+
     Returns
     -------
     logging.Logger
@@ -78,18 +79,18 @@ def get_logger(name: str) -> logging.Logger:
 class LoggerMixin:
     """
     Mixin class that provides logging functionality to any class.
-    
+
     Usage:
         class MyClass(LoggerMixin):
             def __init__(self):
                 self.logger = self.get_logger(__name__)
     """
-    
+
     @property
     def logger(self) -> logging.Logger:
         """Get logger for this class."""
         return get_logger(self.__class__.__name__)
-    
+
     def get_logger(self, name: str) -> logging.Logger:
         """Get logger with specified name."""
         return get_logger(name)
@@ -98,12 +99,12 @@ class LoggerMixin:
 def log_function_call(func):
     """
     Decorator to log function calls with parameters and execution time.
-    
+
     Parameters
     ----------
     func : callable
         Function to decorate.
-        
+
     Returns
     -------
     callable
@@ -111,34 +112,38 @@ def log_function_call(func):
     """
     import functools
     import time
-    
+
     @functools.wraps(func)
     def wrapper(*args, **kwargs):
         logger = get_logger(func.__module__)
-        
+
         # Log function entry
         logger.info(f"Calling {func.__name__} with args={args}, kwargs={kwargs}")
-        
+
         start_time = time.time()
-        
+
         try:
             result = func(*args, **kwargs)
             execution_time = time.time() - start_time
-            logger.info(f"{func.__name__} completed successfully in {execution_time:.2f}s")
+            logger.info(
+                f"{func.__name__} completed successfully in {execution_time:.2f}s"
+            )
             return result
-            
+
         except Exception as e:
             execution_time = time.time() - start_time
-            logger.error(f"{func.__name__} failed after {execution_time:.2f}s: {str(e)}")
+            logger.error(
+                f"{func.__name__} failed after {execution_time:.2f}s: {str(e)}"
+            )
             raise
-    
+
     return wrapper
 
 
 def log_data_quality(df, name: str = "DataFrame") -> None:
     """
     Log data quality metrics for a DataFrame.
-    
+
     Parameters
     ----------
     df : pandas.DataFrame
@@ -147,22 +152,24 @@ def log_data_quality(df, name: str = "DataFrame") -> None:
         Name to use in log messages.
     """
     logger = get_logger("data_quality")
-    
+
     logger.info(f"{name} shape: {df.shape}")
-    logger.info(f"{name} memory usage: {df.memory_usage(deep=True).sum() / 1024**2:.2f} MB")
-    
+    logger.info(
+        f"{name} memory usage: {df.memory_usage(deep=True).sum() / 1024**2:.2f} MB"
+    )
+
     # Missing data
     missing_pct = (df.isnull().sum() / len(df) * 100).round(2)
     if missing_pct.any():
         logger.warning(f"{name} missing data:\n{missing_pct[missing_pct > 0]}")
     else:
         logger.info(f"{name} has no missing data")
-    
+
     # Data types
     logger.info(f"{name} data types:\n{df.dtypes}")
-    
+
     # Numeric columns summary
-    numeric_cols = df.select_dtypes(include=['number']).columns
+    numeric_cols = df.select_dtypes(include=["number"]).columns
     if len(numeric_cols) > 0:
         logger.info(f"{name} numeric summary:\n{df[numeric_cols].describe()}")
 
@@ -170,7 +177,7 @@ def log_data_quality(df, name: str = "DataFrame") -> None:
 def log_api_call(url: str, status_code: int, response_time: float) -> None:
     """
     Log API call details.
-    
+
     Parameters
     ----------
     url : str
@@ -181,9 +188,11 @@ def log_api_call(url: str, status_code: int, response_time: float) -> None:
         Response time in seconds.
     """
     logger = get_logger("api_calls")
-    
+
     if status_code == 200:
-        logger.info(f"API call successful: {url} ({status_code}) in {response_time:.2f}s")
+        logger.info(
+            f"API call successful: {url} ({status_code}) in {response_time:.2f}s"
+        )
     elif status_code == 429:
         logger.warning(f"Rate limited: {url} ({status_code}) in {response_time:.2f}s")
     else:
