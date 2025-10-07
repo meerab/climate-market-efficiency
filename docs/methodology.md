@@ -132,7 +132,7 @@ We conduct subsample analysis across multiple dimensions:
 - Source: Yahoo Finance
 - Symbols: XLE (Energy), SPY (Market), QQQ (Technology)
 - Frequency: Daily returns
-- Time period: 2020-2024
+- Time period: 2010-2024
 
 #### **Additional Data**
 - NASA climate data for temperature/precipitation
@@ -165,9 +165,9 @@ We conduct subsample analysis across multiple dimensions:
 4. **Quality control**: Manual verification of event dates and types
 
 #### **Final Sample**
-- **179 valid events** after quality control
+- **250 valid events** after quality control
 - **Event types**: Hurricanes, floods, tornadoes, wildfires, heat waves
-- **Time period**: 2020-2024 (5 years)
+- **Time period**: 2010-2024 (15 years)
 - **Geographic coverage**: United States
 
 ## 📈 **STATISTICAL METHODOLOGY**

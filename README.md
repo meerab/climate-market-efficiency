@@ -16,7 +16,7 @@
 
 ## Executive Summary
 
-This repository contains a rigorous event study analysis examining market reactions to climate events across US markets from 2020-2024. Using standard event study methodology with market model estimation, we analyze 250 significant climate events across 8 event types to test market efficiency in climate contexts.
+This repository contains a rigorous event study analysis examining market reactions to climate events across US markets from 2010-2024. Using standard event study methodology with market model estimation, we analyze 250 significant climate events across 8 event types to test market efficiency in climate contexts.
 
 ### Key Findings
 - No significant abnormal returns for any market (p > 0.05)
@@ -83,19 +83,21 @@ open http://localhost:8501
 
 ## Research Overview
 
-### Sample Period (2020-2024)
+### Sample Period (2010-2024)
 - **Sample Size**: 250 events (cleaned and validated)
-- **Time Period**: 5 years (2020-2024)
+- **Time Period**: 15 years (2010-2024)
 - **Market Data**: 12,570 records across US markets
 - **Statistical Power**: Adequate for event study analysis
 
-### Event Types
-- **Hurricanes**: 45 events
-- **Tornadoes**: 38 events  
-- **Floods**: 32 events
-- **Wildfires**: 15 events
-- **Heat Waves**: 12 events
-- **Other Events**: 108 events (droughts, wind, hail)
+### Event Types (actual counts)
+- **Tornadoes**: 67 events
+- **Hurricanes**: 44 events
+- **Floods**: 44 events
+- **Heat Waves**: 34 events
+- **Wildfires**: 22 events
+- **Drought**: 18 events
+- **Hail**: 12 events
+- **Wind**: 9 events
 
 ### Market Coverage
 - **US Markets**: XLE (Energy), SPY (S&P 500), QQQ (Technology)
@@ -256,7 +258,7 @@ The complete research paper is available in `paper/manuscript/climate_market_eff
 - **Yahoo Finance**: Daily returns for US markets
 - **Primary Markets**: XLE (Energy), SPY (S&P 500), QQQ (Technology)
 - **Additional Sectors**: XLF (Financial), XLI (Industrial), XLV (Healthcare)
-- **Time Period**: 2020-2024 (5 years)
+- **Time Period**: 2010-2024 (15 years)
 
 ### Additional Data
 - **NASA Climate Data**: Temperature and precipitation anomalies
