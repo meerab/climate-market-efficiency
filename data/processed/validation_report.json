@@ -1,0 +1,52 @@
+{
+  "timestamp": "2025-10-07T11:30:30.152979",
+  "status": "PASS",
+  "total_errors": 0,
+  "total_warnings": 1,
+  "errors": [],
+  "warnings": [
+    "Missing optional files: ['data/raw/noaa_storm_events_extended.csv', 'data/raw/extended_market_data.csv', 'data/raw/extended_all_events.csv']"
+  ],
+  "validation_results": {
+    "file_structure": {
+      "missing_required": [],
+      "missing_optional": [
+        "data/raw/noaa_storm_events_extended.csv",
+        "data/raw/extended_market_data.csv",
+        "data/raw/extended_all_events.csv"
+      ],
+      "status": "PASS"
+    },
+    "storm_events": {
+      "rows": 250,
+      "columns": 7,
+      "missing_values": {
+        "date": 0,
+        "event_type": 0,
+        "severity_score": 0
+      },
+      "issues": [],
+      "status": "PASS"
+    },
+    "market_data": {
+      "rows": 12570,
+      "columns": 52,
+      "symbols": 10,
+      "missing_values": {
+        "date": 0,
+        "symbol": 0,
+        "close": 0
+      },
+      "duplicates": "0",
+      "issues": [],
+      "status": "PASS"
+    },
+    "data_consistency": {
+      "overlap_days": 1671,
+      "storm_period": "2020-02-03 to 2024-08-31",
+      "market_period": "2020-01-02 to 2024-12-30",
+      "events_in_market_period": 67,
+      "status": "PASS"
+    }
+  }
+}

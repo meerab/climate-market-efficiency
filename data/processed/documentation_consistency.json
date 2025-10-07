@@ -1,0 +1,16 @@
+{
+  "actual_periods": {
+    "storm_events": "2020-01-14 to 2024-12-26",
+    "market_data": "2020-01-02 to 2024-12-30",
+    "overlap_period": "2020-01-14 to 2024-12-26"
+  },
+  "sample_size": {
+    "storm_events": 250,
+    "market_records": 12570,
+    "unique_market_dates": 1257
+  },
+  "data_quality": {
+    "missing_severity_rate": 0.0,
+    "temporal_alignment_rate": 100.0
+  }
+}
