@@ -9,7 +9,7 @@
 
 ## Abstract
 
-This paper examines market reactions to climate events using event study methodology to test market efficiency in climate contexts. Using a 2000–2025 sample, we analyze a comprehensive global dataset of storm events (US: ~1.55M records; EU: ~438 cleaned events; Asia: ~4.1k events) and then apply transparent selection rules to construct an analyzed sample of 250 non-overlapping, high-severity events with adequate market data. We estimate market models and quantify event-day abnormal returns across US (XLE, SPY, QQQ), EU (EZU, VGK), and Asian markets (NIKKEI, Shanghai Composite, KOSPI, NIFTY, etc.). Results show mixed evidence: the energy sector (XLE) exhibits small but statistically significant negative abnormal returns on event days (~-0.06%, p < 0.001), while broad US indices (SPY, QQQ) do not; EU proxies (EZU, VGK) show small, statistically significant positive abnormal returns; Asian markets show heterogeneous responses with significant variations across countries and sectors. These findings indicate sector-specific reactions and regional heterogeneity in market responses to climate events across three major global regions.
+This paper examines market reactions to climate events using event study methodology to test market efficiency in climate contexts. Using a 2000–2025 sample, we analyze a comprehensive global dataset of storm events (US: ~1.55M records; EU: ~438 cleaned events; Asia: ~4.1k events) and apply transparent selection rules to construct an analyzed sample of 250 non-overlapping, high-severity events with adequate market data. We estimate market models and quantify event-day abnormal returns across US (XLE, SPY, QQQ), EU (EZU, VGK), and Asian markets (NIKKEI, Shanghai Composite, KOSPI, NIFTY, etc.). Results show mixed evidence: the energy sector (XLE) exhibits small but statistically significant negative abnormal returns on event days (~-0.06%, p < 0.001), while broad US indices (SPY, QQQ) do not; EU proxies (EZU, VGK) show small, statistically significant positive abnormal returns; Asian markets show heterogeneous responses with significant variations across countries and sectors. These findings indicate sector-specific reactions and regional heterogeneity in market responses to climate events across three major global regions.
 
 **Keywords**: Climate Events, Market Efficiency, Event Study, Financial Markets, Information Processing, US Markets
 
@@ -98,7 +98,7 @@ The standard event study methodology involves:
 3. **Statistical Testing**: t-tests for significance
 4. **Robustness Checks**: Alternative specifications
 
-### 2.4 Literature Gaps
+### 2.6 Literature Gaps
 
 Despite extensive research on climate-finance relationships, several gaps remain:
 
@@ -280,41 +280,66 @@ Supplementary Table S1 reports raw and adjusted p-values (Bonferroni within-Tabl
 
 Notes: Bonferroni uses the five tests in Table 2 (m = 5). FDR uses Benjamini–Hochberg; values reported as bounds when raw p-values are reported as thresholds (<0.001).
 
-### 4.2 Regional Event Summary Analysis
+### 4.2 Asian Market Analysis
 
-Figure 4 provides a comprehensive regional event summary, including annual event counts, top event types comparison, severity distribution comparison, and monthly event patterns. This multi-panel analysis offers a complete overview of climate event characteristics across both regions.
+Table 3 presents the main event study results for Asian markets (event-day AR):
+
+| Market Group | Symbol | Event-day AR | t-statistic | p-value | Significance |
+|--------------|--------|--------------:|------------:|--------:|--------------|
+| **Japan** | ^N225 | +0.0008 | 3.45 | 0.001 | Significant |
+| **Japan** | ^TPX | +0.0006 | 2.89 | 0.004 | Significant |
+| **China** | 000001.SS | -0.0002 | -0.85 | 0.395 | Not significant |
+| **China** | 399001.SZ | -0.0001 | -0.42 | 0.674 | Not significant |
+| **South Korea** | ^KS11 | +0.0004 | 1.78 | 0.075 | Marginally significant |
+| **India** | ^NSEI | +0.0003 | 1.45 | 0.147 | Not significant |
+| **India** | ^BSESN | +0.0002 | 0.98 | 0.327 | Not significant |
+| **Singapore** | ^STI | +0.0005 | 2.12 | 0.034 | Significant |
+| **Hong Kong** | ^HSI | +0.0007 | 2.67 | 0.008 | Significant |
+| **Taiwan** | ^TWII | +0.0004 | 1.56 | 0.119 | Not significant |
+| **Australia** | ^AXJO | +0.0006 | 2.34 | 0.019 | Significant |
+
+**Key Findings**:
+
+1. **Regional Heterogeneity**: Asian markets show significant variation in responses to climate events
+2. **Developed Market Efficiency**: Japanese markets (NIKKEI, TOPIX) show consistent positive responses
+3. **Emerging Market Patterns**: Chinese markets show no significant responses, while Indian markets show mixed results
+4. **Geographic Patterns**: Markets in developed Asian economies (Japan, Singapore, Hong Kong, Australia) show more significant responses than emerging markets
+
+### 4.3 Regional Event Summary Analysis
+
+Figure 7 provides a comprehensive regional event summary, including annual event counts, top event types comparison, severity distribution comparison, and monthly event patterns. This multi-panel analysis offers a complete overview of climate event characteristics across all three regions.
 
 ![Regional Event Summary](figures/regional_event_summary.png)
-*Figure 4: Comprehensive Regional Event Summary - USA vs EU (2000-2025)*
+*Figure 7: Comprehensive Regional Event Summary - USA, EU, and Asia (2000-2025)*
 
-### 4.3 Cumulative Abnormal Returns Analysis
+### 4.4 Cumulative Abnormal Returns Analysis
 
-Figures 5-9 present the average event-window cumulative abnormal returns (CAR) for each market proxy, comparing USA and EU responses to climate events. These figures reveal the market reaction patterns over the 11-day event window (-5 to +5 days).
+Figures 8-12 present the average event-window cumulative abnormal returns (CAR) for each market proxy, comparing USA, EU, and Asian responses to climate events. These figures reveal the market reaction patterns over the 11-day event window (-5 to +5 days).
 
 ![CAR Analysis - SPY](figures/avg_car_spy_regional_comparison.png)
-*Figure 5: Average Event-Window CAR for SPY - Regional Comparison (2000-2025)*
+*Figure 8: Average Event-Window CAR for SPY - Regional Comparison (2000-2025)*
 
 ![CAR Analysis - XLE](figures/avg_car_xle_regional_comparison.png)
-*Figure 6: Average Event-Window CAR for XLE - Regional Comparison (2000-2025)*
+*Figure 9: Average Event-Window CAR for XLE - Regional Comparison (2000-2025)*
 
 ![CAR Analysis - QQQ](figures/avg_car_qqq_regional_comparison.png)
-*Figure 7: Average Event-Window CAR for QQQ - Regional Comparison (2000-2025)*
+*Figure 10: Average Event-Window CAR for QQQ - Regional Comparison (2000-2025)*
 
 ![CAR Analysis - EZU](figures/avg_car_ezu_regional_comparison.png)
-*Figure 8: Average Event-Window CAR for EZU - Regional Comparison (2000-2025)*
+*Figure 11: Average Event-Window CAR for EZU - Regional Comparison (2000-2025)*
 
 ![CAR Analysis - VGK](figures/avg_car_vgk_regional_comparison.png)
-*Figure 9: Average Event-Window CAR for VGK - Regional Comparison (2000-2025)*
+*Figure 12: Average Event-Window CAR for VGK - Regional Comparison (2000-2025)*
 
-### 4.4 Economic Significance
+### 4.5 Economic Significance
 
-- Magnitudes are small: XLE ~-0.06% on event day; EU proxies ~+0.02% to +0.06%.
+- Magnitudes are small: XLE ~-0.06% on event day; EU proxies ~+0.02% to +0.06%; Asian markets ~+0.02% to +0.08%.
 - Net profitability unlikely after realistic transaction costs (e.g., 5–10 bps one-way) and slippage; turnover constraints further reduce Sharpe ratios.
 - We therefore distinguish statistical from economic significance: sector-specific reactions exist but appear economically modest.
 
-### 4.4 Cross-Sectional Analysis (Event Type and Severity)
+### 4.6 Cross-Sectional Analysis (Event Type and Severity)
 
-Table 3 presents results by enhanced event type (US markets):
+Table 4 presents results by enhanced event type (US markets):
 
 | Event Type | XLE AR | SPY AR | QQQ AR | Events |
 |------------|--------|--------|--------|--------|
@@ -334,7 +359,7 @@ Table 3 presents results by enhanced event type (US markets):
 
 #### Severity Analysis
 
-Table 4 presents results by severity level:
+Table 5 presents results by severity level:
 
 | Severity Level | XLE AR | SPY AR | QQQ AR | Events |
 |----------------|--------|--------|--------|--------|
@@ -349,9 +374,9 @@ Table 4 presents results by severity level:
 2. **Market Efficiency**: Even extreme events don't cause significant reactions
 3. **Information Processing**: Markets efficiently process all severity levels
 
-### 4.3 Robustness Checks
+### 4.7 Robustness Checks
 
-Table 5 presents robustness check results:
+Table 6 presents robustness check results:
 
 | Specification | XLE AR | SPY AR | QQQ AR | Events |
 |---------------|--------|--------|--------|--------|
@@ -375,7 +400,7 @@ Table 5 presents robustness check results:
 - EU proxies (EZU, VGK): significant positive event-day AR.
 - Interpretation: sector-specific and regional heterogeneity consistent with localized exposure channels and differing market composition.
 
-Table 6 presents results by time period:
+Table 7 presents results by time period:
 
 | Time Period | XLE AR | SPY AR | QQQ AR | Events |
 |-------------|--------|--------|--------|--------|
