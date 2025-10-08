@@ -17,7 +17,8 @@ import pandas as pd
 # Add parent directory to path
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from enhanced_analysis import EnhancedEventStudyAnalysis
+from scripts.analysis.advanced_climate_analysis import \
+    EnhancedEventStudyAnalysis
 
 
 class TestEnhancedAnalysis(unittest.TestCase):

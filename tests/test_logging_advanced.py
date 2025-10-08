@@ -20,8 +20,9 @@ sys.path.insert(
     0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
 )
 
-from utils.logging import (LoggerMixin, get_logger, log_api_call,
-                           log_data_quality, log_function_call, setup_logging)
+from src.utils.logging import (LoggerMixin, get_logger, log_api_call,
+                               log_data_quality, log_function_call,
+                               setup_logging)
 
 
 class TestLoggingAdvanced(unittest.TestCase):

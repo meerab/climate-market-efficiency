@@ -16,7 +16,7 @@ sys.path.insert(
     0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
 )
 
-from utils.combine_events import main
+from src.utils.combine_events import main
 
 
 class TestCombineEvents(unittest.TestCase):
