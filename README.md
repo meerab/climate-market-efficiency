@@ -197,14 +197,39 @@ climate-market-efficiency/
 │   ├── raw/                    # Original and cleaned datasets
 │   │   ├── noaa_storm_events.csv
 │   │   ├── noaa_storm_events_aligned.csv
+│   │   ├── noaa_storm_events_cleaned.csv
 │   │   ├── market_data.csv
+│   │   ├── global_markets_data.csv
 │   │   ├── nasa_climate_data.csv
-│   │   └── gdelt_news_data.csv
+│   │   ├── gdelt_news_data.csv
+│   │   ├── eu_storm_events.csv
+│   │   └── all_storm_events.csv
 │   ├── processed/              # Analysis results
 │   │   ├── data_cleaning_report.json
 │   │   ├── documentation_consistency.json
-│   │   └── storm_events_full_period.csv
+│   │   ├── validation_report.json
+│   │   ├── eu_data_quality_report.json
+│   │   ├── asia_analysis_summary.json
+│   │   ├── comprehensive_market_summary.json
+│   │   ├── storm_events_full_period.csv
+│   │   ├── storm_events_covid_period.csv
+│   │   ├── storm_events_pre_covid.csv
+│   │   ├── storm_events_post_covid.csv
+│   │   ├── storm_events_recent_period.csv
+│   │   ├── market_data_full_period.csv
+│   │   ├── market_data_covid_period.csv
+│   │   ├── market_data_pre_covid.csv
+│   │   ├── market_data_post_covid.csv
+│   │   ├── market_data_recent_period.csv
+│   │   ├── eu_storm_events_cleaned.csv
+│   │   ├── asia_storm_events_cleaned.csv
+│   │   ├── asia_market_data.csv
+│   │   └── streamlined_results_summary.csv
 │   └── outputs/               # Generated outputs
+├── noaa_data/                  # NOAA storm events (2000-2025)
+│   ├── StormEvents_details-ftp_v1.0_d2000_c20250520.csv
+│   ├── StormEvents_details-ftp_v1.0_d2001_c20250520.csv
+│   └── ... (25 files total)
 ├── analysis/                   # Jupyter notebooks
 │   ├── 01_data_exploration.ipynb
 │   ├── 02_event_study_analysis.ipynb
@@ -212,24 +237,64 @@ climate-market-efficiency/
 ├── paper/                      # Research paper
 │   ├── manuscript/
 │   │   └── climate_market_efficiency_paper.md
-│   └── journal_submission/
-│       └── cover_letter.md
+│   ├── journal_submission/
+│   │   └── cover_letter.md
+│   ├── figures/                # Research figures
+│   │   ├── event_timeline_regional_comparison.png
+│   │   ├── combined_regional_analysis.png
+│   │   ├── regional_summary_dashboard.png
+│   │   ├── usa_eu_comparison.png
+│   │   ├── eu_asia_comparison.png
+│   │   ├── usa_asia_comparison.png
+│   │   └── ... (15 figures total)
+│   └── tables/                 # Research tables
+├── reports/                    # Analysis reports
+│   ├── event_study_report.md
+│   └── figures/                # Report figures
+│       ├── event_timeline_regional_comparison.png
+│       ├── combined_regional_analysis.png
+│       └── ... (15 figures total)
 ├── tests/                      # Test suite
 │   ├── test_event_study.py
 │   └── test_enhanced_analysis.py
 ├── docs/                       # Documentation
 │   ├── methodology.md
 │   ├── data_dictionary.md
-│   └── replication_guide.md
+│   ├── replication_guide.md
+│   ├── literature_review.md
+│   ├── figures/                # Documentation figures
+│   └── tables/                 # Documentation tables
 ├── src/                        # Source code
 │   └── utils/
+│       ├── cache.py
+│       ├── combine_events.py
+│       ├── config.py
+│       ├── logging.py
+│       ├── market_collector.py
+│       └── validation.py
+├── config/                     # Configuration
+│   └── settings.yaml
 ├── event_study_analysis.py     # Main analysis script
-├── enhanced_analysis.py         # Enhanced analysis
+├── enhanced_analysis.py        # Enhanced analysis
 ├── clean_data.py               # Data cleaning script
+├── clean_eu_data.py            # EU data cleaning
 ├── validate_data.py            # Data validation
+├── extend_asia_analysis.py     # Asia analysis extension
+├── create_global_market_data.py # Global market data creation
+├── integrate_global_markets.py # Market integration
+├── generate_comprehensive_figures.py # Figure generation
+├── generate_figures.py         # Basic figure generation
+├── extract_noaa_data.py        # NOAA data extraction
 ├── demo.py                     # Interactive demo
+├── asia.csv                    # Asia storm events data
+├── public_emdat_custom_request_2025-10-07.csv # EMDAT data
+├── noaa_data_compressed.tar.gz # Compressed NOAA data
 ├── requirements.txt
 ├── Dockerfile
+├── pyproject.toml
+├── CITATION.bib
+├── LICENSE
+├── CONTRIBUTING.md
 └── README.md
 ```
 
