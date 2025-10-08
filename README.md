@@ -140,15 +140,27 @@ Our analysis now includes comprehensive figures covering USA, EU, and Asian mark
 - **EU**: 438 events (2005-2025) - Cleaned EMDAT significant disasters
 - **Asia**: 4,118 events (2000-2025) - EMDAT significant disasters across major Asian countries
 
-#### Asian Market Coverage
-- **Japan**: NIKKEI 225, TOPIX
-- **China**: Shanghai Composite, Shenzhen Component
-- **South Korea**: KOSPI
-- **India**: NIFTY 50, SENSEX
-- **Singapore**: Straits Times Index
-- **Hong Kong**: Hang Seng Index
-- **Taiwan**: Taiwan Weighted
-- **Australia**: ASX 200
+#### Global Market Coverage
+**USA Markets (3 symbols):**
+- XLE (Energy Select Sector SPDR Fund)
+- SPY (SPDR S&P 500 ETF Trust)  
+- QQQ (Invesco QQQ Trust)
+
+**EU Markets (2 symbols):**
+- EZU (iShares MSCI Eurozone ETF)
+- VGK (Vanguard FTSE Europe ETF)
+
+**Asian Markets (11 symbols):**
+- **Japan**: ^N225 (Nikkei 225), ^TPX (TOPIX)
+- **China**: 000001.SS (Shanghai Composite), 399001.SZ (Shenzhen Component)
+- **South Korea**: ^KS11 (KOSPI)
+- **India**: ^NSEI (NIFTY 50), ^BSESN (SENSEX)
+- **Singapore**: ^STI (Straits Times Index)
+- **Hong Kong**: ^HSI (Hang Seng Index)
+- **Taiwan**: ^TWII (Taiwan Weighted)
+- **Australia**: ^AXJO (ASX 200)
+
+**Total Market Coverage**: 16 symbols across 3 major global regions
 
 ### Notes
 - XLE: statistically significant negative event-day AR; SPY and QQQ: not significant.

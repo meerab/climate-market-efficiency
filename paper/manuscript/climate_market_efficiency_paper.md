@@ -108,9 +108,10 @@ We collect data from multiple sources to ensure comprehensive coverage:
 
 **Market Data**:
 - **Yahoo Finance**: Daily returns for US, EU, and Asian markets
-- **US Markets**: XLE (Energy), SPY (S&P 500), QQQ (Technology)
-- **EU Markets**: EZU (Eurozone), VGK (Europe)
-- **Asian Markets**: NIKKEI 225 (Japan), Shanghai Composite (China), KOSPI (South Korea), NIFTY 50 (India), Straits Times Index (Singapore), Hang Seng Index (Hong Kong), Taiwan Weighted, ASX 200 (Australia)
+- **US Markets (3 symbols)**: XLE (Energy Select Sector SPDR Fund), SPY (SPDR S&P 500 ETF Trust), QQQ (Invesco QQQ Trust)
+- **EU Markets (2 symbols)**: EZU (iShares MSCI Eurozone ETF), VGK (Vanguard FTSE Europe ETF)
+- **Asian Markets (11 symbols)**: ^N225 (Nikkei 225, Japan), ^TPX (TOPIX, Japan), 000001.SS (Shanghai Composite, China), 399001.SZ (Shenzhen Component, China), ^KS11 (KOSPI, South Korea), ^NSEI (NIFTY 50, India), ^BSESN (SENSEX, India), ^STI (Straits Times Index, Singapore), ^HSI (Hang Seng Index, Hong Kong), ^TWII (Taiwan Weighted, Taiwan), ^AXJO (ASX 200, Australia)
+- **Total Coverage**: 16 market symbols across 3 major global regions
 - **Data Quality**: Daily market data with comprehensive global coverage across three major regions
 
 **Additional Data (optional, not used in main tests)**:

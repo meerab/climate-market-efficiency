@@ -29,17 +29,20 @@ Our analysis generates comprehensive figures covering USA, EU, and Asian markets
 | EU | 438 | 2005-2025 | EMDAT (Cleaned) | Significant disasters after data quality improvements |
 | Asia | 4,118 | 2000-2025 | EMDAT | Significant disasters across major Asian countries |
 
-#### **Asian Market Coverage**
-| Country | Market Indices | Data Source |
-|---------|----------------|-------------|
-| Japan | NIKKEI 225, TOPIX | Yahoo Finance |
-| China | Shanghai Composite, Shenzhen Component | Yahoo Finance |
-| South Korea | KOSPI | Yahoo Finance |
-| India | NIFTY 50, SENSEX | Yahoo Finance |
-| Singapore | Straits Times Index | Yahoo Finance |
-| Hong Kong | Hang Seng Index | Yahoo Finance |
-| Taiwan | Taiwan Weighted | Yahoo Finance |
-| Australia | ASX 200 | Yahoo Finance |
+#### **Global Market Coverage**
+| Region | Symbols | Description | Data Source |
+|--------|---------|-------------|-------------|
+| **USA** | XLE, SPY, QQQ | Energy, S&P 500, Technology ETFs | Yahoo Finance |
+| **EU** | EZU, VGK | Eurozone, European broad market ETFs | Yahoo Finance |
+| **Asia** | ^N225, ^TPX, 000001.SS, 399001.SZ, ^KS11, ^NSEI, ^BSESN, ^STI, ^HSI, ^TWII, ^AXJO | 11 major Asian market indices | Yahoo Finance |
+
+#### **Market Data Summary**
+- **Total Symbols**: 16 across 3 major global regions
+- **USA Markets**: 3 symbols (XLE, SPY, QQQ)
+- **EU Markets**: 2 symbols (EZU, VGK)
+- **Asian Markets**: 11 symbols across 8 countries
+- **Data Coverage**: Daily returns from 2000-2025
+- **Integration**: All markets standardized with consistent date formatting and return calculations
 
 ### **Data Coverage Summary**
 - **USA Storm Events**: ~1.55 million records (2000-2025)
