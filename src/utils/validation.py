@@ -77,7 +77,7 @@ def validate_dataframe(
     missing_pct = df.isnull().sum() / len(df)
     high_missing_cols = missing_pct[missing_pct > max_missing_pct]
     if len(high_missing_cols) > 0:
-        warnings.append(
+        errors.append(
             f"Columns with >{max_missing_pct*100}% missing data: {high_missing_cols.to_dict()}"
         )
 
@@ -87,7 +87,7 @@ def validate_dataframe(
     if check_duplicates:
         n_duplicates = df.duplicated().sum()
         if n_duplicates > 0:
-            warnings.append(f"Found {n_duplicates} duplicate rows")
+            errors.append(f"Found {n_duplicates} duplicate rows")
         stats["duplicates"] = n_duplicates
 
     # Outlier check
@@ -186,19 +186,33 @@ def check_stationarity(
         }
 
     if test_type.lower() == "adf":
-        result = adfuller(clean_series, maxlag=max_lags)
+        try:
+            result = adfuller(clean_series, maxlag=max_lags)
 
-        return {
-            "stationary": result[1] < significance_level,
-            "p_value": result[1],
-            "test_statistic": result[0],
-            "critical_values": {
-                "1%": result[4]["1%"],
-                "5%": result[4]["5%"],
-                "10%": result[4]["10%"],
-            },
-            "method": "ADF",
-        }
+            return {
+                "stationary": result[1] < significance_level,
+                "p_value": result[1],
+                "test_statistic": result[0],
+                "critical_values": {
+                    "1%": result[4]["1%"],
+                    "5%": result[4]["5%"],
+                    "10%": result[4]["10%"],
+                },
+                "method": "ADF",
+            }
+        except ValueError as e:
+            if "constant" in str(e).lower():
+                logger.warning("Series is constant, cannot perform ADF test")
+                return {
+                    "stationary": False,
+                    "p_value": 1.0,
+                    "test_statistic": np.nan,
+                    "critical_values": {},
+                    "method": "ADF",
+                    "error": "Series is constant",
+                }
+            else:
+                raise
 
     raise ValueError(f"Unsupported test type: {test_type}")
 
@@ -362,27 +376,53 @@ def validate_correlation_matrix(
         warnings.append(f"Found {len(low_corr)} low correlation pairs: {low_corr}")
 
     # Multicollinearity check
-    if check_multicollinearity:
-        # Calculate condition number
-        eigenvals = np.linalg.eigvals(corr_matrix.values)
-        condition_number = np.sqrt(eigenvals.max() / eigenvals.min())
+    if check_multicollinearity and len(corr_matrix) > 1:
+        try:
+            # Calculate condition number
+            eigenvals = np.linalg.eigvals(corr_matrix.values)
+            # Filter out zero eigenvalues
+            eigenvals = eigenvals[eigenvals > 1e-10]
+            if len(eigenvals) > 0:
+                condition_number = np.sqrt(eigenvals.max() / eigenvals.min())
 
-        if condition_number > 30:
+                if condition_number > 30:
+                    warnings.append(
+                        f"High multicollinearity detected (condition number: {condition_number:.2f})"
+                    )
+
+                stats["condition_number"] = condition_number
+        except (np.linalg.LinAlgError, ValueError):
             warnings.append(
-                f"High multicollinearity detected (condition number: {condition_number:.2f})"
+                "Could not calculate condition number for multicollinearity check"
             )
 
-        stats["condition_number"] = condition_number
-
     # Summary statistics
-    corr_values = corr_matrix.values[np.triu_indices_from(corr_matrix.values, k=1)]
-    stats["correlation_stats"] = {
-        "mean": float(np.mean(corr_values)),
-        "std": float(np.std(corr_values)),
-        "min": float(np.min(corr_values)),
-        "max": float(np.max(corr_values)),
-        "median": float(np.median(corr_values)),
-    }
+    if len(corr_matrix) > 1:
+        corr_values = corr_matrix.values[np.triu_indices_from(corr_matrix.values, k=1)]
+        if len(corr_values) > 0:
+            stats["correlation_stats"] = {
+                "mean": float(np.mean(corr_values)),
+                "std": float(np.std(corr_values)),
+                "min": float(np.min(corr_values)),
+                "max": float(np.max(corr_values)),
+                "median": float(np.median(corr_values)),
+            }
+        else:
+            stats["correlation_stats"] = {
+                "mean": 0.0,
+                "std": 0.0,
+                "min": 0.0,
+                "max": 0.0,
+                "median": 0.0,
+            }
+    else:
+        stats["correlation_stats"] = {
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "median": 0.0,
+        }
 
     valid = len(warnings) == 0
 

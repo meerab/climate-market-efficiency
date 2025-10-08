@@ -43,13 +43,36 @@ def setup_logging(
     log_path.parent.mkdir(parents=True, exist_ok=True)
 
     # Configure logging
+    try:
+        level = getattr(logging, log_level.upper())
+    except AttributeError:
+        # Invalid log level, default to INFO
+        level = logging.INFO
+
+    # Clear existing handlers to avoid duplicates
+    root_logger = logging.getLogger()
+    for handler in root_logger.handlers[:]:
+        root_logger.removeHandler(handler)
+
+    # Create handlers
+    handlers = []
+
+    # File handler
+    if log_file_path:
+        file_handler = logging.FileHandler(log_file_path)
+        file_handler.setFormatter(logging.Formatter(log_format))
+        handlers.append(file_handler)
+
+    # Console handler
+    console_handler = logging.StreamHandler(sys.stdout)
+    console_handler.setFormatter(logging.Formatter(log_format))
+    handlers.append(console_handler)
+
+    # Configure root logger
     logging.basicConfig(
-        level=getattr(logging, log_level.upper()),
-        format=log_format,
-        handlers=[
-            logging.FileHandler(log_file_path),
-            logging.StreamHandler(sys.stdout),
-        ],
+        level=level,
+        handlers=handlers,
+        force=True,  # Override any existing configuration
     )
 
     # Set specific logger levels for external libraries
@@ -152,6 +175,10 @@ def log_data_quality(df, name: str = "DataFrame") -> None:
         Name to use in log messages.
     """
     logger = get_logger("data_quality")
+
+    if df is None:
+        logger.warning(f"{name} is None, cannot analyze data quality")
+        return
 
     logger.info(f"{name} shape: {df.shape}")
     logger.info(
