@@ -19,6 +19,7 @@ class DataConfig(BaseModel):
     start_date: str = "2020-01-01"
     end_date: str = "2024-12-31"
     timezone: str = "UTC"
+    data_dir: str = "data"
     api_limits: Dict[str, int] = Field(default_factory=dict)
 
 
@@ -48,6 +49,10 @@ class CSIConfig(BaseModel):
 class AnalysisConfig(BaseModel):
     """Configuration for analysis parameters."""
 
+    significance_level: float = 0.05
+    min_events: int = 10
+    outlier_threshold: float = 2.0
+    robustness_checks: bool = True
     granger: Dict[str, Any] = Field(default_factory=dict)
     event_study: Dict[str, Any] = Field(default_factory=dict)
     hmm: Dict[str, Any] = Field(default_factory=dict)

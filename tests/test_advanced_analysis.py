@@ -44,7 +44,7 @@ class TestAdvancedAnalysis(unittest.TestCase):
         self.assertEqual(custom_analysis.event_window, (-3, 3))
         self.assertEqual(custom_analysis.market_index, "QQQ")
 
-    @patch("scripts.analysis.advanced_climate_analysis.pd.read_csv")
+    @patch("scripts.analysis.advanced_analysis.pd.read_csv")
     def test_load_data_mock(self, mock_read_csv):
         """Test data loading with mocked data."""
         # Mock storm events data

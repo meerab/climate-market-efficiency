@@ -9,8 +9,8 @@ This repository presents a comprehensive event study analysis examining market r
 ### Core Components
 
 1. **Analysis Engine** (`scripts/analysis/`)
-   - `climate_event_study.py`: Main event study implementation
-   - `advanced_climate_analysis.py`: Enhanced analysis with regional comparisons
+   - `event_study.py`: Main event study implementation
+   - `advanced_analysis.py`: Enhanced analysis with regional comparisons
 
 2. **Data Processing Pipeline** (`scripts/data_processing/`)
    - `data_processor.py`: Core data cleaning and preprocessing

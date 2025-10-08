@@ -18,7 +18,7 @@ from scipy import stats
 # Add parent directory to path
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from scripts.analysis.climate_event_study import EventStudyAnalysis
+from scripts.analysis.event_study import EventStudyAnalysis
 
 
 class TestEventStudyAnalysis(unittest.TestCase):
