@@ -1,11 +1,15 @@
 {
-  "timestamp": "2025-10-07T12:49:42.752270",
+  "timestamp": "2025-10-08T08:53:22.562522",
   "status": "PASS",
   "total_errors": 0,
-  "total_warnings": 1,
+  "total_warnings": 5,
   "errors": [],
   "warnings": [
-    "Missing optional files: ['data/raw/noaa_storm_events_extended.csv', 'data/raw/extended_market_data.csv', 'data/raw/extended_all_events.csv']"
+    "Missing optional files: ['data/raw/noaa_storm_events_extended.csv', 'data/raw/extended_market_data.csv', 'data/raw/extended_all_events.csv']",
+    "Market data: date: 1 missing values",
+    "Market data: symbol: 1 missing values",
+    "Market data: close: 24469 missing values",
+    "Market data: Price data analysis error: 'min'"
   ],
   "validation_results": {
     "file_structure": {
@@ -18,8 +22,8 @@
       "status": "PASS"
     },
     "storm_events": {
-      "rows": 250,
-      "columns": 7,
+      "rows": 1554063,
+      "columns": 6,
       "missing_values": {
         "date": 0,
         "event_type": 0,
@@ -29,23 +33,28 @@
       "status": "PASS"
     },
     "market_data": {
-      "rows": 12570,
-      "columns": 52,
-      "symbols": 10,
+      "rows": 30949,
+      "columns": 4,
+      "symbols": 6,
       "missing_values": {
-        "date": 0,
-        "symbol": 0,
-        "close": 0
+        "date": 1,
+        "symbol": 1,
+        "close": 24469
       },
       "duplicates": "0",
-      "issues": [],
-      "status": "PASS"
+      "issues": [
+        "date: 1 missing values",
+        "symbol: 1 missing values",
+        "close: 24469 missing values",
+        "Price data analysis error: 'min'"
+      ],
+      "status": "WARN"
     },
     "data_consistency": {
-      "overlap_days": 1671,
-      "storm_period": "2020-02-03 to 2024-08-31",
-      "market_period": "2020-01-02 to 2024-12-30",
-      "events_in_market_period": 67,
+      "overlap_days": 9280,
+      "storm_period": "2000-01-01 to 2025-05-31",
+      "market_period": "2000-01-03 to 2025-10-06",
+      "events_in_market_period": 1553796,
       "status": "PASS"
     }
   }

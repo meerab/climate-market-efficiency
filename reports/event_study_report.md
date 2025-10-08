@@ -1,7 +1,7 @@
 # Event Study Analysis: Market Reactions to Climate Events
 ============================================================
 
-**Analysis Date**: 2025-10-07
+**Analysis Date**: 2025-10-08
 **Event Window**: -5 to 5 days
 **Estimation Window**: 250 days
 **Market Index**: SPY
@@ -12,45 +12,29 @@ This event study analyzes market reactions to 19148 significant climate events.
 
 ### XLE (Energy Sector)
 
-- **Event Day Abnormal Return**: -0.0002 (-0.02%)
-- **Statistical Significance**: not significant (p = 0.0521)
+- **Event Day Abnormal Return**: -0.0006 (-0.06%)
+- **Statistical Significance**: significant (p = 0.0000)
 - **Direction**: negative abnormal returns
-- **Valid Events**: 14617
+- **Valid Events**: 18992
 
 ### SPY
 
 - **Event Day Abnormal Return**: -0.0000 (-0.00%)
 - **Statistical Significance**: not significant (p = nan)
 - **Direction**: positive abnormal returns
-- **Valid Events**: 14617
+- **Valid Events**: 18992
 
 ### QQQ
 
-- **Event Day Abnormal Return**: -0.0001 (-0.01%)
-- **Statistical Significance**: significant (p = 0.0132)
-- **Direction**: negative abnormal returns
-- **Valid Events**: 14617
-
-### EZU
-
-- **Event Day Abnormal Return**: 0.0003 (0.03%)
-- **Statistical Significance**: significant (p = 0.0001)
+- **Event Day Abnormal Return**: 0.0001 (0.01%)
+- **Statistical Significance**: not significant (p = 0.1335)
 - **Direction**: positive abnormal returns
-- **Valid Events**: 14617
-
-### VGK
-
-- **Event Day Abnormal Return**: 0.0002 (0.02%)
-- **Statistical Significance**: significant (p = 0.0275)
-- **Direction**: positive abnormal returns
-- **Valid Events**: 14617
+- **Valid Events**: 18992
 
 ## Key Findings
 
 ### Statistically Significant Results:
-- **QQQ**: negative abnormal returns of -0.0001 (p = 0.0132)
-- **EZU**: positive abnormal returns of 0.0003 (p = 0.0001)
-- **VGK**: positive abnormal returns of 0.0002 (p = 0.0275)
+- **XLE**: negative abnormal returns of -0.0006 (p = 0.0000)
 
 ## Methodology
 

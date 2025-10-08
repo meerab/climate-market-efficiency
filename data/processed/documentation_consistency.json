@@ -1,13 +1,13 @@
 {
   "actual_periods": {
-    "storm_events": "2020-02-03 to 2024-08-30",
-    "market_data": "2020-01-02 to 2024-12-30",
-    "overlap_period": "2020-02-03 to 2024-08-30"
+    "storm_events": "2000-01-03 to 2025-05-30",
+    "market_data": "2000-01-03 to 2025-10-06",
+    "overlap_period": "2000-01-03 to 2025-05-30"
   },
   "sample_size": {
-    "storm_events": 67,
-    "market_records": 12570,
-    "unique_market_dates": 1257
+    "storm_events": 1554063,
+    "market_records": 30949,
+    "unique_market_dates": 6479
   },
   "data_quality": {
     "missing_severity_rate": 0.0,
