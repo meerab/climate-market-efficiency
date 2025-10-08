@@ -17,10 +17,10 @@ import pandas as pd
 # Add parent directory to path
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from scripts.analysis.climate_event_study import EventStudyAnalysis
+from scripts.analysis.event_study import EventStudyAnalysis
 
 
-class TestEventStudyAnalysisMain(unittest.TestCase):
+class TestEventStudyAnalysis(unittest.TestCase):
     """Test cases for EventStudyAnalysis class."""
 
     def setUp(self):

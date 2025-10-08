@@ -25,7 +25,7 @@ from src.utils.config import (AnalysisConfig, DataConfig, LoggingConfig,
                               get_settings)
 
 
-class TestConfigAdvanced(unittest.TestCase):
+class TestConfiguration(unittest.TestCase):
     """Advanced test cases for config module."""
 
     def setUp(self):

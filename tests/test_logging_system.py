@@ -25,7 +25,7 @@ from src.utils.logging import (LoggerMixin, get_logger, log_api_call,
                                setup_logging)
 
 
-class TestLoggingAdvanced(unittest.TestCase):
+class TestLoggingSystem(unittest.TestCase):
     """Advanced test cases for logging module."""
 
     def setUp(self):

@@ -26,7 +26,7 @@ from src.utils.validation import (check_stationarity,
                                   validate_dataframe, validate_time_series)
 
 
-class TestValidationAdvanced(unittest.TestCase):
+class TestDataValidation(unittest.TestCase):
     """Advanced test cases for validation module."""
 
     def test_validate_dataframe_with_required_columns(self):

@@ -24,7 +24,7 @@ sys.path.insert(
 from src.utils.cache import CacheManager
 
 
-class TestCacheManagerAdvanced(unittest.TestCase):
+class TestCacheManager(unittest.TestCase):
     """Advanced test cases for CacheManager class."""
 
     def setUp(self):
