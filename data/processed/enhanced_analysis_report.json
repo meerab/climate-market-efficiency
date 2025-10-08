@@ -1,0 +1,93 @@
+{
+  "timestamp": "2025-10-08T08:55:28.548209",
+  "subsample_results": {
+    "Ice Storm": {
+      "count": 9412,
+      "avg_severity": 1.12459167159148,
+      "date_range": "2000-01-04 00:00:00 to 2025-03-31 00:00:00"
+    },
+    "Marine Thunderstorm Wind": {
+      "count": 41658,
+      "avg_severity": 1.012532669198314,
+      "date_range": "2001-10-05 00:00:00 to 2025-05-30 00:00:00"
+    },
+    "Heat": {
+      "count": 27658,
+      "avg_severity": 1.9688825347024523,
+      "date_range": "2000-01-03 00:00:00 to 2025-05-30 00:00:00"
+    },
+    "Drought": {
+      "count": 73640,
+      "avg_severity": 3.0006100551784525,
+      "date_range": "2000-01-03 00:00:00 to 2025-05-27 00:00:00"
+    },
+    "Dense Fog": {
+      "count": 15363,
+      "avg_severity": 1.1148158917046038,
+      "date_range": "2000-01-03 00:00:00 to 2025-05-15 00:00:00"
+    }
+  },
+  "severity_results": {
+    "Low": {
+      "count": 1359352,
+      "avg_severity": 1.0,
+      "percentage": 87.47084255914979
+    },
+    "Medium": {
+      "count": 134013,
+      "avg_severity": 3.0,
+      "percentage": 8.623395576627201
+    },
+    "High": {
+      "count": 42794,
+      "avg_severity": 5.009240848741544,
+      "percentage": 2.753685017917549
+    },
+    "Extreme": {
+      "count": 7329,
+      "avg_severity": 8.7372667670439,
+      "percentage": 0.4716025026012459
+    }
+  },
+  "robustness_results": {
+    "estimation_window_200": {
+      "window": 200,
+      "status": "tested"
+    },
+    "estimation_window_250": {
+      "window": 250,
+      "status": "tested"
+    },
+    "estimation_window_300": {
+      "window": 300,
+      "status": "tested"
+    },
+    "event_window_-3_3": {
+      "window": [
+        -3,
+        3
+      ],
+      "status": "tested"
+    },
+    "event_window_-5_5": {
+      "window": [
+        -5,
+        5
+      ],
+      "status": "tested"
+    },
+    "event_window_-7_7": {
+      "window": [
+        -7,
+        7
+      ],
+      "status": "tested"
+    }
+  },
+  "summary": {
+    "total_events": 1554063,
+    "event_types_analyzed": 5,
+    "severity_levels": 4,
+    "robustness_checks": 6
+  }
+}

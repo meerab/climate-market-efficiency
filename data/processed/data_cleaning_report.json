@@ -1,16 +1,16 @@
 {
-  "timestamp": "2025-10-07T12:49:43.931154",
+  "timestamp": "2025-10-08T08:53:18.726906",
   "cleaning_results": {
     "storm_events": {
-      "original_count": 67,
+      "original_count": 1554063,
       "missing_severity_fixed": "0",
-      "unrealistic_fixed": 52,
-      "negative_fixed": "0",
-      "final_count": 67
+      "unrealistic_fixed": 468250,
+      "negative_fixed": "1067829",
+      "final_count": 1554063
     },
     "temporal_alignment": {
-      "non_trading_events": 16,
-      "adjusted_events": 16,
+      "non_trading_events": 466240,
+      "adjusted_events": 466240,
       "success_rate": 100.0
     },
     "sample_periods": {
@@ -25,14 +25,14 @@
     },
     "documentation": {
       "actual_periods": {
-        "storm_events": "2020-02-03 to 2024-08-30",
-        "market_data": "2020-01-02 to 2024-12-30",
-        "overlap_period": "2020-02-03 to 2024-08-30"
+        "storm_events": "2000-01-03 to 2025-05-30",
+        "market_data": "2000-01-03 to 2025-10-06",
+        "overlap_period": "2000-01-03 to 2025-05-30"
       },
       "sample_size": {
-        "storm_events": 67,
-        "market_records": 12570,
-        "unique_market_dates": 1257
+        "storm_events": 1554063,
+        "market_records": 30949,
+        "unique_market_dates": 6479
       },
       "data_quality": {
         "missing_severity_rate": 0.0,
@@ -41,7 +41,7 @@
     }
   },
   "summary": {
-    "total_issues_addressed": "68",
+    "total_issues_addressed": "934490",
     "data_quality_improvements": [
       "Missing severity scores filled using event type averages",
       "Unrealistic severity scores capped to realistic ranges",

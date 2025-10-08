@@ -167,6 +167,18 @@ class DataValidator:
         try:
             df = pd.read_csv("data/raw/market_data.csv")
 
+            # Handle malformed market data with duplicate columns
+            if "close" in df.columns:
+                # Check if we have multiple close columns (malformed data)
+                close_cols = [col for col in df.columns if col.startswith("close")]
+                if len(close_cols) > 1:
+                    print(
+                        f"⚠ Found {len(close_cols)} 'close' columns - using first one"
+                    )
+                    # Use the first close column and drop others
+                    df = df.drop(columns=close_cols[1:])
+                    df = df.rename(columns={close_cols[0]: "close"})
+
             # Basic structure validation
             required_columns = ["date", "symbol", "close"]
             missing_columns = [col for col in required_columns if col not in df.columns]
@@ -202,11 +214,15 @@ class DataValidator:
 
             # Check price data
             if "close" in df.columns:
-                price_stats = df["close"].describe()
-                if price_stats["min"] <= 0:
-                    issues.append("Non-positive prices found")
-                if price_stats["max"] > 10000:
-                    issues.append("Unrealistically high prices found")
+                # Handle potential issues with price data
+                try:
+                    price_stats = df["close"].describe()
+                    if price_stats["min"] <= 0:
+                        issues.append("Non-positive prices found")
+                    if price_stats["max"] > 10000:
+                        issues.append("Unrealistically high prices found")
+                except Exception as e:
+                    issues.append(f"Price data analysis error: {str(e)}")
 
             # Check for duplicate records
             duplicates = df.duplicated().sum()
