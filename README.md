@@ -47,13 +47,22 @@ source venv/bin/activate  # On Windows: venv\Scripts\activate
 # Install dependencies
 pip install -r requirements.txt
 
+# Extract NOAA data (if needed for full analysis)
+python extract_noaa_data.py
+
 # Clean and validate data
 python clean_data.py
+python clean_eu_data.py  # Clean EU data quality issues
 python validate_data.py
 
 # Run complete analysis
 python event_study_analysis.py
 ```
+
+**Repository Optimization**: The repository has been optimized for efficiency:
+- **NOAA Data**: Compressed from 1.3GB to 247MB (use `extract_noaa_data.py` when needed)
+- **Figures**: Optimized to keep only highest quality figures (9 core figures)
+- **Total Size**: Reduced from 1.8GB to 774MB
 
 ### Docker Setup
 
@@ -84,11 +93,15 @@ open http://localhost:8501
 
 ### Updated Sample Period (2000–2025)
 - **US Raw Universe**: ~1,554,063 storm-event records
-- **EU Raw Universe**: ~1,372 records
+- **EU Raw Universe**: ~1,372 records (cleaned to 438 high-quality events, 2005-2025)
 - **Analyzed Sample**: 250 non-overlapping, high-severity events with adequate market data (constructed from raw universe per criteria below)
-- **Time Period**: 26 years (2000–2025)
+- **Time Period**: 26 years (2000–2025) for USA; 21 years (2005–2025) for EU after data cleaning
 - **Markets (US)**: XLE, SPY, QQQ
 - **Markets (EU)**: EZU, VGK
+
+**Important Note on Data Collection Differences**: The dramatic difference in event counts (USA: ~1.55M vs EU: ~1.4K) reflects fundamentally different data collection methodologies. The NOAA database includes comprehensive reporting of all weather events (including minor events like hail, thunderstorm wind), while EMDAT focuses only on significant disasters meeting international reporting thresholds. This is NOT a reflection of actual climate differences but rather different reporting standards.
+
+**EU Data Quality Enhancement**: The original EU dataset contained significant data quality issues including artificial aggregation patterns (21.2% of events occurred on the first day of months). We implemented comprehensive data cleaning procedures that removed 68.1% of the original EU events, resulting in a cleaned dataset of 438 high-quality events from 2005-2025. This ensures that EU timeline analysis reflects actual event patterns rather than data collection artifacts.
 
 ### Event Types (actual counts)
 - **Tornadoes**: 67 events
@@ -107,6 +120,23 @@ open http://localhost:8501
 ---
 
 ## Analysis Results (2000–2025)
+
+### Comprehensive Regional Analysis
+
+Our analysis now includes comprehensive figures covering both USA and EU markets over the full 2000-2025 period:
+
+#### Regional Comparison Figures
+- **Event Counts by Type**: `reports/figures/event_counts_by_type_regional_comparison.png`
+- **Severity Distribution**: `reports/figures/severity_distribution_regional_comparison.png`
+- **Event Timeline**: `reports/figures/event_timeline_regional_comparison.png`
+- **Regional Event Summary**: `reports/figures/regional_event_summary.png`
+
+#### Cumulative Abnormal Returns (CAR) Analysis
+- **SPY**: `reports/figures/avg_car_spy_regional_comparison.png`
+- **XLE**: `reports/figures/avg_car_xle_regional_comparison.png`
+- **QQQ**: `reports/figures/avg_car_qqq_regional_comparison.png`
+- **EZU**: `reports/figures/avg_car_ezu_regional_comparison.png`
+- **VGK**: `reports/figures/avg_car_vgk_regional_comparison.png`
 
 ### Regional Figures
 - US-only: `reports/figures/event_study_analysis_us.png`
