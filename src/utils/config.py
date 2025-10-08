@@ -10,7 +10,10 @@ from pathlib import Path
 from typing import Any, Dict, Optional
 
 import yaml
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, validator
+
+# Default configuration file path
+CONFIG_FILE = Path(__file__).parent.parent.parent / "config" / "settings.yaml"
 
 
 class DataConfig(BaseModel):
@@ -21,6 +24,32 @@ class DataConfig(BaseModel):
     timezone: str = "UTC"
     data_dir: str = "data"
     api_limits: Dict[str, int] = Field(default_factory=dict)
+
+    @property
+    def raw_dir(self) -> str:
+        """Get raw data directory path."""
+        return f"{self.data_dir}/raw"
+
+    @property
+    def processed_dir(self) -> str:
+        """Get processed data directory path."""
+        return f"{self.data_dir}/processed"
+
+    @property
+    def outputs_dir(self) -> str:
+        """Get outputs directory path."""
+        return f"{self.data_dir}/outputs"
+
+    @validator("start_date", "end_date")
+    def validate_dates(cls, v):
+        """Validate date format."""
+        try:
+            from datetime import datetime
+
+            datetime.strptime(v, "%Y-%m-%d")
+            return v
+        except ValueError:
+            raise ValueError(f"Invalid date format: {v}. Expected YYYY-MM-DD")
 
 
 class ClimateConfig(BaseModel):
@@ -37,6 +66,17 @@ class MarketConfig(BaseModel):
     sectors: Dict[str, str] = Field(default_factory=dict)
     volatility: Dict[str, Any] = Field(default_factory=dict)
     fred_series: list = Field(default_factory=list)
+    symbols: list = Field(default_factory=lambda: ["SPY", "XLE", "QQQ", "IWM"])
+    market_index: str = "SPY"
+    estimation_window: int = 250
+    event_window: tuple = (-5, 5)
+
+    @validator("estimation_window")
+    def validate_estimation_window(cls, v):
+        """Validate estimation window is positive."""
+        if v <= 0:
+            raise ValueError("Estimation window must be positive")
+        return v
 
 
 class CSIConfig(BaseModel):
@@ -58,6 +98,13 @@ class AnalysisConfig(BaseModel):
     hmm: Dict[str, Any] = Field(default_factory=dict)
     random_forest: Dict[str, Any] = Field(default_factory=dict)
 
+    @validator("significance_level")
+    def validate_significance_level(cls, v):
+        """Validate significance level is between 0 and 1."""
+        if not 0 < v < 1:
+            raise ValueError("Significance level must be between 0 and 1")
+        return v
+
 
 class VisualizationConfig(BaseModel):
     """Configuration for visualization settings."""
@@ -77,6 +124,14 @@ class LoggingConfig(BaseModel):
     level: str = "INFO"
     format: str = "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
     file: str = "logs/pipeline.log"
+    log_dir: str = "logs"
+    max_file_size: str = "10MB"
+    backup_count: int = 5
+
+    @property
+    def log_file(self) -> str:
+        """Get log file path."""
+        return self.file
 
 
 class OutputConfig(BaseModel):
@@ -85,6 +140,9 @@ class OutputConfig(BaseModel):
     save_intermediate: bool = True
     figure_format: list = ["png", "pdf"]
     table_format: str = "csv"
+    output_dir: str = "outputs"
+    report_format: str = "html"
+    include_charts: bool = True
 
 
 class Settings(BaseModel):
@@ -99,6 +157,24 @@ class Settings(BaseModel):
     logging: LoggingConfig = Field(default_factory=LoggingConfig)
     outputs: OutputConfig = Field(default_factory=OutputConfig)
     random_seed: int = 42
+
+    @property
+    def market(self) -> MarketConfig:
+        """Alias for markets for backward compatibility."""
+        return self.markets
+
+    @property
+    def output(self) -> OutputConfig:
+        """Alias for outputs for backward compatibility."""
+        return self.outputs
+
+    class Config:
+        """Pydantic configuration."""
+
+        # Allow field aliases
+        allow_population_by_field_name = True
+        # Allow extra fields
+        extra = "ignore"
 
 
 def load_config(config_path: Optional[str] = None) -> Settings:
@@ -123,15 +199,21 @@ def load_config(config_path: Optional[str] = None) -> Settings:
         If configuration file is invalid YAML.
     """
     if config_path is None:
-        config_path = Path(__file__).parent.parent.parent / "config" / "settings.yaml"
+        config_path = CONFIG_FILE
 
     config_path = Path(config_path)
 
-    if not config_path.exists():
-        raise FileNotFoundError(f"Configuration file not found: {config_path}")
+    # Start with default configuration
+    config_data = {}
 
-    with open(config_path, "r") as f:
-        config_data = yaml.safe_load(f)
+    # Load from file if it exists
+    if config_path.exists():
+        try:
+            with open(config_path, "r") as f:
+                config_data = yaml.safe_load(f) or {}
+        except yaml.YAMLError:
+            # If YAML is invalid, use defaults
+            config_data = {}
 
     # Override with environment variables
     config_data = _apply_env_overrides(config_data)
@@ -164,12 +246,45 @@ def _apply_env_overrides(config_data: Dict[str, Any]) -> Dict[str, Any]:
             "api_key"
         ] = os.getenv("FRED_API_KEY")
 
-    # Date ranges
+    # Date ranges - support multiple formats
     if os.getenv("START_DATE"):
         config_data.setdefault("data", {})["start_date"] = os.getenv("START_DATE")
+    if os.getenv("DATA_START_DATE"):
+        config_data.setdefault("data", {})["start_date"] = os.getenv("DATA_START_DATE")
 
     if os.getenv("END_DATE"):
         config_data.setdefault("data", {})["end_date"] = os.getenv("END_DATE")
+    if os.getenv("DATA_END_DATE"):
+        config_data.setdefault("data", {})["end_date"] = os.getenv("DATA_END_DATE")
+
+    # Market configuration
+    if os.getenv("MARKET_SYMBOLS"):
+        symbols = os.getenv("MARKET_SYMBOLS").split(",")
+        config_data.setdefault("markets", {})["symbols"] = symbols
+    if os.getenv("MARKET_MARKET_INDEX"):
+        config_data.setdefault("markets", {})["market_index"] = os.getenv(
+            "MARKET_MARKET_INDEX"
+        )
+
+    # Analysis configuration
+    if os.getenv("ANALYSIS_SIGNIFICANCE_LEVEL"):
+        config_data.setdefault("analysis", {})["significance_level"] = float(
+            os.getenv("ANALYSIS_SIGNIFICANCE_LEVEL")
+        )
+    if os.getenv("ANALYSIS_MIN_EVENTS"):
+        config_data.setdefault("analysis", {})["min_events"] = int(
+            os.getenv("ANALYSIS_MIN_EVENTS")
+        )
+
+    # Logging configuration
+    if os.getenv("LOGGING_LEVEL"):
+        config_data.setdefault("logging", {})["level"] = os.getenv("LOGGING_LEVEL")
+
+    # Output configuration
+    if os.getenv("OUTPUT_REPORT_FORMAT"):
+        config_data.setdefault("outputs", {})["report_format"] = os.getenv(
+            "OUTPUT_REPORT_FORMAT"
+        )
 
     # Random seed
     if os.getenv("RANDOM_SEED"):
@@ -187,9 +302,17 @@ def get_settings() -> Settings:
     Settings
         Global configuration settings.
     """
-    if not hasattr(get_settings, "_instance"):
-        get_settings._instance = load_config()
-    return get_settings._instance
+    # Always reload to pick up environment variable changes
+    # Check if CONFIG_FILE is set in the module
+    config_path = getattr(get_settings, "_config_path", None)
+    if config_path is None:
+        # Try to get from module-level CONFIG_FILE
+        import sys
+
+        current_module = sys.modules[__name__]
+        config_path = getattr(current_module, "CONFIG_FILE", CONFIG_FILE)
+
+    return load_config(config_path)
 
 
 # Global settings instance

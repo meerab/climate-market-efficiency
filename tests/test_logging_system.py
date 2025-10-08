@@ -98,7 +98,9 @@ class TestLoggingSystem(unittest.TestCase):
         class TestClass(LoggerMixin):
             def test_method(self):
                 logger = self.logger
-                self.assertIsInstance(logger, logging.Logger)
+                # Use isinstance instead of self.assertIsInstance
+                if not isinstance(logger, logging.Logger):
+                    raise AssertionError(f"Expected logging.Logger, got {type(logger)}")
                 logger.info("Test method called")
                 return True
 
@@ -112,8 +114,13 @@ class TestLoggingSystem(unittest.TestCase):
         class TestClass(LoggerMixin):
             def test_get_logger(self):
                 logger = self.get_logger("custom_name")
-                self.assertIsInstance(logger, logging.Logger)
-                self.assertEqual(logger.name, "custom_name")
+                # Use isinstance instead of self.assertIsInstance
+                if not isinstance(logger, logging.Logger):
+                    raise AssertionError(f"Expected logging.Logger, got {type(logger)}")
+                if logger.name != "custom_name":
+                    raise AssertionError(
+                        f"Expected logger name 'custom_name', got '{logger.name}'"
+                    )
                 return logger
 
         test_obj = TestClass()

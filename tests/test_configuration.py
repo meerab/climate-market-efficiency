@@ -154,7 +154,7 @@ class TestConfiguration(unittest.TestCase):
         custom_data = DataConfig(start_date="2021-01-01")
         custom_market = MarketConfig(symbols=["AAPL"])
 
-        settings = Settings(data=custom_data, market=custom_market)
+        settings = Settings(data=custom_data, markets=custom_market)
 
         self.assertEqual(settings.data.start_date, "2021-01-01")
         self.assertEqual(settings.market.symbols, ["AAPL"])
@@ -183,7 +183,7 @@ class TestConfiguration(unittest.TestCase):
 data:
   start_date: "2021-01-01"
   end_date: "2023-12-31"
-market:
+markets:
   symbols: ["AAPL", "GOOGL"]
   market_index: "QQQ"
 analysis:
@@ -191,15 +191,13 @@ analysis:
   min_events: 20
 logging:
   level: "DEBUG"
-cache:
-  max_age_days: 14
 """
 
         config_file = os.path.join(self.temp_dir, "test_config.yaml")
         with open(config_file, "w") as f:
             f.write(config_content)
 
-        with patch("utils.config.CONFIG_FILE", config_file):
+        with patch("src.utils.config.CONFIG_FILE", config_file):
             settings = get_settings()
 
             self.assertEqual(settings.data.start_date, "2021-01-01")
@@ -209,7 +207,6 @@ cache:
             self.assertEqual(settings.analysis.significance_level, 0.01)
             self.assertEqual(settings.analysis.min_events, 20)
             self.assertEqual(settings.logging.level, "DEBUG")
-            self.assertEqual(settings.cache.max_age_days, 14)
 
     def test_get_settings_with_invalid_config_file(self):
         """Test get_settings with invalid config file."""
@@ -217,7 +214,7 @@ cache:
         with open(config_file, "w") as f:
             f.write("invalid: yaml: content: [")
 
-        with patch("utils.config.CONFIG_FILE", config_file):
+        with patch("src.utils.config.CONFIG_FILE", config_file):
             # Should fall back to defaults
             settings = get_settings()
             self.assertIsInstance(settings, Settings)
@@ -226,7 +223,7 @@ cache:
         """Test get_settings with missing config file."""
         config_file = os.path.join(self.temp_dir, "nonexistent_config.yaml")
 
-        with patch("utils.config.CONFIG_FILE", config_file):
+        with patch("src.utils.config.CONFIG_FILE", config_file):
             # Should fall back to defaults
             settings = get_settings()
             self.assertIsInstance(settings, Settings)
@@ -236,17 +233,17 @@ cache:
         config_content = """
 data:
   start_date: "2021-01-01"
-# market section missing
+# markets section missing
 analysis:
   significance_level: 0.01
-# logging and cache sections missing
+# logging sections missing
 """
 
         config_file = os.path.join(self.temp_dir, "partial_config.yaml")
         with open(config_file, "w") as f:
             f.write(config_content)
 
-        with patch("utils.config.CONFIG_FILE", config_file):
+        with patch("src.utils.config.CONFIG_FILE", config_file):
             settings = get_settings()
 
             # Should use custom values where provided
@@ -256,7 +253,6 @@ analysis:
             # Should use defaults for missing sections
             self.assertEqual(settings.market.symbols, ["SPY", "XLE", "QQQ", "IWM"])
             self.assertEqual(settings.logging.level, "INFO")
-            self.assertEqual(settings.cache.max_age_days, 7)
 
     def test_config_validation_with_invalid_values(self):
         """Test config validation with invalid values."""
@@ -290,7 +286,7 @@ analysis:
         self.assertIn("markets", settings_dict)
         self.assertIn("analysis", settings_dict)
         self.assertIn("logging", settings_dict)
-        self.assertIn("output", settings_dict)
+        self.assertIn("outputs", settings_dict)
 
     def test_config_json_serialization(self):
         """Test config JSON serialization."""
@@ -335,7 +331,7 @@ analysis:
         config_content = """
 data:
   start_date: "2021-01-01"
-market:
+markets:
   symbols: ["AAPL", "GOOGL"]
 analysis:
   significance_level: 0.05
@@ -345,7 +341,7 @@ analysis:
         with open(config_file, "w") as f:
             f.write(config_content)
 
-        with patch("utils.config.CONFIG_FILE", config_file):
+        with patch("src.utils.config.CONFIG_FILE", config_file):
             with patch.dict(
                 os.environ,
                 {

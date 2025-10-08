@@ -288,10 +288,9 @@ class TestMarketDataCollector(unittest.TestCase):
                 "utils.market_collector.argparse.ArgumentParser.parse_args"
             ) as mock_parse:
                 mock_parse.return_value = MagicMock(
-                    symbols=["AAPL", "GOOGL"],
+                    symbols="AAPL,GOOGL",
                     start="2020-01-01",
                     end="2020-01-02",
-                    output="test_output.csv",
                 )
 
                 with patch("utils.market_collector.collect_prices") as mock_collect:
@@ -312,10 +311,9 @@ class TestMarketDataCollector(unittest.TestCase):
                 "utils.market_collector.argparse.ArgumentParser.parse_args"
             ) as mock_parse:
                 mock_parse.return_value = MagicMock(
-                    symbols=["AAPL"],
+                    symbols="AAPL",
                     start="2020-01-01",
                     end="2020-01-02",
-                    output="market_data.csv",
                 )
 
                 with patch("utils.market_collector.collect_prices") as mock_collect:
