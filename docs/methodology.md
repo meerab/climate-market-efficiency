@@ -1,5 +1,40 @@
 # Methodology Documentation
 
+## 📈 **COMPREHENSIVE FIGURE GENERATION**
+
+### **Regional Analysis (2000-2025)**
+
+Our analysis includes comprehensive figures covering both USA and EU markets over the full 2000-2025 period:
+
+#### **Regional Comparison Figures**
+- **Event Counts by Type**: Side-by-side comparison of event frequency by type for USA and EU
+- **Severity Distribution**: Distribution of event severity scores across both regions
+- **Event Timeline**: Monthly event counts over the 26-year period
+- **Regional Event Summary**: Multi-panel analysis including annual counts, top event types, severity comparison, and monthly patterns
+
+#### **Cumulative Abnormal Returns (CAR) Analysis**
+- **SPY**: S&P 500 ETF response to climate events
+- **XLE**: Energy sector ETF response to climate events  
+- **QQQ**: Technology sector ETF response to climate events
+- **EZU**: Eurozone ETF response to climate events
+- **VGK**: European broad market ETF response to climate events
+
+### **Figure Generation Process**
+
+The comprehensive figures are generated using `generate_comprehensive_figures.py`, which:
+
+1. **Loads Data**: Processes storm events and market data for both regions
+2. **Filters by Date**: Ensures coverage of the full 2000-2025 period
+3. **Creates Visualizations**: Generates publication-ready figures with consistent styling
+4. **Saves Outputs**: Saves figures to both `reports/figures/` and `paper/figures/` directories
+
+### **Data Coverage**
+
+- **USA Storm Events**: ~1.55 million records (2000-2025)
+- **EU Storm Events**: ~1,372 records (2000-2025)
+- **Market Data**: Daily returns for all symbols (2000-2025)
+- **Event Types**: 8 categories including hurricanes, tornadoes, floods, wildfires, heat waves, droughts, wind, hail
+
 ## 📊 **EVENT STUDY METHODOLOGY**
 
 ### **Theoretical Foundation**

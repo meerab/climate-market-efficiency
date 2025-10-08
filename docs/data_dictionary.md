@@ -6,6 +6,35 @@ This document provides detailed information about all data sources, variables, a
 
 ---
 
+## 📈 **COMPREHENSIVE FIGURE OUTPUTS**
+
+### **Regional Analysis Figures (2000-2025)**
+
+Our analysis generates comprehensive figures covering both USA and EU markets over the full 2000-2025 period:
+
+#### **Regional Comparison Figures**
+| Figure Name | Description | Data Coverage |
+|-------------|-------------|---------------|
+| `event_counts_by_type_regional_comparison.png` | Side-by-side comparison of event frequency by type for USA and EU | 2000-2025 |
+| `severity_distribution_regional_comparison.png` | Distribution of event severity scores across both regions | 2000-2025 |
+| `event_timeline_regional_comparison.png` | Monthly event counts over the 26-year period | 2000-2025 |
+| `regional_event_summary.png` | Multi-panel analysis including annual counts, top event types, severity comparison, and monthly patterns | 2000-2025 |
+
+#### **Cumulative Abnormal Returns (CAR) Analysis**
+| Figure Name | Symbol | Description | Data Coverage |
+|-------------|--------|-------------|---------------|
+| `avg_car_spy_regional_comparison.png` | SPY | S&P 500 ETF response to climate events | 2000-2025 |
+| `avg_car_xle_regional_comparison.png` | XLE | Energy sector ETF response to climate events | 2000-2025 |
+| `avg_car_qqq_regional_comparison.png` | QQQ | Technology sector ETF response to climate events | 2000-2025 |
+| `avg_car_ezu_regional_comparison.png` | EZU | Eurozone ETF response to climate events | 2000-2025 |
+| `avg_car_vgk_regional_comparison.png` | VGK | European broad market ETF response to climate events | 2000-2025 |
+
+### **Data Coverage Summary**
+- **USA Storm Events**: ~1.55 million records (2000-2025)
+- **EU Storm Events**: ~1,372 records (2000-2025)
+- **Market Data**: Daily returns for all symbols (2000-2025)
+- **Event Types**: 8 categories including hurricanes, tornadoes, floods, wildfires, heat waves, droughts, wind, hail
+
 ## 📁 **DATA SOURCES**
 
 ### **1. NOAA Storm Events Database**

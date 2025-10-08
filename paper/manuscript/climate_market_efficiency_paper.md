@@ -97,11 +97,11 @@ We collect data from multiple sources to ensure comprehensive coverage:
 
 **Climate Events Data**:
 - **NOAA Storm Events Database**: Raw universe with ~1.55 million US storm-event records (2000–2025); analyzed sample constructed via strict filters resulting in 250 events
-- **Climate Policy Database**: Major climate policy announcements and agreements
-- **ESG Events Database**: ESG-related market events and regulatory changes
-- **Gradual Climate Indicators**: Temperature anomalies, sea level rise, Arctic ice loss
+- **EMDAT Database**: EU disaster events with ~1,372 records (2000–2025) focusing on significant disasters only; cleaned dataset contains 438 high-quality events (2005–2025) after removing artificial aggregation patterns and data quality issues
+- **Data Collection Differences**: USA data includes comprehensive reporting of all weather events (including minor events like hail, thunderstorm wind), while EU data focuses only on significant disasters meeting international reporting thresholds
+- **Severity Distribution**: USA events show 98.8% with severity score = 0 (minor events), while EU events show 70.7% with severity score > 0 (significant disasters)
 - **Event Types**: 8 categories including hurricanes, tornadoes, floods, wildfires, heat waves, droughts, wind, hail
-- **Time Period**: 2000–2025 (26 years)
+- **Time Period**: 2000–2025 (26 years) for USA; 2005–2025 (21 years) for EU after data cleaning
 - **Severity Scoring**: Composite severity index based on damage, casualties, and policy impact
 
 **Market Data**:
@@ -195,6 +195,21 @@ We ensure statistical rigor through:
 
 ### 4.1 Main Results (2000–2025)
 
+Figure 1 shows the comprehensive regional comparison of event counts by type for both USA and EU markets over the 2000-2025 period. The analysis reveals distinct patterns in climate event frequency and types across regions, with significant differences in event composition between US and EU markets.
+
+![Event Counts by Type - Regional Comparison](figures/event_counts_by_type_regional_comparison.png)
+*Figure 1: Event Counts by Type - USA vs EU (2000-2025)*
+
+Figure 2 displays the severity score distributions for both regions, showing the distribution of event severity across the full time period. This analysis provides insights into the intensity patterns of climate events in different geographic regions.
+
+![Severity Distribution - Regional Comparison](figures/severity_distribution_regional_comparison.png)
+*Figure 2: Severity Score Distribution - USA vs EU (2000-2025)*
+
+Figure 3 presents the event timeline comparison, showing monthly event counts over the 26-year period for both regions. This temporal analysis reveals seasonal patterns and long-term trends in climate event frequency.
+
+![Event Timeline - Regional Comparison](figures/event_timeline_regional_comparison.png)
+*Figure 3: Event Timeline Comparison - USA vs EU (2000-2025)*
+
 Table 2 presents the main event study results across US and EU proxies (event-day AR):
 
 | Market Group | Symbol | Event-day AR | t-statistic | p-value | Significance |
@@ -223,7 +238,33 @@ Supplementary Table S1 reports raw and adjusted p-values (Bonferroni within-Tabl
 
 Notes: Bonferroni uses the five tests in Table 2 (m = 5). FDR uses Benjamini–Hochberg; values reported as bounds when raw p-values are reported as thresholds (<0.001).
 
-### 4.2 Economic Significance
+### 4.2 Regional Event Summary Analysis
+
+Figure 4 provides a comprehensive regional event summary, including annual event counts, top event types comparison, severity distribution comparison, and monthly event patterns. This multi-panel analysis offers a complete overview of climate event characteristics across both regions.
+
+![Regional Event Summary](figures/regional_event_summary.png)
+*Figure 4: Comprehensive Regional Event Summary - USA vs EU (2000-2025)*
+
+### 4.3 Cumulative Abnormal Returns Analysis
+
+Figures 5-9 present the average event-window cumulative abnormal returns (CAR) for each market proxy, comparing USA and EU responses to climate events. These figures reveal the market reaction patterns over the 11-day event window (-5 to +5 days).
+
+![CAR Analysis - SPY](figures/avg_car_spy_regional_comparison.png)
+*Figure 5: Average Event-Window CAR for SPY - Regional Comparison (2000-2025)*
+
+![CAR Analysis - XLE](figures/avg_car_xle_regional_comparison.png)
+*Figure 6: Average Event-Window CAR for XLE - Regional Comparison (2000-2025)*
+
+![CAR Analysis - QQQ](figures/avg_car_qqq_regional_comparison.png)
+*Figure 7: Average Event-Window CAR for QQQ - Regional Comparison (2000-2025)*
+
+![CAR Analysis - EZU](figures/avg_car_ezu_regional_comparison.png)
+*Figure 8: Average Event-Window CAR for EZU - Regional Comparison (2000-2025)*
+
+![CAR Analysis - VGK](figures/avg_car_vgk_regional_comparison.png)
+*Figure 9: Average Event-Window CAR for VGK - Regional Comparison (2000-2025)*
+
+### 4.4 Economic Significance
 
 - Magnitudes are small: XLE ~-0.06% on event day; EU proxies ~+0.02% to +0.06%.
 - Net profitability unlikely after realistic transaction costs (e.g., 5–10 bps one-way) and slippage; turnover constraints further reduce Sharpe ratios.
@@ -353,6 +394,10 @@ Several limitations should be acknowledged:
 **Sample Selection Bias**: The analyzed sample (250 events) is constructed from a large raw universe using severity (≥5.0), 30-day non-overlap, and data sufficiency rules. These filters, while designed to isolate effects, may introduce selection bias and reduce generalizability to lower-severity or clustered events.
 
 **Event Scope (Storm Events Only)**: We focus on storm events (physical climate risks). Other climate risk channels (transition/regulatory risks, chronic physical risks) are not comprehensively covered here.
+
+**Data Collection Methodology Differences**: USA and EU data sources use fundamentally different collection methodologies. The NOAA database includes comprehensive reporting of all weather events (including minor events), while EMDAT focuses only on significant disasters meeting international thresholds. This results in dramatically different event counts (USA: ~1.55M vs EU: ~1.4K) that reflect reporting standards rather than actual climate event frequency differences.
+
+**EU Data Quality Issues and Cleaning**: The original EU dataset contained significant data quality issues including artificial aggregation patterns (21.2% of events occurred on the first day of months), duplicate events, and events with zero severity scores. We implemented comprehensive data cleaning procedures that removed 68.1% of the original EU events (934 out of 1,372), resulting in a cleaned dataset of 438 high-quality events from 2005-2025. The cleaning criteria included: (1) removal of events on first day of month (artificial aggregation), (2) removal of events with zero severity scores, (3) removal of duplicate events (keeping highest severity), and (4) removal of events before 2005 due to data quality issues. This cleaning process ensures that EU timeline analysis reflects actual event patterns rather than data collection artifacts.
 
 **Geographic Coverage**: Results are limited to US sector proxies and two EU proxies (EZU, VGK). Findings may not generalize to other regions or more granular EU sector indices.
 

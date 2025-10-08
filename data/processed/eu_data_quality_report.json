@@ -1,0 +1,34 @@
+{
+  "original_events": 1372,
+  "cleaned_events": 438,
+  "events_removed": 934,
+  "removal_percentage": 68.07580174927114,
+  "cleaning_criteria": [
+    "Removed events on first day of month (artificial aggregation)",
+    "Removed events with zero severity score",
+    "Removed duplicate events (kept highest severity)",
+    "Removed events before 2005 (data quality issues)"
+  ],
+  "date_range_original": "2000-01-01 to 2025-07-29",
+  "date_range_cleaned": "2005-01-07 to 2025-07-29",
+  "severity_stats_original": {
+    "count": 1372.0,
+    "mean": 11.971785375891718,
+    "std": 16.182449354394862,
+    "min": 0.0,
+    "25%": 0.0,
+    "50%": 5.662779574452809,
+    "75%": 16.42467211805597,
+    "max": 99.99999999648152
+  },
+  "severity_stats_cleaned": {
+    "count": 438.0,
+    "mean": 18.93527599892141,
+    "std": 19.56353607283842,
+    "min": 2.4388264162536495,
+    "25%": 4.877652832507299,
+    "50%": 10.712099759243989,
+    "75%": 25.190096639077673,
+    "max": 99.99999999648152
+  }
+}

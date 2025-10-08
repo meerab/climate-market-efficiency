@@ -255,7 +255,50 @@ ls -la data/processed/streamlined_results_summary.csv
 🎉 ANALYSIS COMPLETED SUCCESSFULLY!
 ```
 
-### **Step 2: Enhanced Analysis**
+### **Step 2: Generate Comprehensive Figures (2000-2025)**
+
+```bash
+# Generate comprehensive regional figures
+python generate_comprehensive_figures.py
+```
+
+**Expected Output:**
+```
+Generating comprehensive figures for 2000-2025...
+============================================================
+Loading data...
+Loaded 1555435 storm events
+Loaded 1372 EU storm events
+Loaded 30948 market data records
+
+Generating regional comparison figures...
+
+Generating CAR analysis figures...
+Generated CAR figure for SPY
+Generated CAR figure for XLE
+Generated CAR figure for QQQ
+Generated CAR figure for EZU
+Generated CAR figure for VGK
+
+============================================================
+Figure generation completed!
+Figures saved to:
+ - reports/figures
+ - paper/figures
+```
+
+**Generated Figures:**
+- `event_counts_by_type_regional_comparison.png`
+- `severity_distribution_regional_comparison.png`
+- `event_timeline_regional_comparison.png`
+- `regional_event_summary.png`
+- `avg_car_spy_regional_comparison.png`
+- `avg_car_xle_regional_comparison.png`
+- `avg_car_qqq_regional_comparison.png`
+- `avg_car_ezu_regional_comparison.png`
+- `avg_car_vgk_regional_comparison.png`
+
+### **Step 3: Enhanced Analysis**
 
 ```bash
 # Run enhanced analysis with subsamples
