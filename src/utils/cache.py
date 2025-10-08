@@ -144,7 +144,11 @@ class CacheManager:
         """
         cache_path = self._get_cache_path(key)
 
-        if not cache_path.exists():
+        try:
+            if not cache_path.exists():
+                return None
+        except PermissionError:
+            self.logger.warning(f"Permission denied accessing cache for key: {key}")
             return None
 
         if self._is_expired(cache_path):
@@ -254,7 +258,7 @@ class CacheManager:
                 self.logger.error(f"Failed to remove cache entry {key}: {e}")
                 return False
 
-        return True
+        return False
 
     def clear(self) -> int:
         """
