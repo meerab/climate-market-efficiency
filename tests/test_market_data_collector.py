@@ -23,7 +23,7 @@ sys.path.insert(
 from src.utils.market_collector import collect_prices, main
 
 
-class TestMarketCollectorAdvanced(unittest.TestCase):
+class TestMarketDataCollector(unittest.TestCase):
     """Advanced test cases for market collector module."""
 
     def test_collect_prices_with_empty_symbols_list(self):
