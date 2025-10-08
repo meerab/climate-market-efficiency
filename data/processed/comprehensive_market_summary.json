@@ -1,0 +1,36 @@
+{
+  "total_symbols": 16,
+  "us_symbols": [
+    "XLE",
+    "SPY",
+    "QQQ"
+  ],
+  "eu_symbols": [
+    "EZU",
+    "VGK"
+  ],
+  "asian_symbols": [
+    "^N225",
+    "^TPX",
+    "000001.SS",
+    "399001.SZ",
+    "^KS11",
+    "^NSEI",
+    "^BSESN",
+    "^STI",
+    "^HSI",
+    "^TWII",
+    "^AXJO"
+  ],
+  "asian_data_available": 61545,
+  "asian_countries": [
+    "Japan",
+    "China",
+    "South Korea",
+    "India",
+    "Singapore",
+    "Hong Kong",
+    "Taiwan",
+    "Australia"
+  ]
+}
