@@ -74,6 +74,8 @@ class EnhancedEventStudyAnalysis:
                 f"✓ Data loaded: {len(self.storm_events)} events, {len(self.market_data)} market records"
             )
 
+            return self.storm_events, self.market_data
+
         except Exception as e:
             print(f"❌ Error loading data: {e}")
             sys.exit(1)
@@ -126,6 +128,7 @@ class EnhancedEventStudyAnalysis:
                 }
 
         print(f"✓ Analyzed {len(self.subsample_results)} event types")
+        return self.subsample_results
 
     def run_severity_analysis(self):
         """Run severity-based analysis."""
@@ -156,6 +159,7 @@ class EnhancedEventStudyAnalysis:
                 )
 
         print("✓ Severity analysis completed")
+        return self.severity_results
 
     def run_robustness_checks(self):
         """Run robustness checks."""
@@ -178,6 +182,7 @@ class EnhancedEventStudyAnalysis:
             }
 
         print("✓ Robustness checks completed")
+        return self.robustness_results
 
     def generate_enhanced_report(self):
         """Generate enhanced analysis report."""
@@ -207,6 +212,8 @@ class EnhancedEventStudyAnalysis:
         print(f"✓ Event types: {len(self.subsample_results)}")
         print(f"✓ Severity levels: {len(self.severity_results)}")
         print(f"✓ Robustness checks: {len(self.robustness_results)}")
+
+        return report
 
 
 def main():
