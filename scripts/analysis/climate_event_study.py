@@ -547,9 +547,7 @@ class EventStudyAnalysis:
 
         # Improved styling
         try:
-            import seaborn as _sns
-
-            _sns.set_theme(style="whitegrid")
+            sns.set_theme(style="whitegrid")
         except Exception:
             plt.style.use("default")
         fig, axes = plt.subplots(2, 2, figsize=(12, 10))
@@ -690,27 +688,27 @@ class EventStudyAnalysis:
         """Generate comprehensive event study report."""
         print("\n=== GENERATING EVENT STUDY REPORT ===")
 
-        report = []
-        report.append("# Event Study Analysis: Market Reactions to Climate Events")
-        report.append("=" * 60)
-        report.append("")
-        report.append(f"**Analysis Date**: {pd.Timestamp.now().strftime('%Y-%m-%d')}")
-        report.append(
-            f"**Event Window**: {self.event_window[0]} to {self.event_window[1]} days"
-        )
-        report.append(f"**Estimation Window**: {self.estimation_window} days")
-        report.append(f"**Market Index**: {self.market_index}")
-        report.append("")
+        report = [
+            "# Event Study Analysis: Market Reactions to Climate Events",
+            "=" * 60,
+            "",
+            f"**Analysis Date**: {pd.Timestamp.now().strftime('%Y-%m-%d')}",
+            f"**Event Window**: {self.event_window[0]} to {self.event_window[1]} days",
+            f"**Estimation Window**: {self.estimation_window} days",
+            f"**Market Index**: {self.market_index}",
+            "",
+        ]
 
         # Executive Summary
-        report.append("## Executive Summary")
-        report.append("")
-
         total_events = len(self.significant_events)
-        report.append(
-            f"This event study analyzes market reactions to {total_events} significant climate events."
+        report.extend(
+            [
+                "## Executive Summary",
+                "",
+                f"This event study analyzes market reactions to {total_events} significant climate events.",
+                "",
+            ]
         )
-        report.append("")
 
         # Results by sector
         for symbol, results in sector_results.items():
@@ -740,8 +738,7 @@ class EventStudyAnalysis:
                 report.append("")
 
         # Key Findings
-        report.append("## Key Findings")
-        report.append("")
+        report.extend(["## Key Findings", ""])
 
         # Find most significant results
         significant_results = []
@@ -769,15 +766,19 @@ class EventStudyAnalysis:
         report.append("")
 
         # Methodology
-        report.append("## Methodology")
-        report.append("")
-        report.append("This analysis uses the standard event study methodology:")
-        report.append("")
-        report.append("1. **Market Model Estimation**: R_i = α + β * R_m + ε")
-        report.append("2. **Abnormal Returns**: AR = R_actual - R_expected")
-        report.append("3. **Statistical Testing**: t-tests for significance")
-        report.append("4. **Cumulative Analysis**: CAR over event window")
-        report.append("")
+        report.extend(
+            [
+                "## Methodology",
+                "",
+                "This analysis uses the standard event study methodology:",
+                "",
+                "1. **Market Model Estimation**: R_i = α + β * R_m + ε",
+                "2. **Abnormal Returns**: AR = R_actual - R_expected",
+                "3. **Statistical Testing**: t-tests for significance",
+                "4. **Cumulative Analysis**: CAR over event window",
+                "",
+            ]
+        )
 
         # Save report
         report_text = "\n".join(report)

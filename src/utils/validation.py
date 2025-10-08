@@ -200,8 +200,7 @@ def check_stationarity(
             "method": "ADF",
         }
 
-    else:
-        raise ValueError(f"Unsupported test type: {test_type}")
+    raise ValueError(f"Unsupported test type: {test_type}")
 
 
 def validate_time_series(
@@ -340,13 +339,11 @@ def validate_correlation_matrix(
 
     # Check for perfect correlations
     perfect_corr = []
-    for i in range(len(corr_matrix.columns)):
-        for j in range(i + 1, len(corr_matrix.columns)):
+    for i, col_i in enumerate(corr_matrix.columns):
+        for j, col_j in enumerate(corr_matrix.columns[i + 1 :], start=i + 1):
             corr_val = corr_matrix.iloc[i, j]
             if abs(corr_val) > max_correlation:
-                perfect_corr.append(
-                    (corr_matrix.columns[i], corr_matrix.columns[j], corr_val)
-                )
+                perfect_corr.append((col_i, col_j, corr_val))
 
     if perfect_corr:
         warnings.append(
@@ -355,13 +352,11 @@ def validate_correlation_matrix(
 
     # Check for very low correlations
     low_corr = []
-    for i in range(len(corr_matrix.columns)):
-        for j in range(i + 1, len(corr_matrix.columns)):
+    for i, col_i in enumerate(corr_matrix.columns):
+        for j, col_j in enumerate(corr_matrix.columns[i + 1 :], start=i + 1):
             corr_val = abs(corr_matrix.iloc[i, j])
             if corr_val < min_correlation:
-                low_corr.append(
-                    (corr_matrix.columns[i], corr_matrix.columns[j], corr_val)
-                )
+                low_corr.append((col_i, col_j, corr_val))
 
     if low_corr:
         warnings.append(f"Found {len(low_corr)} low correlation pairs: {low_corr}")

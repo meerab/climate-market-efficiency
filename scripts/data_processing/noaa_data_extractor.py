@@ -53,9 +53,9 @@ def extract_noaa_data():
             file_count = len([f for f in os.listdir("noaa_data") if f.endswith(".csv")])
             print(f"✅ Extracted {file_count} CSV files to noaa_data/ directory")
             return True
-        else:
-            print("❌ Error: Extraction failed - noaa_data directory not created")
-            return False
+
+        print("❌ Error: Extraction failed - noaa_data directory not created")
+        return False
 
     except Exception as e:
         print(f"❌ Error extracting data: {e}")

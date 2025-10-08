@@ -12,9 +12,6 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Optional, Union
 
-import numpy as np
-import pandas as pd
-
 from .logging import get_logger
 
 

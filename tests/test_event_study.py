@@ -9,7 +9,7 @@ This module contains comprehensive tests for the Event Study Analysis.
 import os
 import sys
 import unittest
-from datetime import datetime, timedelta
+from datetime import datetime
 
 import numpy as np
 import pandas as pd
