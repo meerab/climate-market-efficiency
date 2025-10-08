@@ -21,8 +21,9 @@ sys.path.insert(
     0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
 )
 
-from utils.validation import (check_stationarity, validate_correlation_matrix,
-                              validate_dataframe, validate_time_series)
+from src.utils.validation import (check_stationarity,
+                                  validate_correlation_matrix,
+                                  validate_dataframe, validate_time_series)
 
 
 class TestValidationAdvanced(unittest.TestCase):

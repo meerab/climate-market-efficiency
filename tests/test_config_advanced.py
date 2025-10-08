@@ -20,8 +20,9 @@ sys.path.insert(
     0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
 )
 
-from utils.config import (AnalysisConfig, DataConfig, LoggingConfig,
-                          MarketConfig, OutputConfig, Settings, get_settings)
+from src.utils.config import (AnalysisConfig, DataConfig, LoggingConfig,
+                              MarketConfig, OutputConfig, Settings,
+                              get_settings)
 
 
 class TestConfigAdvanced(unittest.TestCase):

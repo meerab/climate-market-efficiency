@@ -20,13 +20,15 @@ sys.path.insert(
     0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
 )
 
-from utils.cache import CacheManager
-from utils.config import get_settings
-from utils.logging import (LoggerMixin, get_logger, log_api_call,
-                           log_data_quality, log_function_call, setup_logging)
-from utils.market_collector import collect_prices
-from utils.validation import (check_stationarity, validate_correlation_matrix,
-                              validate_dataframe, validate_time_series)
+from src.utils.cache import CacheManager
+from src.utils.config import get_settings
+from src.utils.logging import (LoggerMixin, get_logger, log_api_call,
+                               log_data_quality, log_function_call,
+                               setup_logging)
+from src.utils.market_collector import collect_prices
+from src.utils.validation import (check_stationarity,
+                                  validate_correlation_matrix,
+                                  validate_dataframe, validate_time_series)
 
 
 class TestCoverage90Plus(unittest.TestCase):

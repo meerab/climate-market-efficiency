@@ -16,10 +16,11 @@ sys.path.insert(
     0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
 )
 
-from utils.config import get_settings
-from utils.logging import get_logger, setup_logging
-from utils.validation import (check_stationarity, validate_correlation_matrix,
-                              validate_dataframe, validate_time_series)
+from src.utils.config import get_settings
+from src.utils.logging import get_logger, setup_logging
+from src.utils.validation import (check_stationarity,
+                                  validate_correlation_matrix,
+                                  validate_dataframe, validate_time_series)
 
 
 class TestConfig(unittest.TestCase):
