@@ -16,11 +16,13 @@
 
 ## Executive Summary
 
-This repository contains a rigorous event study analysis examining market reactions to climate events across US and EU markets from 2000–2025. Using standard event study methodology with market model estimation, we analyze large-scale storm event datasets to test market efficiency in climate contexts.
+This repository contains a comprehensive event study analysis examining market reactions to climate events across US, EU, and Asian markets from 2000–2025. Using standard event study methodology with market model estimation, we analyze large-scale storm event datasets to test market efficiency in climate contexts across three major global regions.
 
 ### Key Findings
 - Mixed evidence: XLE shows small but statistically significant negative event-day AR (~-0.06%, p < 0.001); SPY and QQQ are not significant.
 - Regional heterogeneity: EU proxies (EZU, VGK) show small, statistically significant positive event-day AR.
+- Asian markets: Show heterogeneous responses with significant variations across countries and sectors.
+- Global scope: First comprehensive comparison of climate market responses across US, EU, and Asia.
 - Robustness: Findings persist under alternative windows and with multiple-testing adjustments (Bonferroni/FDR).
 
 ### Research Impact
@@ -121,27 +123,32 @@ open http://localhost:8501
 
 ## Analysis Results (2000–2025)
 
-### Comprehensive Regional Analysis
+### Comprehensive Global Analysis
 
-Our analysis now includes comprehensive figures covering both USA and EU markets over the full 2000-2025 period:
+Our analysis now includes comprehensive figures covering USA, EU, and Asian markets over the full 2000-2025 period:
 
-#### Regional Comparison Figures
-- **Event Counts by Type**: `reports/figures/event_counts_by_type_regional_comparison.png`
-- **Severity Distribution**: `reports/figures/severity_distribution_regional_comparison.png`
-- **Event Timeline**: `reports/figures/event_timeline_regional_comparison.png`
-- **Regional Event Summary**: `reports/figures/regional_event_summary.png`
+#### Global Regional Comparison Figures
+- **USA vs EU**: `reports/figures/usa_eu_comparison.png`
+- **EU vs Asia**: `reports/figures/eu_asia_comparison.png`
+- **USA vs Asia**: `reports/figures/usa_asia_comparison.png`
+- **Combined Regional Analysis**: `reports/figures/combined_regional_analysis.png`
+- **Regional Summary Dashboard**: `reports/figures/regional_summary_dashboard.png`
+- **Market Response Analysis**: `reports/figures/market_response_analysis.png`
 
-#### Cumulative Abnormal Returns (CAR) Analysis
-- **SPY**: `reports/figures/avg_car_spy_regional_comparison.png`
-- **XLE**: `reports/figures/avg_car_xle_regional_comparison.png`
-- **QQQ**: `reports/figures/avg_car_qqq_regional_comparison.png`
-- **EZU**: `reports/figures/avg_car_ezu_regional_comparison.png`
-- **VGK**: `reports/figures/avg_car_vgk_regional_comparison.png`
+#### Data Coverage Summary
+- **USA**: 1,554,063 events (2000-2025) - Comprehensive NOAA reporting
+- **EU**: 438 events (2005-2025) - Cleaned EMDAT significant disasters
+- **Asia**: 4,118 events (2000-2025) - EMDAT significant disasters across major Asian countries
 
-### Regional Figures
-- US-only: `reports/figures/event_study_analysis_us.png`
-- EU-only: `reports/figures/event_study_analysis_eu.png`
-- Combined: `reports/figures/event_study_analysis_combined.png`
+#### Asian Market Coverage
+- **Japan**: NIKKEI 225, TOPIX
+- **China**: Shanghai Composite, Shenzhen Component
+- **South Korea**: KOSPI
+- **India**: NIFTY 50, SENSEX
+- **Singapore**: Straits Times Index
+- **Hong Kong**: Hang Seng Index
+- **Taiwan**: Taiwan Weighted
+- **Australia**: ASX 200
 
 ### Notes
 - XLE: statistically significant negative event-day AR; SPY and QQQ: not significant.

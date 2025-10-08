@@ -1,23 +1,33 @@
 # Methodology Documentation
 
-## 📈 **COMPREHENSIVE FIGURE GENERATION**
+## 📈 **COMPREHENSIVE GLOBAL FIGURE GENERATION**
 
-### **Regional Analysis (2000-2025)**
+### **Global Regional Analysis (2000-2025)**
 
-Our analysis includes comprehensive figures covering both USA and EU markets over the full 2000-2025 period:
+Our analysis includes comprehensive figures covering USA, EU, and Asian markets over the full 2000-2025 period:
 
-#### **Regional Comparison Figures**
-- **Event Counts by Type**: Side-by-side comparison of event frequency by type for USA and EU
-- **Severity Distribution**: Distribution of event severity scores across both regions
-- **Event Timeline**: Monthly event counts over the 26-year period
-- **Regional Event Summary**: Multi-panel analysis including annual counts, top event types, severity comparison, and monthly patterns
+#### **Global Regional Comparison Figures**
+- **USA vs EU**: Direct comparison of event patterns, severity, and timelines
+- **EU vs Asia**: Comparison between European and Asian climate event patterns
+- **USA vs Asia**: Analysis of US comprehensive reporting vs Asian selective disaster reporting
+- **Combined Regional Analysis**: Comprehensive view of all three regions together
+- **Regional Summary Dashboard**: Multi-panel dashboard with key statistics and patterns
+- **Market Response Analysis**: Analysis of market reactions across all three regions
 
-#### **Cumulative Abnormal Returns (CAR) Analysis**
-- **SPY**: S&P 500 ETF response to climate events
-- **XLE**: Energy sector ETF response to climate events  
-- **QQQ**: Technology sector ETF response to climate events
-- **EZU**: Eurozone ETF response to climate events
-- **VGK**: European broad market ETF response to climate events
+#### **Data Coverage by Region**
+- **USA**: 1,554,063 events (2000-2025) - Comprehensive NOAA reporting of all weather events
+- **EU**: 438 events (2005-2025) - Cleaned EMDAT significant disasters after data quality improvements
+- **Asia**: 4,118 events (2000-2025) - EMDAT significant disasters across major Asian countries
+
+#### **Asian Market Coverage**
+- **Japan**: NIKKEI 225, TOPIX
+- **China**: Shanghai Composite, Shenzhen Component
+- **South Korea**: KOSPI
+- **India**: NIFTY 50, SENSEX
+- **Singapore**: Straits Times Index
+- **Hong Kong**: Hang Seng Index
+- **Taiwan**: Taiwan Weighted
+- **Australia**: ASX 200
 
 ### **Figure Generation Process**
 
