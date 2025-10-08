@@ -255,21 +255,70 @@ ls -la data/processed/streamlined_results_summary.csv
 🎉 ANALYSIS COMPLETED SUCCESSFULLY!
 ```
 
-### **Step 2: Generate Comprehensive Figures (2000-2025)**
+### **Step 2: Generate Comprehensive Global Figures (2000-2025)**
 
 ```bash
-# Generate comprehensive regional figures
-python generate_comprehensive_figures.py
+# Generate comprehensive global figures including Asia
+python extend_asia_analysis.py
 ```
 
 **Expected Output:**
 ```
-Generating comprehensive figures for 2000-2025...
-============================================================
-Loading data...
-Loaded 1555435 storm events
-Loaded 1372 EU storm events
-Loaded 30948 market data records
+Comprehensive Asia Analysis Extension
+==================================================
+Loading existing data...
+=== LOADING AND CLEANING ASIA DATA ===
+Original Asia events: 4,118
+Events with valid dates: 4,118
+Events in 2000-2025: 4,118
+Final cleaned Asia events: 4,118
+Date range: 2000-01-01 00:00:00 to 2025-09-28 00:00:00
+
+=== DOWNLOADING ASIAN MARKET DATA ===
+Downloading Japan market data...
+  ✓ ^N225: 6313 records
+  ✓ ^TPX: 1 records
+Downloading China market data...
+  ✓ 000001.SS: 6235 records
+  ✓ 399001.SZ: 6237 records
+Downloading South Korea market data...
+  ✓ ^KS11: 6346 records
+Downloading India market data...
+  ✓ ^NSEI: 4429 records
+  ✓ ^BSESN: 6352 records
+Downloading Singapore market data...
+  ✓ ^STI: 6451 records
+Downloading Hong Kong market data...
+  ✓ ^HSI: 6349 records
+Downloading Taiwan market data...
+  ✓ ^TWII: 6321 records
+Downloading Australia market data...
+  ✓ ^AXJO: 6511 records
+
+Total Asian market records: 61,545
+
+=== CREATING COMPREHENSIVE FIGURES ===
+✓ Saved usa_eu_comparison.png
+✓ Saved eu_asia_comparison.png
+✓ Saved usa_asia_comparison.png
+✓ Saved combined_regional_analysis.png
+✓ Saved regional_summary_dashboard.png
+✓ Saved market_response_analysis.png
+
+==================================================
+Asia Analysis Extension Complete!
+USA Events: 1,554,063
+EU Events: 438
+Asia Events: 4,118
+Total Events: 1,558,619
+
+Generated 6 comprehensive comparison figures:
+1. USA vs EU Comparison
+2. EU vs Asia Comparison
+3. USA vs Asia Comparison
+4. Combined Regional Analysis
+5. Regional Summary Dashboard
+6. Market Response Analysis
 
 Generating regional comparison figures...
 

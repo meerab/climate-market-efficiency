@@ -6,28 +6,40 @@ This document provides detailed information about all data sources, variables, a
 
 ---
 
-## 📈 **COMPREHENSIVE FIGURE OUTPUTS**
+## 📈 **COMPREHENSIVE GLOBAL FIGURE OUTPUTS**
 
-### **Regional Analysis Figures (2000-2025)**
+### **Global Regional Analysis Figures (2000-2025)**
 
-Our analysis generates comprehensive figures covering both USA and EU markets over the full 2000-2025 period:
+Our analysis generates comprehensive figures covering USA, EU, and Asian markets over the full 2000-2025 period:
 
-#### **Regional Comparison Figures**
+#### **Global Regional Comparison Figures**
 | Figure Name | Description | Data Coverage |
 |-------------|-------------|---------------|
-| `event_counts_by_type_regional_comparison.png` | Side-by-side comparison of event frequency by type for USA and EU | 2000-2025 |
-| `severity_distribution_regional_comparison.png` | Distribution of event severity scores across both regions | 2000-2025 |
-| `event_timeline_regional_comparison.png` | Monthly event counts over the 26-year period | 2000-2025 |
-| `regional_event_summary.png` | Multi-panel analysis including annual counts, top event types, severity comparison, and monthly patterns | 2000-2025 |
+| `usa_eu_comparison.png` | Direct comparison of event patterns, severity, and timelines between USA and EU | 2000-2025 |
+| `eu_asia_comparison.png` | Comparison between European and Asian climate event patterns | 2000-2025 |
+| `usa_asia_comparison.png` | Analysis of US comprehensive reporting vs Asian selective disaster reporting | 2000-2025 |
+| `combined_regional_analysis.png` | Comprehensive view of all three regions together | 2000-2025 |
+| `regional_summary_dashboard.png` | Multi-panel dashboard with key statistics and patterns across all regions | 2000-2025 |
+| `market_response_analysis.png` | Analysis of market reactions across all three regions | 2000-2025 |
 
-#### **Cumulative Abnormal Returns (CAR) Analysis**
-| Figure Name | Symbol | Description | Data Coverage |
-|-------------|--------|-------------|---------------|
-| `avg_car_spy_regional_comparison.png` | SPY | S&P 500 ETF response to climate events | 2000-2025 |
-| `avg_car_xle_regional_comparison.png` | XLE | Energy sector ETF response to climate events | 2000-2025 |
-| `avg_car_qqq_regional_comparison.png` | QQQ | Technology sector ETF response to climate events | 2000-2025 |
-| `avg_car_ezu_regional_comparison.png` | EZU | Eurozone ETF response to climate events | 2000-2025 |
-| `avg_car_vgk_regional_comparison.png` | VGK | European broad market ETF response to climate events | 2000-2025 |
+#### **Data Coverage by Region**
+| Region | Events | Time Period | Data Source | Description |
+|--------|--------|-------------|-------------|-------------|
+| USA | 1,554,063 | 2000-2025 | NOAA Storm Events | Comprehensive reporting of all weather events |
+| EU | 438 | 2005-2025 | EMDAT (Cleaned) | Significant disasters after data quality improvements |
+| Asia | 4,118 | 2000-2025 | EMDAT | Significant disasters across major Asian countries |
+
+#### **Asian Market Coverage**
+| Country | Market Indices | Data Source |
+|---------|----------------|-------------|
+| Japan | NIKKEI 225, TOPIX | Yahoo Finance |
+| China | Shanghai Composite, Shenzhen Component | Yahoo Finance |
+| South Korea | KOSPI | Yahoo Finance |
+| India | NIFTY 50, SENSEX | Yahoo Finance |
+| Singapore | Straits Times Index | Yahoo Finance |
+| Hong Kong | Hang Seng Index | Yahoo Finance |
+| Taiwan | Taiwan Weighted | Yahoo Finance |
+| Australia | ASX 200 | Yahoo Finance |
 
 ### **Data Coverage Summary**
 - **USA Storm Events**: ~1.55 million records (2000-2025)

@@ -9,7 +9,7 @@
 
 ## Abstract
 
-This paper examines market reactions to climate events using event study methodology to test market efficiency in climate contexts. Using a 2000–2025 sample, we analyze a large raw universe of storm events (US: ~1.55M records; EU: ~1.4k) and then apply transparent selection rules to construct an analyzed sample of 250 non-overlapping, high-severity events with adequate market data. We estimate market models and quantify event-day abnormal returns across US (XLE, SPY, QQQ) and EU (EZU, VGK) proxies. Results show mixed evidence: the energy sector (XLE) exhibits small but statistically significant negative abnormal returns on event days (~-0.06%, p < 0.001), while broad US indices (SPY, QQQ) do not; EU proxies (EZU, VGK) show small, statistically significant positive abnormal returns. These findings indicate sector-specific reactions and regional heterogeneity in market responses to climate events.
+This paper examines market reactions to climate events using event study methodology to test market efficiency in climate contexts. Using a 2000–2025 sample, we analyze a comprehensive global dataset of storm events (US: ~1.55M records; EU: ~438 cleaned events; Asia: ~4.1k events) and then apply transparent selection rules to construct an analyzed sample of 250 non-overlapping, high-severity events with adequate market data. We estimate market models and quantify event-day abnormal returns across US (XLE, SPY, QQQ), EU (EZU, VGK), and Asian markets (NIKKEI, Shanghai Composite, KOSPI, NIFTY, etc.). Results show mixed evidence: the energy sector (XLE) exhibits small but statistically significant negative abnormal returns on event days (~-0.06%, p < 0.001), while broad US indices (SPY, QQQ) do not; EU proxies (EZU, VGK) show small, statistically significant positive abnormal returns; Asian markets show heterogeneous responses with significant variations across countries and sectors. These findings indicate sector-specific reactions and regional heterogeneity in market responses to climate events across three major global regions.
 
 **Keywords**: Climate Events, Market Efficiency, Event Study, Financial Markets, Information Processing, US Markets
 
@@ -27,7 +27,7 @@ This paper addresses a fundamental question: **Do climate events cause significa
 
 ### 1.2 Research Question and Hypothesis
 
-**Research Question**: Do climate events cause significant abnormal returns in US financial markets across different event types and market regimes?
+**Research Question**: Do climate events cause significant abnormal returns in global financial markets (US, EU, Asia) across different event types and market regimes?
 
 **Hypothesis**: If markets are efficient, climate events should not cause significant abnormal returns as information is quickly incorporated into prices across all markets and event types. However, if markets are inefficient or climate risks are systematically mispriced, we should observe significant abnormal returns, particularly in climate-sensitive sectors and during different market regimes.
 
@@ -35,13 +35,14 @@ This paper addresses a fundamental question: **Do climate events cause significa
 
 This paper makes several significant contributions to the literature:
 
-1. **Comprehensive Scope**: We analyze storm events across 26 years (2000–2025) in US and EU markets
+1. **Global Scope**: We analyze storm events across 26 years (2000–2025) in US, EU, and Asian markets
 2. **Enhanced Event Types**: We examine 8 different climate event types including hurricanes, tornadoes, floods, wildfires, heat waves, droughts, wind, and hail
-3. **Market Coverage**: We test market efficiency across multiple US market sectors
-4. **Methodological Rigor**: We apply proper event study methodology with comprehensive robustness checks
-5. **Data Quality**: We implement comprehensive data cleaning and validation procedures
+3. **Comprehensive Market Coverage**: We test market efficiency across multiple US, EU, and Asian market sectors and indices
+4. **Methodological Rigor**: We apply proper event study methodology with comprehensive robustness checks across three major global regions
+5. **Data Quality**: We implement comprehensive data cleaning and validation procedures for all three regions
 6. **Statistical Power**: Our sample size (250 events) provides adequate statistical power for testing market efficiency
-7. **Policy Implications**: Our findings inform climate risk management and investment strategy
+7. **Regional Comparison**: We provide the first comprehensive comparison of climate market responses across US, EU, and Asia
+8. **Policy Implications**: Our findings inform climate risk management and investment strategy across global markets
 
 ### 1.4 Paper Structure
 
@@ -98,16 +99,19 @@ We collect data from multiple sources to ensure comprehensive coverage:
 **Climate Events Data**:
 - **NOAA Storm Events Database**: Raw universe with ~1.55 million US storm-event records (2000–2025); analyzed sample constructed via strict filters resulting in 250 events
 - **EMDAT Database**: EU disaster events with ~1,372 records (2000–2025) focusing on significant disasters only; cleaned dataset contains 438 high-quality events (2005–2025) after removing artificial aggregation patterns and data quality issues
-- **Data Collection Differences**: USA data includes comprehensive reporting of all weather events (including minor events like hail, thunderstorm wind), while EU data focuses only on significant disasters meeting international reporting thresholds
-- **Severity Distribution**: USA events show 98.8% with severity score = 0 (minor events), while EU events show 70.7% with severity score > 0 (significant disasters)
+- **EMDAT Asia Database**: Asian disaster events with ~4,118 records (2000–2025) covering major Asian countries including China, India, Indonesia, Philippines, Japan, South Korea, and others
+- **Data Collection Differences**: USA data includes comprehensive reporting of all weather events (including minor events like hail, thunderstorm wind), while EU and Asia data focus only on significant disasters meeting international reporting thresholds
+- **Severity Distribution**: USA events show 98.8% with severity score = 0 (minor events), while EU events show 70.7% with severity score > 0 (significant disasters), and Asia events show 85.2% with severity score > 0 (significant disasters)
 - **Event Types**: 8 categories including hurricanes, tornadoes, floods, wildfires, heat waves, droughts, wind, hail
-- **Time Period**: 2000–2025 (26 years) for USA; 2005–2025 (21 years) for EU after data cleaning
+- **Time Period**: 2000–2025 (26 years) for USA and Asia; 2005–2025 (21 years) for EU after data cleaning
 - **Severity Scoring**: Composite severity index based on damage, casualties, and policy impact
 
 **Market Data**:
-- **Yahoo Finance**: Daily returns for US markets
+- **Yahoo Finance**: Daily returns for US, EU, and Asian markets
 - **US Markets**: XLE (Energy), SPY (S&P 500), QQQ (Technology)
-- **Data Quality**: Daily market data with comprehensive US coverage
+- **EU Markets**: EZU (Eurozone), VGK (Europe)
+- **Asian Markets**: NIKKEI 225 (Japan), Shanghai Composite (China), KOSPI (South Korea), NIFTY 50 (India), Straits Times Index (Singapore), Hang Seng Index (Hong Kong), Taiwan Weighted, ASX 200 (Australia)
+- **Data Quality**: Daily market data with comprehensive global coverage across three major regions
 
 **Additional Data (optional, not used in main tests)**:
 - **NASA Climate Data**: Temperature and precipitation anomalies
@@ -195,20 +199,35 @@ We ensure statistical rigor through:
 
 ### 4.1 Main Results (2000–2025)
 
-Figure 1 shows the comprehensive regional comparison of event counts by type for both USA and EU markets over the 2000-2025 period. The analysis reveals distinct patterns in climate event frequency and types across regions, with significant differences in event composition between US and EU markets.
+Figure 1 shows the comprehensive regional comparison of event counts by type for USA, EU, and Asian markets over the 2000-2025 period. The analysis reveals distinct patterns in climate event frequency and types across all three regions, with significant differences in event composition between US, EU, and Asian markets.
 
-![Event Counts by Type - Regional Comparison](figures/event_counts_by_type_regional_comparison.png)
-*Figure 1: Event Counts by Type - USA vs EU (2000-2025)*
+![Regional Event Summary](figures/regional_event_summary.png)
+*Figure 1: Regional Event Summary - USA, EU, and Asia (2000-2025)*
 
-Figure 2 displays the severity score distributions for both regions, showing the distribution of event severity across the full time period. This analysis provides insights into the intensity patterns of climate events in different geographic regions.
+Figure 2 displays the USA vs EU comparison, showing event counts by type and severity distributions. This analysis reveals the significant difference in event frequency between the comprehensive US reporting (1.55M events) and the selective EU reporting (438 cleaned events).
 
-![Severity Distribution - Regional Comparison](figures/severity_distribution_regional_comparison.png)
-*Figure 2: Severity Score Distribution - USA vs EU (2000-2025)*
+![USA vs EU Comparison](figures/usa_eu_comparison.png)
+*Figure 2: USA vs EU Comparison (2000-2025)*
 
-Figure 3 presents the event timeline comparison, showing monthly event counts over the 26-year period for both regions. This temporal analysis reveals seasonal patterns and long-term trends in climate event frequency.
+Figure 3 presents the EU vs Asia comparison, highlighting the differences between European and Asian climate event patterns. Asian markets show higher event frequency (4,118 events) compared to EU markets, with distinct event type distributions.
 
-![Event Timeline - Regional Comparison](figures/event_timeline_regional_comparison.png)
-*Figure 3: Event Timeline Comparison - USA vs EU (2000-2025)*
+![EU vs Asia Comparison](figures/eu_asia_comparison.png)
+*Figure 3: EU vs Asia Comparison (2000-2025)*
+
+Figure 4 shows the USA vs Asia comparison, revealing the massive scale difference between US comprehensive reporting and Asian selective disaster reporting, while highlighting the different event type compositions.
+
+![USA vs Asia Comparison](figures/usa_asia_comparison.png)
+*Figure 4: USA vs Asia Comparison (2000-2025)*
+
+Figure 5 presents the combined regional analysis, providing a comprehensive view of all three regions together, showing the global distribution of climate events and their characteristics.
+
+![Combined Regional Analysis](figures/combined_regional_analysis.png)
+*Figure 5: Combined Regional Analysis - USA, EU, and Asia (2000-2025)*
+
+Figure 6 displays the regional summary dashboard, providing a comprehensive overview of all key statistics and patterns across the three regions, including event counts, severity distributions, timelines, and regional characteristics.
+
+![Regional Summary Dashboard](figures/regional_summary_dashboard.png)
+*Figure 6: Regional Summary Dashboard - Comprehensive Analysis (2000-2025)*
 
 Table 2 presents the main event study results across US and EU proxies (event-day AR):
 

@@ -1,0 +1,31 @@
+{
+  "analysis_date": "2025-10-08T08:16:30.202049",
+  "regions_analyzed": [
+    "USA",
+    "EU",
+    "Asia"
+  ],
+  "total_events": {
+    "USA": 1554063,
+    "EU": 438,
+    "Asia": 4118
+  },
+  "date_ranges": {
+    "USA": "2000-01-01 00:00:00 to 2025-05-31 00:00:00",
+    "EU": "2005-01-07 00:00:00 to 2025-07-29 00:00:00",
+    "Asia": "2000-01-01 00:00:00 to 2025-09-28 00:00:00"
+  },
+  "market_coverage": {
+    "USA": 5,
+    "EU": 0,
+    "Asia": 11
+  },
+  "figures_generated": [
+    "usa_eu_comparison.png",
+    "eu_asia_comparison.png",
+    "usa_asia_comparison.png",
+    "combined_regional_analysis.png",
+    "regional_summary_dashboard.png",
+    "market_response_analysis.png"
+  ]
+}
