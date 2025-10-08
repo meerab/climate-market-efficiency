@@ -96,14 +96,18 @@ open http://localhost:8501
 ### Updated Sample Period (2000–2025)
 - **US Raw Universe**: ~1,554,063 storm-event records
 - **EU Raw Universe**: ~1,372 records (cleaned to 438 high-quality events, 2005-2025)
+- **Asia Raw Universe**: ~4,118 records (EMDAT significant disasters across major Asian countries)
 - **Analyzed Sample**: 250 non-overlapping, high-severity events with adequate market data (constructed from raw universe per criteria below)
-- **Time Period**: 26 years (2000–2025) for USA; 21 years (2005–2025) for EU after data cleaning
+- **Time Period**: 26 years (2000–2025) for USA and Asia; 21 years (2005–2025) for EU after data cleaning
 - **Markets (US)**: XLE, SPY, QQQ
 - **Markets (EU)**: EZU, VGK
+- **Markets (Asia)**: 11 symbols across 8 countries (Japan, China, South Korea, India, Singapore, Hong Kong, Taiwan, Australia)
 
-**Important Note on Data Collection Differences**: The dramatic difference in event counts (USA: ~1.55M vs EU: ~1.4K) reflects fundamentally different data collection methodologies. The NOAA database includes comprehensive reporting of all weather events (including minor events like hail, thunderstorm wind), while EMDAT focuses only on significant disasters meeting international reporting thresholds. This is NOT a reflection of actual climate differences but rather different reporting standards.
+**Important Note on Data Collection Differences**: The dramatic difference in event counts (USA: ~1.55M vs EU: ~438 vs Asia: ~4.1K) reflects fundamentally different data collection methodologies. The NOAA database includes comprehensive reporting of all weather events (including minor events like hail, thunderstorm wind), while EMDAT focuses only on significant disasters meeting international reporting thresholds. This is NOT a reflection of actual climate differences but rather different reporting standards.
 
 **EU Data Quality Enhancement**: The original EU dataset contained significant data quality issues including artificial aggregation patterns (21.2% of events occurred on the first day of months). We implemented comprehensive data cleaning procedures that removed 68.1% of the original EU events, resulting in a cleaned dataset of 438 high-quality events from 2005-2025. This ensures that EU timeline analysis reflects actual event patterns rather than data collection artifacts.
+
+**Asia Data Integration**: Asian data from EMDAT includes significant disasters across 8 major countries with comprehensive market coverage. The data spans 2000-2025 with 4,118 events covering floods, storms, earthquakes, and other climate-related disasters. Market data includes 11 major indices across developed and emerging Asian markets.
 
 ### Event Types (actual counts)
 - **Tornadoes**: 67 events
@@ -118,6 +122,15 @@ open http://localhost:8501
 ### Market Coverage
 - **US Markets**: XLE (Energy), SPY (S&P 500), QQQ (Technology)
 - **EU Markets**: EZU (Eurozone), VGK (Europe ex-UK broad)
+- **Asian Markets**: 11 symbols across 8 countries
+  - **Japan**: ^N225 (Nikkei 225), ^TPX (TOPIX)
+  - **China**: 000001.SS (Shanghai Composite), 399001.SZ (Shenzhen Component)
+  - **South Korea**: ^KS11 (KOSPI)
+  - **India**: ^NSEI (NIFTY 50), ^BSESN (SENSEX)
+  - **Singapore**: ^STI (Straits Times Index)
+  - **Hong Kong**: ^HSI (Hang Seng Index)
+  - **Taiwan**: ^TWII (Taiwan Weighted)
+  - **Australia**: ^AXJO (ASX 200)
 
 ---
 
