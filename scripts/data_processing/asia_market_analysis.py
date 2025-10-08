@@ -168,9 +168,9 @@ def download_asian_market_data():
         combined_market = pd.concat(all_market_data, ignore_index=True)
         print(f"\nTotal Asian market records: {len(combined_market):,}")
         return combined_market
-    else:
-        print("No Asian market data downloaded")
-        return pd.DataFrame()
+
+    print("No Asian market data downloaded")
+    return pd.DataFrame()
 
 
 def create_comprehensive_figures(
