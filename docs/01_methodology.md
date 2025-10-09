@@ -184,6 +184,8 @@ In this project, 12 missing severity scores were imputed using event-type means 
 - Frequency: Daily returns
 - Time period: 2000–2025
 
+> Regional comparability note: Reported event counts are not directly comparable across USA, EU, and Asia due to differences in event collection methodologies (NOAA comprehensive weather logs vs. EMDAT significant disasters). We avoid inference based on raw frequency differences across regions.
+
 #### **Additional Data**
 - NASA climate data for temperature/precipitation
 - GDELT news data for climate coverage

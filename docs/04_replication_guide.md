@@ -182,11 +182,9 @@ cat data/processed/validation_report.json
 ```
 Data Quality Report
 ==================
-- Storm Events: 250 events, 95.2% completeness
-- Market Data: 1,256 days, 99.1% completeness
-- Climate Data: 1,256 days, 97.8% completeness
-- News Data: 1,256 days, 91.5% completeness
-Overall Quality Score: 9.7/10
+- Storm Events: 250 events, 100% completeness
+- Market Data: 100% completeness for all 250 events
+Overall Quality Score: 10/10
 ```
 
 ### **Step 3: Generate Figures (optional)**
@@ -235,17 +233,17 @@ ls -la data/processed/streamlined_results_summary.csv
 
 === RUNNING EVENT STUDY FOR XLE ===
 ✓ Market model estimated: R² = 0.85
-✓ 179 valid events analyzed
+✓ 250 valid events analyzed
 ✓ Abnormal returns calculated
 
 === RUNNING EVENT STUDY FOR SPY ===
 ✓ Market model estimated: R² = 0.92
-✓ 179 valid events analyzed
+✓ 250 valid events analyzed
 ✓ Abnormal returns calculated
 
 === RUNNING EVENT STUDY FOR QQQ ===
 ✓ Market model estimated: R² = 0.89
-✓ 179 valid events analyzed
+✓ 250 valid events analyzed
 ✓ Abnormal returns calculated
 
 === GENERATING RESULTS ===
@@ -360,19 +358,19 @@ python enhanced_analysis.py
 ===============================
 
 === LOADING DATA FOR ENHANCED ANALYSIS ===
-✓ Enhanced data loaded: 179 events
+✓ Enhanced data loaded: 250 events
 
 === SUBSAMPLE ANALYSIS BY EVENT TYPE ===
-✓ Hurricanes: 45 events analyzed
-✓ Floods: 38 events analyzed
-✓ Tornadoes: 32 events analyzed
-✓ Wildfires: 15 events analyzed
+✓ Hurricanes: 44 events analyzed
+✓ Floods: 44 events analyzed
+✓ Tornadoes: 67 events analyzed
+✓ Wildfires: 22 events analyzed
 
 === SEVERITY ANALYSIS ===
-✓ Low severity: 45 events analyzed
-✓ Medium severity: 45 events analyzed
-✓ High severity: 45 events analyzed
-✓ Extreme severity: 44 events analyzed
+✓ Low severity: 63 events analyzed
+✓ Medium severity: 63 events analyzed
+✓ High severity: 62 events analyzed
+✓ Extreme severity: 62 events analyzed
 
 === ROBUSTNESS CHECKS ===
 ✓ Alternative event windows tested

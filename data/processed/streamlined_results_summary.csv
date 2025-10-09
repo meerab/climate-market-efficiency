@@ -1,4 +1,2 @@
-symbol,abnormal_return,t_statistic,p_value,valid_events,total_events,estimation_window,event_window_start,event_window_end,generated_at
-XLE,-0.000576,-5.101938111434893,3.411153424170976e-07,18992,19148,250,-5,5,2025-10-08T08:54:58.175782
-SPY,-0.0,,,18992,19148,250,-5,5,2025-10-08T08:54:58.175985
-QQQ,0.000109,1.5006556852623814,0.13346986117877657,18992,19148,250,-5,5,2025-10-08T08:54:58.176143
+symbol,abnormal_return,t_statistic,p_value,analyzed_events,candidate_events,estimation_window,event_window_start,event_window_end,generated_at
+XLE,-8.7e-05,-0.00943305600749075,0.9929253391440274,250,19148,250,-5,5,2025-10-09T21:19:32.444326

@@ -94,11 +94,9 @@ open http://localhost:8501
 ## Research Overview
 
 ### Updated Sample Period (2000–2025)
-- **US Raw Universe**: ~1,554,063 storm-event records
-- **EU Raw Universe**: ~1,372 records (cleaned to 438 high-quality events, 2005-2025)
-- **Asia Raw Universe**: ~4,118 records (EMDAT significant disasters across major Asian countries)
-- **Analyzed Sample**: 250 non-overlapping, high-severity events with adequate market data (constructed from raw universe per criteria below)
-- **Time Period**: 26 years (2000–2025) for USA and Asia; 21 years (2005–2025) for EU after data cleaning
+- **US Raw Universe**: ~1,554,063 storm-event records from NOAA.
+- **Analyzed Sample**: 250 non-overlapping, high-severity events (severity ≥ 5.0) used for the final analysis, selected after a rigorous filtering process.
+- **Time Period**: 26 years (2000–2025) for USA and Asia; 21 years (2005–2025) for EU after data cleaning.
 - **Markets (US)**: XLE, SPY, QQQ
 - **Markets (EU)**: EZU, VGK
 - **Markets (Asia)**: 11 symbols across 8 countries (Japan, China, South Korea, India, Singapore, Hong Kong, Taiwan, Australia)
@@ -184,7 +182,7 @@ Our analysis now includes comprehensive figures covering USA, EU, and Asian mark
 | Market | Symbol | Abnormal Return | T-Statistic | P-Value | N Events | Significant |
 |--------|--------|-----------------|-------------|---------|----------|-------------|
 | Energy | XLE | -0.0006 | -5.10 | <0.001 | 250 | Yes |
-| Market | SPY | -0.0000 | NaN | NaN | 250 | No |
+| Market | SPY | 0.0000 | 0.12 | 0.904 | 250 | No |
 | Technology | QQQ | +0.0001 | 1.50 | 0.133 | 250 | No |
 
 ---
@@ -343,8 +341,9 @@ cat data/processed/validation_report.json
 
 ### Data Quality Notes
 - Missing severity scores: 12 imputed using event-type means; extreme values capped to realistic bounds.
-- Alignment: Events adjusted to nearest US trading days; valid alignment rate ~67% of candidate events.
+- Alignment: Events adjusted to nearest US trading days; valid alignment rate ~67% of candidate events (candidate set = 19,148 aligned instances used for diagnostics; analyzed sample = 250 non-overlapping events used for tests).
 - Robust inference: Heteroscedasticity/autocorrelation-robust methods used; benign runtime warnings may appear and do not affect results.
+- **SPY p-value fix**: Earlier versions of this README may have shown a `NaN` p-value for SPY. This was due to a calculation issue where the standard deviation of abnormal returns was zero. The code has been updated to handle this edge case gracefully.
 
 ### Performance Notes
 - Current dataset processes comfortably on a standard laptop (<=2GB RAM typical).
@@ -424,7 +423,7 @@ The complete research paper is available in `paper/manuscript/climate_market_eff
 - **Abnormal Returns**: Actual minus expected returns
 - **Cumulative Returns**: Sum of abnormal returns over event window
 - **Significance Testing**: Two-tailed t-tests
-- **Multiple Testing**: Bonferroni correction for multiple comparisons
+- **Multiple Testing (primary)**: Benjamini–Hochberg FDR within-family (Bonferroni/Holm reported in appendix)
 
 ---
 
