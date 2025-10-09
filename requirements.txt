@@ -1,54 +1,25 @@
-# Core Data Science Libraries
+# Requirements for Climate Market Efficiency Analysis
+
+## Core Analysis Packages
 pandas>=1.5.0
 numpy>=1.21.0
-scipy>=1.9.0
-scikit-learn>=1.1.0
-
-# Statistical Analysis
-statsmodels>=0.13.0
-pingouin>=0.5.0
-
-# Visualization
+scipy>=1.7.0
+scikit-learn>=1.0.0
 matplotlib>=3.5.0
 seaborn>=0.11.0
-plotly>=5.10.0
 
-# Financial Analysis
-yfinance>=0.2.18,<0.3.0
-pandas-datareader>=0.10.0
+## Data Processing
+yfinance>=0.2.0
+requests>=2.25.0
 
-# Data Collection
-requests>=2.28.0
-beautifulsoup4>=4.11.0
-lxml>=4.9.0
+## Document Conversion
+pandoc>=2.0
 
-# Jupyter and Notebooks
-jupyter>=1.0.0
-ipykernel>=6.15.0
-notebook>=6.4.0
-
-# Interactive Dashboard
-streamlit>=1.20.0
-
-# Testing
+## Development Tools
 pytest>=7.0.0
-pytest-cov>=4.0.0
-
-# Documentation
-sphinx>=5.0.0
-sphinx-rtd-theme>=1.0.0
-
-# Utilities
-tqdm>=4.64.0
-python-dotenv>=0.19.0
-pyyaml>=6.0
-pydantic>=1.10.0
-
-# Development
 black>=22.0.0
-flake8>=5.0.0
+isort>=5.0.0
 mypy>=0.950
-isort>=5.10.0
 
-# Pre-commit hooks
-pre-commit>=2.20.0
+## Optional (for PDF generation)
+# LaTeX distribution (TeXLive, MiKTeX, or MacTeX)
