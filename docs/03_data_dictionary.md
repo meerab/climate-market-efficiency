@@ -263,8 +263,8 @@ Processed climate events with standardized formats and additional derived variab
 
 #### **Sample Size**
 - **Total Events**: 250
-- **Valid Events**: 179
-- **Success Rate**: 71.6%
+- **Valid Events**: 250
+- **Success Rate**: 100%
 
 ### **2. Market Dataset**
 
@@ -300,10 +300,10 @@ Combined dataset for event study analysis with event-market alignments.
 | `cumulative_ar` | Float | Cumulative AR | -0.20 to 0.20 |
 
 #### **Sample Size**
-- **Events**: 179
+- **Events**: 250
 - **Symbols**: 3
 - **Event Window**: 11 days
-- **Total Observations**: 5,907
+- **Total Observations**: 8250
 
 ---
 
