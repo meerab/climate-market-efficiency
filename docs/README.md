@@ -117,7 +117,7 @@ docs/
 ## 📞 **Support**
 
 For questions about the documentation:
-- **Email**: [your.email@university.edu]
+- **Email**: [Please provide contact email]
 - **GitHub Issues**: Use the issue tracker
 - **Discussions**: Use GitHub Discussions
 

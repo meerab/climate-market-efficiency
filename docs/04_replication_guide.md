@@ -39,7 +39,7 @@ VS Code 1.60+
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/climate-market-efficiency.git
+git clone [Please provide GitHub repository URL]
 cd climate-market-efficiency
 
 # Verify repository structure
@@ -746,10 +746,10 @@ reports/
 
 ### **Getting Help**
 
-- **GitHub Issues**: [Create an issue](https://github.com/yourusername/climate-market-efficiency/issues)
+- **GitHub Issues**: [Create an issue]([Please provide GitHub repository URL]/issues)
 - **Documentation**: Check `docs/` directory
 - **Email**: [your.email@university.edu](mailto:your.email@university.edu)
-- **Discussions**: [GitHub Discussions](https://github.com/yourusername/climate-market-efficiency/discussions)
+- **Discussions**: [GitHub Discussions]([Please provide GitHub repository URL]/discussions)
 
 ### **Common Questions**
 

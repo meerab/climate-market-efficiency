@@ -44,4 +44,4 @@ To reproduce the analysis:
 
 The final paper is available in multiple formats:
 - Markdown: `paper/manuscript/climate_market_efficiency_paper.md`
-- HTML with embedded figures: `outputs/paper/climate_market_efficiency_paper_final.html`
+- HTML with embedded figures: `outputs/paper/climate_market_efficiency_analysis.html`
