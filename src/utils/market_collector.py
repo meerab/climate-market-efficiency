@@ -20,6 +20,47 @@ except Exception as e:
 
 
 def collect_prices(symbols: List[str], start: str, end: str) -> pd.DataFrame:
+    """
+    Collect historical price data for multiple symbols from Yahoo Finance.
+
+    This function downloads historical price data for a list of symbols
+    from Yahoo Finance API and returns a consolidated DataFrame with standardized
+    column names and data types.
+
+    Parameters
+    ----------
+    symbols : List[str]
+        List of ticker symbols to download data for (e.g., ['SPY', 'XLE', 'QQQ'])
+    start : str
+        Start date in YYYY-MM-DD format
+    end : str
+        End date in YYYY-MM-DD format
+
+    Returns
+    -------
+    pd.DataFrame
+        DataFrame with columns: ['date', 'symbol', 'close', 'returns']
+        - date: Trading date
+        - symbol: Ticker symbol
+        - close: Closing price
+        - returns: Daily returns (pct_change)
+
+    Raises
+    ------
+    ValueError
+        If no valid data is found for any symbols
+    ConnectionError
+        If unable to connect to Yahoo Finance API
+
+    Examples
+    --------
+    >>> symbols = ['SPY', 'XLE']
+    >>> data = collect_prices(symbols, '2020-01-01', '2020-12-31')
+    >>> print(data.head())
+           date symbol      close    returns
+    0 2020-01-02    SPY  325.51001       NaN
+    1 2020-01-03    SPY  323.869995 -0.00505
+    """
     frames = []
     for sym in symbols:
         try:
@@ -62,6 +103,29 @@ def collect_prices(symbols: List[str], start: str, end: str) -> pd.DataFrame:
 
 
 def main():
+    """
+    Main function to collect market data from Yahoo Finance.
+
+    This function provides a command-line interface for downloading historical
+    market data for specified symbols and date ranges. It supports both US and
+    international markets through Yahoo Finance API.
+
+    Command Line Arguments:
+    --symbols: Comma-separated list of ticker symbols (default: "XLE,SPY,QQQ,EZU,VGK")
+    --start: Start date in YYYY-MM-DD format (default: "2020-01-01")
+    --end: End date in YYYY-MM-DD format (default: None, uses current date)
+
+    Output:
+    Saves collected data to data/raw/market_data.csv with columns:
+    - date: Trading date
+    - symbol: Ticker symbol
+    - close: Closing price
+    - returns: Daily returns (pct_change)
+
+    Examples:
+    python market_collector.py --symbols "SPY,XLE" --start "2020-01-01" --end "2020-12-31"
+    python market_collector.py --symbols "AAPL,MSFT,GOOGL" --start "2023-01-01"
+    """
     parser = argparse.ArgumentParser(description="Collect market data via yfinance")
     parser.add_argument(
         "--symbols",
