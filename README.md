@@ -159,6 +159,34 @@ python -m pytest tests/ --cov=. --cov-report=html
 
 ---
 
+## Data availability
+
+The full combined dataset bundle is provided as a single archive for convenience:
+
+- Bundle: `all_data_combined.tar.gz`
+- Contains: `data/raw/`, `data/processed/`, `noaa_data/`, `asia.csv`, `public_emdat_custom_request_2025-10-07.csv`
+- SHA-256: `20ace0ce912e833ff66f51125122569c92ff43b62f34d653511fd8cf41392cd0`
+- Size: 277,589,112 bytes (~265 MB)
+
+Download (from GitHub Releases) and unpack to the project root:
+
+```bash
+sh scripts/data_processing/unpack_all_data.sh \
+  --archive all_data_combined.tar.gz \
+  --sha256 20ace0ce912e833ff66f51125122569c92ff43b62f34d653511fd8cf41392cd0
+```
+
+Manual unpack (without script):
+
+```bash
+shasum -a 256 all_data_combined.tar.gz  # verify matches the SHA-256 above
+tar -xzf all_data_combined.tar.gz -C .
+```
+
+Note: The archive is not stored in git to respect GitHub's 100 MB limit. Use Releases for distribution.
+
+---
+
 ## Methodology (Brief)
 
 - Event identification with severity threshold and 30-day isolation
