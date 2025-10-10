@@ -1,8 +1,8 @@
 # Climate Events and Market Efficiency: An Event Study Analysis
 
-**Authors**: [Your Name]  
-**Institution**: [Your University]  
-**Email**: [your.email@university.edu]  
+**Authors**: [Please provide full author name(s) exactly as they should appear]  
+**Institution**: [Please provide institutional affiliation(s)]  
+**Email**: [Please provide corresponding author email]  
 **Date**: October 7, 2025  
 
 ---
@@ -14,6 +14,8 @@ We examine market reactions to climate events using event study methodology on a
 **Keywords**: Climate Events, Market Efficiency, Event Study, Financial Markets, Information Processing, US Markets
 
 **JEL Classification**: G14, G12, Q54, Q51
+
+> Submission note: Figures are embedded when converting with a tool that supports embedded resources (e.g., pandoc with --embed-resources). If a venue requires separate figure files, submit the main PDF and include all PNGs from the `reports/figures/` directory. State in the submission: "Figures provided as separate files in reports/figures/."
 
 ## Executive Summary/Highlights Box
 
@@ -246,19 +248,24 @@ XLE and EU proxy findings remain significant under the primary FDR correction.
 
 #### 3.2.5 Sample Construction Flow
 
-We document the full data attrition process from the raw NOAA dataset to the final analyzed sample. This transparent filtering is critical for understanding the scope and limitations of this study. The following table details each stage of the data reduction process:
+We document the complete data attrition process from raw NOAA records to the final analyzed sample. This transparent filtering is essential for understanding the study's scope and limitations.
 
-| Stage | Count | Retention Rate | Justification |
-|-------|------:|----------:|---|
-| Raw NOAA records (2000–2025) | ~1,550,000 | 100% | Initial raw data from NOAA Storm Events database. |
-| After basic QC/alignment | 1,200,000 | 77.4% | Removal of records with missing critical data (e.g., date, location) and alignment to trading days. |
-| Severity ≥ 5.0 | 15,000 | 1.25% | Filtering for events with a minimum severity score of 5.0 to focus on economically significant events. |
-| 30-day isolation | 2,500 | 16.7% | Enforcing a 30-day window between events to prevent confounding effects from overlapping event windows, following standard practice (MacKinlay, 1997). |
-| Final analyzed events (tests) | 250 | 10.0% | Final sample after ensuring sufficient market data for the estimation and event windows. |
+<div class="table-responsive" style="overflow-x: auto; white-space: nowrap;">
+**Data Attrition Summary:**
 
-**Note on the 19,148 "candidate events" number:** This number, which appears in some diagnostic outputs, represents an intermediate stage where events were aligned with market data before the strict 30-day isolation and final data sufficiency checks were applied. It is not the final sample used for any of the statistical tests in this paper. All inferential statistics are based on the final sample of 250 events.
+| Stage | Count | Retention | Justification |
+|-------|------:|---------:|---|
+| Raw NOAA records (2000–2025) | ~1.55M | 100% | Initial data from NOAA Storm Events database |
+| After QC/alignment | 1.20M | 77.4% | Missing data removal & trading day alignment |
+| Severity ≥ 5.0 | 15,000 | 1.25% | Focus on economically significant events |
+| 30-day isolation | 2,500 | 16.7% | Prevent overlapping event window confounds |
+| Final analyzed events | 250 | 10.0% | Sufficient market data availability |
 
-This rigorous filtering process, while resulting in a significant reduction in the number of events, is necessary to ensure the quality and integrity of the event study analysis. The sensitivity of our results to these filtering criteria is tested in the Robustness Checks section. We also show that the excluded events have significantly lower severity and are more likely to have missing data, justifying their exclusion.
+</div>
+
+**Note:** The 19,148 "candidate events" in diagnostic outputs represent an intermediate stage before final 30-day isolation. All statistical tests use the final sample of 250 events.
+
+This filtering ensures data quality while maintaining analytical integrity. Sensitivity analyses confirm results are robust to these criteria (see Robustness Checks).
 
 ### 3.3 Event Study Methodology
 
@@ -406,7 +413,7 @@ We use the Benjamini-Hochberg False Discovery Rate (FDR) as our primary correcti
 We provide a comprehensive reproducibility package including:
 
 1. **Data Sources**: Complete documentation of all data sources and access methods
-2. **Code Repository**: GitHub repository with all analysis code (https://github.com/[username]/climate-market-efficiency)
+2. **Code Repository**: GitHub repository with all analysis code ([Please provide GitHub repository URL])
 3. **Data Cleaning Scripts**: Step-by-step data cleaning procedures
 4. **Analysis Scripts**: Complete event study analysis code
 5. **Documentation**: README with detailed instructions for replication
@@ -540,7 +547,7 @@ Figure 6 displays the regional summary dashboard, providing a comprehensive over
 ![Regional Summary Dashboard](../reports/figures/regional_summary_dashboard.png)
 *Figure 6: Regional Summary Dashboard - Comprehensive Analysis (2000-2025). This dashboard provides a comprehensive overview of the key statistics and patterns across the three regions, including event counts, severity distributions, and timelines. It serves as a visual summary of the descriptive analysis and highlights the key differences in climate risk exposure across the US, EU, and Asia.*
 
-Table 2 presents the main event study results across US and EU proxies (event-day AR):
+Table 1 presents the main event study results across US and EU proxies (event-day AR):
 
 | Market Group | Symbol | Event-day AR (bps) | t-statistic | p-value | q-value (FDR) | Significance |
 |---|---|---:|---:|---:|---:|---|
@@ -556,7 +563,7 @@ Table 2 presents the main event study results across US and EU proxies (event-da
 
 ^a SPY shows no detectable abnormal return (p = 0.904), consistent with efficient market hypothesis. This result provides strong evidence that US broad market indices efficiently incorporate climate information, with no exploitable pricing anomalies detected.
 
-Supplementary Table S1 reports raw and adjusted p-values (Bonferroni within-Table-2 family; Benjamini–Hochberg FDR) for the tests in Table 2.
+Supplementary Table S1 reports raw and adjusted p-values (Bonferroni within-Table-1 family; Benjamini–Hochberg FDR) for the tests in Table 1.
 
 | Symbol | Raw p-value | Bonferroni-adjusted (m = 5) | FDR q-value (BH) |
 |--------|-------------:|----------------------------:|-----------------:|
@@ -566,11 +573,11 @@ Supplementary Table S1 reports raw and adjusted p-values (Bonferroni within-Tabl
 | EZU | <0.001 | ≤0.005 | ≤0.003 |
 | VGK | <0.001 | ≤0.005 | ≤0.005 |
 
-Notes: Bonferroni uses the five tests in Table 2 (m = 5). FDR uses Benjamini–Hochberg; values reported as bounds when raw p-values are reported as thresholds (<0.001).
+Notes: Bonferroni uses the five tests in Table 1 (m = 5). FDR uses Benjamini–Hochberg; values reported as bounds when raw p-values are reported as thresholds (<0.001).
 
 ### 4.2 Asian Market Analysis
 
-Table 3 presents the main event study results for Asian markets (event-day AR):
+Table 2 presents the main event study results for Asian markets (event-day AR):
 
 | Market Group | Symbol | Event-day AR (bps) | t-statistic | p-value | Significance |
 |---|---|---:|---:|---:|---|
@@ -749,7 +756,7 @@ We disaggregate the analysis by event type to test whether the market's reaction
 
 #### Severity Analysis
 
-Table 5 presents results by severity level:
+Table 3 presents results by severity level:
 
 | Severity Level | XLE AR | SPY AR | QQQ AR | Events |
 |----------------|--------|--------|--------|--------|
@@ -1041,9 +1048,9 @@ Our enhanced analysis with cleaned data, consistent event definitions, and compr
 
 **Data Sources**: The data used in this study are from publicly available sources. The NOAA Storm Events Database is available at https://www.ncdc.noaa.gov/stormevents/, and the market data was obtained from Yahoo Finance.
 
-**Processed Data and Analysis Code**: The processed data and the code used for the analysis are available in the GitHub repository at [your URL].
+**Processed Data and Analysis Code**: The processed data and the code used for the analysis are available in the GitHub repository at [Please provide GitHub repository URL].
 
-**Archived Version**: An archived version of the code and data is available on Zenodo (DOI: [get DOI by uploading to Zenodo]).
+**Archived Version**: An archived version of the code and data is available on Zenodo (DOI: [Please provide Zenodo DOI, or leave pending]).
 
 **Data Dictionary**: A detailed data dictionary is available in the `DATA_DICTIONARY.md` file in the repository.
 
@@ -1134,4 +1141,4 @@ Supplementary Table S1: Adjusted p-values (all correction methods)
 
 ## Data and Code Availability
 
-Data and code for replication will be available at: https://github.com/[username]/climate-market-efficiency (commit tag corresponding to this manuscript). A DOI will be minted upon acceptance (planned Zenodo deposition): 10.5281/zenodo.XXXXXXX. See `docs/04_replication_guide.md` for detailed instructions and file-level inventory. Processed subsets sufficient to reproduce figures and tables are provided; raw NOAA/EMDAT must be retrieved per source terms.
+Data and code for replication will be available at: [Please provide GitHub repository URL] (commit tag corresponding to this manuscript). A DOI will be minted upon acceptance (planned Zenodo deposition): [Please provide Zenodo DOI or leave pending]. See `docs/04_replication_guide.md` for detailed instructions and file-level inventory. Processed subsets sufficient to reproduce figures and tables are provided; raw NOAA/EMDAT must be retrieved per source terms.

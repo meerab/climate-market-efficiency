@@ -85,7 +85,7 @@ Thank you for your interest in contributing to this research project! This docum
 ### Development Setup
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/climate-market-efficiency.git
+git clone [Please provide GitHub repository URL]
 cd climate-market-efficiency
 
 # Create virtual environment

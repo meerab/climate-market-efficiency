@@ -1,7 +1,7 @@
 # Cover Letter: Journal Submission
 
 **To**: Editor, Journal of Financial Economics  
-**From**: [Your Name], [Your University]  
+**From**: [Please provide full author name], [Please provide institution]  
 **Date**: October 7, 2025  
 **Subject**: Submission of "Climate Events and Market Efficiency: An Event Study Analysis"  
 
@@ -102,14 +102,14 @@ We provide a complete replication package including:
 
 ### **Author Information**
 
-**Corresponding Author**: [Your Name]  
-**Institution**: [Your University]  
-**Email**: [your.email@university.edu]  
-**Phone**: [Your Phone Number]  
-**Address**: [Your Address]  
+**Corresponding Author**: [Please provide full name]  
+**Institution**: [Please provide institution]  
+**Email**: [Please provide email]  
+**Phone**: [Please provide phone]  
+**Address**: [Please provide postal address]  
 
-**Co-authors**: [List any co-authors]  
-**Institutions**: [List co-author institutions]  
+**Co-authors**: [Please list co-authors or "N/A"]  
+**Institutions**: [Please list co-author institutions or "N/A"]  
 
 ### **Conflicts of Interest**
 
@@ -138,16 +138,16 @@ This manuscript has not been previously submitted to any other journal.
 
 ### **Acknowledgments**
 
-We thank [List acknowledgments] for helpful comments and suggestions. All remaining errors are our own.
+We thank [Please list acknowledgments, if any] for helpful comments and suggestions. All remaining errors are our own.
 
 ### **Contact Information**
 
 For any questions about this submission, please contact:
 
-**Name**: [Your Name]  
-**Email**: [your.email@university.edu]  
-**Phone**: [Your Phone Number]  
-**Institution**: [Your University]  
+**Name**: [Please provide full name]  
+**Email**: [Please provide email]  
+**Phone**: [Please provide phone]  
+**Institution**: [Please provide institution]  
 
 ### **Submission Checklist**
 
@@ -176,11 +176,11 @@ Thank you for your time and consideration.
 
 Sincerely,
 
-[Your Name]  
-[Your Title]  
-[Your University]  
-[Your Email]  
-[Your Phone]  
+[Please provide full name]  
+[Please provide title]  
+[Please provide institution]  
+[Please provide email]  
+[Please provide phone]  
 
 ---
 
