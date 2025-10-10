@@ -14,7 +14,7 @@ We examine market reactions to climate events using event study methodology on a
 
 **JEL Classification**: G14, G12, Q54, Q51
 
-> Submission note: Figures are embedded when converting with a tool that supports embedded resources (e.g., pandoc with --embed-resources). If a venue requires separate figure files, submit the main PDF and include all PNGs from the `reports/figures/` directory. State in the submission: "Figures provided as separate files in reports/figures/."
+> **Submission Note**: For SSRN/arXiv submission, submit TWO files: (1) Main paper PDF (this document), and (2) Figures folder as ZIP file with all images from `reports/figures/`. Add note: "Figures are provided as separate files due to file size constraints. See figures/ directory in supplementary materials." For venues requiring embedded figures, use: `pandoc climate_market_efficiency_paper.md -o paper_with_figures.pdf --embed-resources --standalone`
 
 ## Executive Summary/Highlights Box
 
