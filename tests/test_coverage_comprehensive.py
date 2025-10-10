@@ -22,13 +22,21 @@ sys.path.insert(
 
 from src.utils.cache import CacheManager
 from src.utils.config import get_settings
-from src.utils.logging import (LoggerMixin, get_logger, log_api_call,
-                               log_data_quality, log_function_call,
-                               setup_logging)
+from src.utils.logging import (
+    LoggerMixin,
+    get_logger,
+    log_api_call,
+    log_data_quality,
+    log_function_call,
+    setup_logging,
+)
 from src.utils.market_collector import collect_prices
-from src.utils.validation import (check_stationarity,
-                                  validate_correlation_matrix,
-                                  validate_dataframe, validate_time_series)
+from src.utils.validation import (
+    check_stationarity,
+    validate_correlation_matrix,
+    validate_dataframe,
+    validate_time_series,
+)
 
 
 class TestCoverageFinal(unittest.TestCase):
