@@ -125,7 +125,3 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - EMDAT for disaster database
 - Yahoo Finance for market data
 - Open source community for analysis tools
-
-## Status
-
-✅ **Ready for Publication** - All analyses complete, paper ready for journal submission
