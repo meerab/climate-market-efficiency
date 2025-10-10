@@ -1049,7 +1049,7 @@ Our enhanced analysis with cleaned data, consistent event definitions, and compr
 
 **Processed Data and Analysis Code**: The processed data and the code used for the analysis are available in the GitHub repository at https://github.com/meerab/climate-market-efficiency.
 
-**Archived Version**: An archived version of the code and data is available on Zenodo (DOI: Pending).
+**Archived Version**: An archived version of the code and data is available on Zenodo (DOI: 10.5281/zenodo.17314885).
 
 **Data Dictionary**: A detailed data dictionary is available in the `DATA_DICTIONARY.md` file in the repository.
 
@@ -1140,4 +1140,4 @@ Supplementary Table S1: Adjusted p-values (all correction methods)
 
 ## Data and Code Availability
 
-Data and code for replication will be available at: https://github.com/meerab/climate-market-efficiency (commit tag corresponding to this manuscript). A DOI will be minted upon acceptance (planned Zenodo deposition): Pending. See `docs/04_replication_guide.md` for detailed instructions and file-level inventory. Processed subsets sufficient to reproduce figures and tables are provided; raw NOAA/EMDAT must be retrieved per source terms.
+Data and code for replication will be available at: https://github.com/meerab/climate-market-efficiency (commit tag corresponding to this manuscript). A DOI will be minted upon acceptance (planned Zenodo deposition): 10.5281/zenodo.17314885. See `docs/04_replication_guide.md` for detailed instructions and file-level inventory. Processed subsets sufficient to reproduce figures and tables are provided; raw NOAA/EMDAT must be retrieved per source terms.
