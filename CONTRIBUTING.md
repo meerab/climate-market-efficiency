@@ -166,7 +166,7 @@ Brief description of changes
 ## 📞 Contact
 
 For questions about contributing:
-- **Email**: your.email@university.edu
+- **Email**: sweetmeerabasim@gmail.com
 - **GitHub Issues**: Use the issue tracker
 - **Discussions**: Use GitHub Discussions for general questions
 

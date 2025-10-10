@@ -1,8 +1,7 @@
 # Climate Events and Market Efficiency: An Event Study Analysis
 
-**Authors**: [Please provide full author name(s) exactly as they should appear]  
-**Institution**: [Please provide institutional affiliation(s)]  
-**Email**: [Please provide corresponding author email]  
+**Authors**: meerab asim  
+**Email**: sweetmeerabasim@gmail.com  
 **Date**: October 7, 2025  
 
 ---
@@ -413,7 +412,7 @@ We use the Benjamini-Hochberg False Discovery Rate (FDR) as our primary correcti
 We provide a comprehensive reproducibility package including:
 
 1. **Data Sources**: Complete documentation of all data sources and access methods
-2. **Code Repository**: GitHub repository with all analysis code ([Please provide GitHub repository URL])
+2. **Code Repository**: GitHub repository with all analysis code (Pending)
 3. **Data Cleaning Scripts**: Step-by-step data cleaning procedures
 4. **Analysis Scripts**: Complete event study analysis code
 5. **Documentation**: README with detailed instructions for replication
@@ -1048,9 +1047,9 @@ Our enhanced analysis with cleaned data, consistent event definitions, and compr
 
 **Data Sources**: The data used in this study are from publicly available sources. The NOAA Storm Events Database is available at https://www.ncdc.noaa.gov/stormevents/, and the market data was obtained from Yahoo Finance.
 
-**Processed Data and Analysis Code**: The processed data and the code used for the analysis are available in the GitHub repository at [Please provide GitHub repository URL].
+**Processed Data and Analysis Code**: The processed data and the code used for the analysis are available in the GitHub repository at Pending.
 
-**Archived Version**: An archived version of the code and data is available on Zenodo (DOI: [Please provide Zenodo DOI, or leave pending]).
+**Archived Version**: An archived version of the code and data is available on Zenodo (DOI: Pending).
 
 **Data Dictionary**: A detailed data dictionary is available in the `DATA_DICTIONARY.md` file in the repository.
 
@@ -1141,4 +1140,4 @@ Supplementary Table S1: Adjusted p-values (all correction methods)
 
 ## Data and Code Availability
 
-Data and code for replication will be available at: [Please provide GitHub repository URL] (commit tag corresponding to this manuscript). A DOI will be minted upon acceptance (planned Zenodo deposition): [Please provide Zenodo DOI or leave pending]. See `docs/04_replication_guide.md` for detailed instructions and file-level inventory. Processed subsets sufficient to reproduce figures and tables are provided; raw NOAA/EMDAT must be retrieved per source terms.
+Data and code for replication will be available at: Pending (commit tag corresponding to this manuscript). A DOI will be minted upon acceptance (planned Zenodo deposition): Pending. See `docs/04_replication_guide.md` for detailed instructions and file-level inventory. Processed subsets sufficient to reproduce figures and tables are provided; raw NOAA/EMDAT must be retrieved per source terms.

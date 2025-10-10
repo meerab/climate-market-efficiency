@@ -39,7 +39,7 @@ VS Code 1.60+
 
 ```bash
 # Clone the repository
-git clone [Please provide GitHub repository URL]
+git clone Pending
 cd climate-market-efficiency
 
 # Verify repository structure
@@ -746,10 +746,10 @@ reports/
 
 ### **Getting Help**
 
-- **GitHub Issues**: [Create an issue]([Please provide GitHub repository URL]/issues)
+- **GitHub Issues**: [Create an issue](Pending/issues)
 - **Documentation**: Check `docs/` directory
 - **Email**: [your.email@university.edu](mailto:your.email@university.edu)
-- **Discussions**: [GitHub Discussions]([Please provide GitHub repository URL]/discussions)
+- **Discussions**: [GitHub Discussions](Pending/discussions)
 
 ### **Common Questions**
 

@@ -1,7 +1,7 @@
 # Cover Letter: Journal Submission
 
 **To**: Editor, Journal of Financial Economics  
-**From**: [Please provide full author name], [Please provide institution]  
+**From**: meerab asim  
 **Date**: October 7, 2025  
 **Subject**: Submission of "Climate Events and Market Efficiency: An Event Study Analysis"  
 
@@ -102,14 +102,13 @@ We provide a complete replication package including:
 
 ### **Author Information**
 
-**Corresponding Author**: [Please provide full name]  
-**Institution**: [Please provide institution]  
-**Email**: [Please provide email]  
-**Phone**: [Please provide phone]  
-**Address**: [Please provide postal address]  
+**Corresponding Author**: meerab asim  
+**Email**: sweetmeerabasim@gmail.com  
+**Phone**: +923495314648  
+**Address**: house number b16 , camping ground colony , opposite to thana satar , gujranwala , punjap , pakistan , zip code : 52260  
 
-**Co-authors**: [Please list co-authors or "N/A"]  
-**Institutions**: [Please list co-author institutions or "N/A"]  
+**Co-authors**: N/A  
+**Institutions**: N/A  
 
 ### **Conflicts of Interest**
 
@@ -138,16 +137,16 @@ This manuscript has not been previously submitted to any other journal.
 
 ### **Acknowledgments**
 
-We thank [Please list acknowledgments, if any] for helpful comments and suggestions. All remaining errors are our own.
+We thank N/A for helpful comments and suggestions. All remaining errors are our own.
 
 ### **Contact Information**
 
 For any questions about this submission, please contact:
 
-**Name**: [Please provide full name]  
-**Email**: [Please provide email]  
-**Phone**: [Please provide phone]  
-**Institution**: [Please provide institution]  
+**Name**: meerab asim  
+**Email**: sweetmeerabasim@gmail.com  
+**Phone**: +923495314648  
+**Institution**: N/A  
 
 ### **Submission Checklist**
 
@@ -176,11 +175,11 @@ Thank you for your time and consideration.
 
 Sincerely,
 
-[Please provide full name]  
-[Please provide title]  
-[Please provide institution]  
-[Please provide email]  
-[Please provide phone]  
+meerab asim  
+N/A  
+N/A  
+sweetmeerabasim@gmail.com  
++923495314648  
 
 ---
 
