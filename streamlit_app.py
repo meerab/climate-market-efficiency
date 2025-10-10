@@ -20,6 +20,7 @@ st.set_page_config(
     page_icon="",
     layout="wide",
     initial_sidebar_state="expanded",
+    menu_items={"Get Help": None, "Report a bug": None, "About": None},
 )
 
 # Simple CSS for clean styling
@@ -81,6 +82,23 @@ st.markdown(
 .stApp > div[data-testid="stSidebar"] > div[data-testid="stSidebarContent"] > div:contains("methodology") {display:none;}
 .stApp > div[data-testid="stSidebar"] > div[data-testid="stSidebarContent"] > div:contains("overview") {display:none;}
 .stApp > div[data-testid="stSidebar"] > div[data-testid="stSidebarContent"] > div:contains("regional comparison") {display:none;}
+
+/* More aggressive hiding of sidebar navigation */
+.stApp > div[data-testid="stSidebar"] > div[data-testid="stSidebarContent"] > div[data-testid="stSidebarNav"] {display:none !important;}
+.stApp > div[data-testid="stSidebar"] > div[data-testid="stSidebarContent"] > div[data-testid="stSidebarNav"] * {display:none !important;}
+
+/* Hide any element with specific text content */
+.stApp > div[data-testid="stSidebar"] > div[data-testid="stSidebarContent"] > div:has-text("streamlit app") {display:none !important;}
+.stApp > div[data-testid="stSidebar"] > div[data-testid="stSidebarContent"] > div:has-text("climate events") {display:none !important;}
+.stApp > div[data-testid="stSidebar"] > div[data-testid="stSidebarContent"] > div:has-text("event study") {display:none !important;}
+.stApp > div[data-testid="stSidebar"] > div[data-testid="stSidebarContent"] > div:has-text("live markets") {display:none !important;}
+.stApp > div[data-testid="stSidebar"] > div[data-testid="stSidebarContent"] > div:has-text("methodology") {display:none !important;}
+.stApp > div[data-testid="stSidebar"] > div[data-testid="stSidebarContent"] > div:has-text("overview") {display:none !important;}
+.stApp > div[data-testid="stSidebar"] > div[data-testid="stSidebarContent"] > div:has-text("regional comparison") {display:none !important;}
+
+/* Nuclear option - hide all sidebar content except our custom elements */
+.stApp > div[data-testid="stSidebar"] > div[data-testid="stSidebarContent"] > div:not([data-testid="stSidebarUserContent"]) {display:none !important;}
+.stApp > div[data-testid="stSidebar"] > div[data-testid="stSidebarContent"] > div[data-testid="stSidebarUserContent"] {display:block !important;}
 </style>
 """,
     unsafe_allow_html=True,
