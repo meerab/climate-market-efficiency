@@ -30,6 +30,10 @@ pytest-cov>=3.0.0
 sphinx>=5.0.0
 sphinx-rtd-theme>=1.0.0
 
+# Configuration management
+pydantic>=1.10.0
+PyYAML>=6.0
+
 # Utilities
 tqdm>=4.64.0
 python-dotenv>=0.19.0
