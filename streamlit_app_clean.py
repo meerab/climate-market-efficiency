@@ -84,6 +84,52 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+# JavaScript to remove default navigation elements
+st.markdown(
+    """
+<script>
+function removeUnwantedElements() {
+    // Remove all sidebar navigation elements
+    const sidebarNav = document.querySelector('[data-testid="stSidebarNav"]');
+    if (sidebarNav) {
+        sidebarNav.remove();
+    }
+    
+    // Remove any elements containing specific text
+    const sidebarContent = document.querySelector('[data-testid="stSidebarContent"]');
+    if (sidebarContent) {
+        const elements = sidebarContent.querySelectorAll('*');
+        elements.forEach(el => {
+            const text = el.textContent || el.innerText || '';
+            if (text.includes('streamlit app') || 
+                text.includes('climate events') || 
+                text.includes('event study') || 
+                text.includes('live markets') || 
+                text.includes('methodology') || 
+                text.includes('overview') || 
+                text.includes('regional comparison')) {
+                el.remove();
+            }
+        });
+    }
+    
+    // Hide any remaining navigation elements
+    const navElements = document.querySelectorAll('[data-testid="stSidebarNav"]');
+    navElements.forEach(el => el.style.display = 'none');
+}
+
+// Run immediately and then every 500ms
+removeUnwantedElements();
+setInterval(removeUnwantedElements, 500);
+
+// Also run when DOM changes
+const observer = new MutationObserver(removeUnwantedElements);
+observer.observe(document.body, { childList: true, subtree: true });
+</script>
+""",
+    unsafe_allow_html=True,
+)
+
 
 def main():
     """Main dashboard application."""
