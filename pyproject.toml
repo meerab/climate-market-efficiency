@@ -1,13 +1,67 @@
 [project]
-name = "climate-market-efficiency-analysis"
-version = "1.0.0"
+name = "climate-market-efficiency"
+version = "1.0.2"
 description = "Event study analysis of climate events and market efficiency"
-authors = ["Research Team"]
+authors = [
+    {name = "Meerab Asim", email = "sweetmeerabasim@gmail.com"}
+]
 license = "MIT"
+readme = "README.md"
+requires-python = ">=3.9"
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Topic :: Office/Business :: Financial",
+]
+dependencies = [
+    "pandas>=1.5.0",
+    "numpy>=1.21.0",
+    "scipy>=1.9.0",
+    "scikit-learn>=1.1.0",
+    "statsmodels>=0.13.0",
+    "pingouin>=0.5.0",
+    "matplotlib>=3.5.0",
+    "seaborn>=0.11.0",
+    "plotly>=5.0.0",
+    "yfinance>=0.1.70",
+    "requests>=2.28.0",
+    "beautifulsoup4>=4.11.0",
+    "jupyter>=1.0.0",
+    "ipykernel>=6.0.0",
+    "pytest>=7.0.0",
+    "pytest-cov>=3.0.0",
+    "sphinx>=5.0.0",
+    "sphinx-rtd-theme>=1.0.0",
+    "pydantic>=1.10.0",
+    "PyYAML>=6.0",
+    "tqdm>=4.64.0",
+    "python-dotenv>=0.19.0",
+]
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=3.0.0",
+    "black>=22.0.0",
+    "flake8>=4.0.0",
+    "mypy>=0.950",
+]
+docs = [
+    "sphinx>=5.0.0",
+    "sphinx-rtd-theme>=1.0.0",
+]
+[project.scripts]
+climate-analysis = "src.main:main"
 
 [tool.black]
 line-length = 88
-target-version = ['py38']
+target-version = ['py39']
 
 [tool.isort]
 profile = "black"
@@ -18,6 +72,8 @@ python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
 
-[metadata]
-repository = "https://github.com/mrayanasim09/climate-market-efficiency-analysis"
-documentation = "https://github.com/mrayanasim09/climate-market-efficiency-analysis/wiki"
+[project.urls]
+Homepage = "https://github.com/meerab/climate-market-efficiency"
+Repository = "https://github.com/meerab/climate-market-efficiency"
+Documentation = "https://github.com/meerab/climate-market-efficiency#readme"
+Issues = "https://github.com/meerab/climate-market-efficiency/issues"
