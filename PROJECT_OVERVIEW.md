@@ -138,4 +138,3 @@ This project represents a significant contribution to climate finance research a
 
 ---
 
-**Status**: Production Ready | **Version**: 1.0.0 | **Last Updated**: 2024

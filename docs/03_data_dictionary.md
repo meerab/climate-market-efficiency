@@ -476,6 +476,3 @@ Raw Sources → Data Collection → Data Cleaning → Data Transformation → An
 
 ---
 
-**Data Dictionary Completed**: December 19, 2024  
-**Version**: 1.0.0  
-**Status**: ✅ **COMPLETE**

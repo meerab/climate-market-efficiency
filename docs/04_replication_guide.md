@@ -767,6 +767,3 @@ A: See the citation information in the README.md file.
 
 ---
 
-**Replication Guide Completed**: October 7, 2025  
-**Version**: 1.0.0  
-**Status**: COMPLETE
