@@ -176,6 +176,25 @@ class Settings(BaseModel):
         # Allow extra fields
         extra = "ignore"
 
+    # Compatibility helpers for tests expecting Pydantic v2 API
+    def model_dump(self, *args, **kwargs):  # type: ignore[override]
+        try:
+            return super().model_dump(*args, **kwargs)  # type: ignore[attr-defined]
+        except AttributeError:
+            return self.dict(*args, **kwargs)
+
+    def model_dump_json(self, *args, **kwargs):  # type: ignore[override]
+        try:
+            return super().model_dump_json(*args, **kwargs)  # type: ignore[attr-defined]
+        except AttributeError:
+            return self.json(*args, **kwargs)
+
+    def model_copy(self, *args, **kwargs):  # type: ignore[override]
+        try:
+            return super().model_copy(*args, **kwargs)  # type: ignore[attr-defined]
+        except AttributeError:
+            return self.copy(*args, **kwargs)
+
 
 def load_config(config_path: Optional[str] = None) -> Settings:
     """
