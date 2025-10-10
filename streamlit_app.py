@@ -52,6 +52,14 @@ st.markdown(
 
 /* Hide only deploy button, keep settings menu */
 .stDeployButton {display:none;}
+
+/* Hide any additional Streamlit text elements */
+.stApp > header {display:none;}
+.stApp > div[data-testid="stHeader"] {display:none;}
+.stApp > div[data-testid="stToolbar"] {display:none;}
+.stApp > div[data-testid="stDecoration"] {display:none;}
+.stApp > div[data-testid="stStatusBar"] {display:none;}
+.stApp > div[data-testid="stSidebar"] > div[data-testid="stSidebarContent"] > div:first-child {display:none;}
 </style>
 """,
     unsafe_allow_html=True,
