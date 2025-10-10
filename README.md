@@ -1,5 +1,6 @@
 # Climate Events and Market Efficiency: An Event Study Analysis
 
+[![DOI](https://zenodo.org/badge/1073602960.svg)](https://doi.org/10.5281/zenodo.17314885)
 [![Python](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Build](https://img.shields.io/badge/build-ready-brightgreen.svg)]()
