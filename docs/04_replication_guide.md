@@ -39,7 +39,7 @@ VS Code 1.60+
 
 ```bash
 # Clone the repository
-git clone Pending
+git clone https://github.com/meerab/climate-market-efficiency.git
 cd climate-market-efficiency
 
 # Verify repository structure
@@ -746,10 +746,10 @@ reports/
 
 ### **Getting Help**
 
-- **GitHub Issues**: [Create an issue](Pending/issues)
+- **GitHub Issues**: [Create an issue](https://github.com/meerab/climate-market-efficiency/issues)
 - **Documentation**: Check `docs/` directory
 - **Email**: [your.email@university.edu](mailto:your.email@university.edu)
-- **Discussions**: [GitHub Discussions](Pending/discussions)
+- **Discussions**: [GitHub Discussions](https://github.com/meerab/climate-market-efficiency/discussions)
 
 ### **Common Questions**
 

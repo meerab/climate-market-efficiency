@@ -29,7 +29,7 @@ This repository contains a comprehensive event study analysis examining market r
 ```bash
 # Clone the repository
 # Replace with actual repository URL when available
-git clone Pending
+git clone https://github.com/meerab/climate-market-efficiency.git
 cd climate-market-efficiency
 
 # Create virtual environment
@@ -204,5 +204,5 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - Email: sweetmeerabasim@gmail.com
 - Phone: +923495314648
 - Address: house number b16 , camping ground colony , opposite to thana satar , gujranwala , punjap , pakistan , zip code : 52260
-- GitHub: Pending
+- GitHub: https://github.com/meerab/climate-market-efficiency
 - Zenodo DOI: Pending
