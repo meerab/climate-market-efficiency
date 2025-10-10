@@ -748,7 +748,7 @@ reports/
 
 - **GitHub Issues**: [Create an issue](https://github.com/meerab/climate-market-efficiency/issues)
 - **Documentation**: Check `docs/` directory
-- **Email**: [your.email@university.edu](mailto:your.email@university.edu)
+- **Email**: [sweetmeerabasim@gmail.com](mailto:sweetmeerabasim@gmail.com)
 - **Discussions**: [GitHub Discussions](https://github.com/meerab/climate-market-efficiency/discussions)
 
 ### **Common Questions**
