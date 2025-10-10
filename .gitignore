@@ -161,4 +161,4 @@ tmp/
 
 # Ignore raw CSVs; use LFS pointers or archives instead
 noaa_data/*.csv
-data/raw/*.csv
+data/raw/*.csvarchives/
