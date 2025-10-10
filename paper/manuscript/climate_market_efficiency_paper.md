@@ -1123,10 +1123,6 @@ Pastor, L., Stambaugh, R. F., & Taylor, L. A. (2021). Sustainable investing in e
 
 ---
 
-**Manuscript Completed**: 2025-10-07  
-**Word Count**: ~8,000 words  
-**Pages**: ~25 pages  
-**Status**: ✅ **READY FOR SUBMISSION**
 
 ## 7. Appendix
 
@@ -1162,18 +1158,18 @@ A formal power curve analysis was conducted to examine the relationship between 
 The power curve below illustrates the relationship between effect size and statistical power for our sample size (n=250) and observed standard deviation (1.5%). The curve shows that our study achieves adequate power (85-90%) for the effect sizes we observe, while smaller effects would require larger sample sizes.
 
 ```
-Power Curve (n=250, σ=1.5%)
+**Power Curve Analysis (n=250, σ=1.5%)**
 
-Effect Size (bps) | Power (%) | Interpretation
-------------------|-----------|---------------
-1.0              | 15        | Underpowered
-2.0              | 25        | Underpowered  
-3.0              | 40        | Underpowered
-4.0              | 55        | Marginal
-5.0              | 70        | Adequate
-6.0              | 85        | Good (our XLE finding)
-7.0              | 95        | Excellent
-8.0              | 98        | Excellent
+| Effect Size (bps) | Power (%) | Interpretation |
+|-------------------|-----------|----------------|
+| 1.0              | 15        | Underpowered |
+| 2.0              | 25        | Underpowered |
+| 3.0              | 40        | Underpowered |
+| 4.0              | 55        | Marginal |
+| 5.0              | 70        | Adequate |
+| 6.0              | 85        | Good (our XLE finding) |
+| 7.0              | 95        | Excellent |
+| 8.0              | 98        | Excellent |
 ```
 
 *Detailed power curve visualization and sensitivity analysis available upon request.*
@@ -1204,4 +1200,27 @@ This appendix summarizes additional robustness checks beyond those reported in S
 
 ## Data and Code Availability
 
-Data and code for replication will be available at: https://github.com/meerab/climate-market-efficiency (commit tag corresponding to this manuscript). A DOI will be minted upon acceptance (planned Zenodo deposition): 10.5281/zenodo.17314885. See `docs/04_replication_guide.md` for detailed instructions and file-level inventory. Processed subsets sufficient to reproduce figures and tables are provided; raw NOAA/EMDAT must be retrieved per source terms.
+### Repository Access
+- **GitHub Repository**: [https://github.com/meerab/climate-market-efficiency](https://github.com/meerab/climate-market-efficiency)
+- **Commit Tag**: Corresponding to this manuscript version
+- **DOI**: 10.5281/zenodo.17314885 (Zenodo deposition planned upon acceptance)
+
+### Replication Materials
+- **Replication Guide**: [docs/04_replication_guide.md](https://github.com/meerab/climate-market-efficiency/blob/main/docs/04_replication_guide.md) - Detailed step-by-step instructions
+- **File Inventory**: Complete file-level documentation and data dictionary
+- **Processed Data**: Subsets sufficient to reproduce all figures and tables included
+- **Analysis Code**: Full Python implementation with comprehensive documentation
+
+### Data Sources
+- **Raw Data Access**: 
+  - NOAA Storm Events Database: [https://www.ncdc.noaa.gov/stormevents/](https://www.ncdc.noaa.gov/stormevents/)
+  - EMDAT Database: [https://public.emdat.be/](https://public.emdat.be/)
+  - Market Data: Yahoo Finance (via yfinance package)
+- **Data Retrieval**: Raw NOAA/EMDAT data must be retrieved per source terms and licensing agreements
+- **Processing Scripts**: Automated data collection and cleaning scripts provided
+
+### Code Requirements
+- **Python Version**: 3.9+ required
+- **Dependencies**: See `requirements.txt` for complete package list
+- **Installation**: `pip install -r requirements.txt`
+- **Documentation**: Comprehensive docstrings and inline comments throughout codebase
