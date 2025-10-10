@@ -117,7 +117,7 @@ docs/
 ## 📞 **Support**
 
 For questions about the documentation:
-- **Email**: [Please provide contact email]
+- **Email**: sweetmeerabasim@gmail.com
 - **GitHub Issues**: Use the issue tracker
 - **Discussions**: Use GitHub Discussions
 
