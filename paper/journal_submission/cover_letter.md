@@ -55,6 +55,8 @@ Our findings have important implications for climate finance regulation, demonst
 
 All data and code for replication are available at: https://github.com/meerab/climate-market-efficiency
 
+**Live Dashboard**: https://climate-market-efficiency.streamlit.app/ - Interactive analysis and visualizations
+
 ## Author Information
 
 **Corresponding Author**: Meerab Asim  

@@ -1,5 +1,7 @@
 # Literature Review: Climate Events and Market Efficiency
 
+**Live Dashboard**: https://climate-market-efficiency.streamlit.app/ - Explore interactive analysis results and visualizations
+
 ## Overview
 
 This comprehensive literature review examines the intersection of climate events and financial market efficiency, focusing on event study methodology, market efficiency theory, and empirical evidence from climate-finance research. We review over 150 studies spanning 2000-2025, covering theoretical foundations, methodological approaches, and empirical findings across global markets.

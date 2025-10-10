@@ -33,6 +33,12 @@ This repository contains the code and data for the research paper "Climate Event
 └── data/                                       # Processed data (excluded from repo)
 ```
 
+## Live Dashboard
+
+**Live Dashboard**: https://climate-market-efficiency.streamlit.app/
+
+Explore the interactive dashboard to visualize climate events, market reactions, and regional analysis results in real-time.
+
 ## Quick Start
 
 ### Prerequisites

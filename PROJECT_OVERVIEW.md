@@ -63,6 +63,7 @@ Market Data      → Regional Analysis → Statistical → Charts → Publicatio
 - **Easy Setup**: One-command installation and execution
 - **Clear Documentation**: Step-by-step guides and examples
 - **Interactive Notebooks**: Jupyter notebooks for exploration
+- **Live Dashboard**: Interactive web-based visualization at https://climate-market-efficiency.streamlit.app/
 - **Docker Support**: Containerized deployment
 
 ## 📈 Research Impact

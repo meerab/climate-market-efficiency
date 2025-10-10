@@ -99,6 +99,8 @@ pip install -r requirements.txt
 pip install -r requirements-dev.txt
 ```
 
+**Live Dashboard**: https://climate-market-efficiency.streamlit.app/ - Test your changes on the live dashboard
+
 ### Running Tests
 ```bash
 # Run all tests

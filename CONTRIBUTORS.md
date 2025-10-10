@@ -29,6 +29,8 @@
 
 We welcome contributions to this project! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
+**Live Dashboard**: https://climate-market-efficiency.streamlit.app/ - Test your contributions on the live dashboard
+
 ### Areas for Contribution
 - Additional regional markets
 - Alternative event study methodologies

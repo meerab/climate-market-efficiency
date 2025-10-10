@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Literature sample-size comparison in executive summary
 - Power curve visualization in Appendix B
 - Comprehensive grammar and spelling check
+- Live dashboard URL (https://climate-market-efficiency.streamlit.app/) added to all documentation files
 
 ### Fixed
 - Removed duplicate figures and unwanted files

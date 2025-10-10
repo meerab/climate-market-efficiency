@@ -1,5 +1,7 @@
 # Methodology Documentation
 
+**Live Dashboard**: https://climate-market-efficiency.streamlit.app/ - Explore interactive methodology and analysis results
+
 ## 📈 **COMPREHENSIVE GLOBAL FIGURE GENERATION**
 
 ### **Global Regional Analysis (2000-2025)**

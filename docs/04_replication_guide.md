@@ -1,5 +1,7 @@
 # Replication Guide
 
+**Live Dashboard**: https://climate-market-efficiency.streamlit.app/ - Alternative to local setup for exploring results
+
 ## COMPLETE REPLICATION INSTRUCTIONS
 
 This guide provides step-by-step instructions for replicating the Climate Events and Market Efficiency research project.

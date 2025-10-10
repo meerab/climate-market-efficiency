@@ -14,6 +14,8 @@ We examine market reactions to climate events using event study methodology on a
 
 **JEL Classification**: G14, G12, Q54, Q51, G11, C22
 
+**Live Dashboard**: https://climate-market-efficiency.streamlit.app/ - Interactive analysis and visualizations
+
 > **Submission Note**: For SSRN/arXiv submission, submit TWO files: (1) Main paper PDF (this document), and (2) Figures folder as ZIP file with all images from `reports/figures/`. Add note: "Figures are provided as separate files due to file size constraints. See figures/ directory in supplementary materials." For venues requiring embedded figures, use: `pandoc climate_market_efficiency_paper.md -o paper_with_figures.pdf --embed-resources --standalone`
 
 ## Executive Summary

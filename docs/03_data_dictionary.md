@@ -1,5 +1,7 @@
 # Data Dictionary
 
+**Live Dashboard**: https://climate-market-efficiency.streamlit.app/ - Explore interactive data visualizations and analysis
+
 ## 📊 **COMPREHENSIVE DATA DOCUMENTATION**
 
 This document provides detailed information about all data sources, variables, and processing steps used in the Climate Events and Market Efficiency research project.

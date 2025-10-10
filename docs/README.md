@@ -14,6 +14,8 @@ docs/
 └── tables/                     # Documentation tables
 ```
 
+**Live Dashboard**: https://climate-market-efficiency.streamlit.app/ - Explore interactive visualizations and analysis results
+
 ## 🔬 **Methodology Documentation**
 
 ### **Event Study Framework**

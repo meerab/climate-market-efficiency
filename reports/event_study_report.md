@@ -1,6 +1,8 @@
 # Event Study Analysis: Market Reactions to Climate Events
 ============================================================
 
+**Live Dashboard**: https://climate-market-efficiency.streamlit.app/ - Interactive analysis and visualizations
+
 **Analysis Date**: 2025-10-09
 **Event Window**: -5 to 5 days
 **Estimation Window**: 250 days

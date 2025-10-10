@@ -60,6 +60,27 @@ st.markdown(
 .stApp > div[data-testid="stDecoration"] {display:none;}
 .stApp > div[data-testid="stStatusBar"] {display:none;}
 .stApp > div[data-testid="stSidebar"] > div[data-testid="stSidebarContent"] > div:first-child {display:none;}
+
+/* Hide default Streamlit sidebar texts */
+.stApp > div[data-testid="stSidebar"] > div[data-testid="stSidebarContent"] > div[data-testid="stSidebarNav"] {display:none;}
+.stApp > div[data-testid="stSidebar"] > div[data-testid="stSidebarContent"] > div[data-testid="stSidebarNav"] > div {display:none;}
+.stApp > div[data-testid="stSidebar"] > div[data-testid="stSidebarContent"] > div[data-testid="stSidebarNav"] > div > div {display:none;}
+.stApp > div[data-testid="stSidebar"] > div[data-testid="stSidebarContent"] > div[data-testid="stSidebarNav"] > div > div > div {display:none;}
+
+/* Hide specific sidebar text elements */
+.stApp > div[data-testid="stSidebar"] > div[data-testid="stSidebarContent"] > div[data-testid="stSidebarNav"] > div > div > div > div[data-testid="stSidebarNavLink"] {display:none;}
+.stApp > div[data-testid="stSidebar"] > div[data-testid="stSidebarContent"] > div[data-testid="stSidebarNav"] > div > div > div > div[data-testid="stSidebarNavLink"] > div {display:none;}
+.stApp > div[data-testid="stSidebar"] > div[data-testid="stSidebarContent"] > div[data-testid="stSidebarNav"] > div > div > div > div[data-testid="stSidebarNavLink"] > div > div {display:none;}
+.stApp > div[data-testid="stSidebar"] > div[data-testid="stSidebarContent"] > div[data-testid="stSidebarNav"] > div > div > div > div[data-testid="stSidebarNavLink"] > div > div > div {display:none;}
+
+/* Hide any text that contains the specific words */
+.stApp > div[data-testid="stSidebar"] > div[data-testid="stSidebarContent"] > div:contains("streamlit app") {display:none;}
+.stApp > div[data-testid="stSidebar"] > div[data-testid="stSidebarContent"] > div:contains("climate events") {display:none;}
+.stApp > div[data-testid="stSidebar"] > div[data-testid="stSidebarContent"] > div:contains("event study") {display:none;}
+.stApp > div[data-testid="stSidebar"] > div[data-testid="stSidebarContent"] > div:contains("live markets") {display:none;}
+.stApp > div[data-testid="stSidebar"] > div[data-testid="stSidebarContent"] > div:contains("methodology") {display:none;}
+.stApp > div[data-testid="stSidebar"] > div[data-testid="stSidebarContent"] > div:contains("overview") {display:none;}
+.stApp > div[data-testid="stSidebar"] > div[data-testid="stSidebarContent"] > div:contains("regional comparison") {display:none;}
 </style>
 """,
     unsafe_allow_html=True,
