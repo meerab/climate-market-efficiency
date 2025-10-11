@@ -269,20 +269,16 @@ def show_overview():
             st.subheader("Asian Market Indices")
             asian_symbols = market_summary["asian_symbols"]
 
-            # Create horizontal scrollable container for st.metric cards
-            st.markdown(
-                """
-            <div style="overflow-x: auto; white-space: nowrap; padding: 10px 0;">
-                <div style="display: inline-flex; gap: 15px; padding: 10px;">
-            """,
-                unsafe_allow_html=True,
-            )
+            # Use fewer columns to give more space per card
+            num_cols = min(
+                len(asian_symbols), 4
+            )  # Show max 4 at once for better spacing
+            cols = st.columns(num_cols)
 
-            # Create columns for Asian markets with horizontal scrolling
-            cols = st.columns(len(asian_symbols))
-
+            # Display markets in batches with better spacing
             for i, symbol in enumerate(asian_symbols):
-                with cols[i]:
+                col_index = i % num_cols
+                with cols[col_index]:
                     if symbol in current_prices:
                         data = current_prices[symbol]
                         st.metric(
@@ -291,13 +287,9 @@ def show_overview():
                             delta=f"{data['change_percent']:.2f}%",
                         )
 
-            st.markdown(
-                """
-                </div>
-            </div>
-            """,
-                unsafe_allow_html=True,
-            )
+                # If we've filled all columns, create new row
+                if (i + 1) % num_cols == 0 and i < len(asian_symbols) - 1:
+                    cols = st.columns(num_cols)
 
     except Exception as e:
         st.error(f"Error loading market data: {e}")
@@ -995,20 +987,16 @@ def show_live_markets():
             st.subheader("Asian Market Indices")
             asian_symbols = market_summary["asian_symbols"]
 
-            # Create horizontal scrollable container for st.metric cards
-            st.markdown(
-                """
-            <div style="overflow-x: auto; white-space: nowrap; padding: 10px 0;">
-                <div style="display: inline-flex; gap: 15px; padding: 10px;">
-            """,
-                unsafe_allow_html=True,
-            )
+            # Use fewer columns to give more space per card
+            num_cols = min(
+                len(asian_symbols), 4
+            )  # Show max 4 at once for better spacing
+            cols = st.columns(num_cols)
 
-            # Create columns for Asian markets with horizontal scrolling
-            cols = st.columns(len(asian_symbols))
-
+            # Display markets in batches with better spacing
             for i, symbol in enumerate(asian_symbols):
-                with cols[i]:
+                col_index = i % num_cols
+                with cols[col_index]:
                     if symbol in current_prices:
                         data = current_prices[symbol]
                         st.metric(
@@ -1017,13 +1005,9 @@ def show_live_markets():
                             delta=f"{data['change_percent']:.2f}%",
                         )
 
-            st.markdown(
-                """
-                </div>
-            </div>
-            """,
-                unsafe_allow_html=True,
-            )
+                # If we've filled all columns, create new row
+                if (i + 1) % num_cols == 0 and i < len(asian_symbols) - 1:
+                    cols = st.columns(num_cols)
 
     except Exception as e:
         st.error(f"Error loading market data: {e}")
