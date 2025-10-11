@@ -24,12 +24,11 @@ def load_market_summary() -> Dict:
             return json.load(f)
     except FileNotFoundError:
         return {
-            "total_symbols": 16,
+            "total_symbols": 15,
             "us_symbols": ["XLE", "SPY", "QQQ"],
             "eu_symbols": ["EZU", "VGK"],
             "asian_symbols": [
                 "^N225",
-                "^TPX",
                 "000001.SS",
                 "399001.SZ",
                 "^KS11",
@@ -221,7 +220,6 @@ def load_regional_data() -> Dict:
             "period": "2000-2025",
             "markets": [
                 "^N225",
-                "^TPX",
                 "000001.SS",
                 "399001.SZ",
                 "^KS11",
