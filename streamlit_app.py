@@ -269,17 +269,50 @@ def show_overview():
             st.subheader("Asian Market Indices")
             asian_symbols = market_summary["asian_symbols"]
 
-            # Create columns for Asian markets (same as US and EU)
-            cols = st.columns(len(asian_symbols))
-            for i, symbol in enumerate(asian_symbols):
-                with cols[i]:
-                    if symbol in current_prices:
-                        data = current_prices[symbol]
-                        st.metric(
-                            label=f"{symbol}",
-                            value=f"${data['current_price']:.2f}",
-                            delta=f"{data['change_percent']:.2f}%",
-                        )
+            # Create horizontal scrollable container for Asian markets
+            st.markdown(
+                """
+                <div style="overflow-x: auto; white-space: nowrap; padding: 1rem 0; margin-bottom: 1rem;">
+                    <div style="display: inline-flex; gap: 1rem; min-width: max-content;">
+                """,
+                unsafe_allow_html=True,
+            )
+
+            # Display each Asian market in a card
+            for symbol in asian_symbols:
+                if symbol in current_prices:
+                    data = current_prices[symbol]
+                    change_color = (
+                        "#28a745" if data["change_percent"] >= 0 else "#dc3545"
+                    )
+                    change_icon = "📈" if data["change_percent"] >= 0 else "📉"
+
+                    st.markdown(
+                        f"""
+                        <div style="display: inline-block; min-width: 140px; text-align: center; 
+                                    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%); 
+                                    padding: 1.2rem; border-radius: 12px; 
+                                    margin-right: 1rem; border: 1px solid #e9ecef;
+                                    box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                            <div style="font-weight: bold; color: #2c3e50; margin-bottom: 0.5rem; font-size: 1rem;">{symbol}</div>
+                            <div style="font-size: 1.3rem; color: #1f77b4; margin-bottom: 0.25rem; font-weight: 600;">
+                                ${data['current_price']:.2f}
+                            </div>
+                            <div style="font-size: 0.9rem; color: {change_color}; font-weight: 500;">
+                                {change_icon} {data['change_percent']:+.2f}%
+                            </div>
+                        </div>
+                        """,
+                        unsafe_allow_html=True,
+                    )
+
+            st.markdown(
+                """
+                    </div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
 
     except Exception as e:
         st.error(f"Error loading market data: {e}")
@@ -977,17 +1010,50 @@ def show_live_markets():
             st.subheader("Asian Market Indices")
             asian_symbols = market_summary["asian_symbols"]
 
-            # Create columns for Asian markets (same as US and EU)
-            cols = st.columns(len(asian_symbols))
-            for i, symbol in enumerate(asian_symbols):
-                with cols[i]:
-                    if symbol in current_prices:
-                        data = current_prices[symbol]
-                        st.metric(
-                            label=f"{symbol}",
-                            value=f"${data['current_price']:.2f}",
-                            delta=f"{data['change_percent']:.2f}%",
-                        )
+            # Create horizontal scrollable container for Asian markets
+            st.markdown(
+                """
+                <div style="overflow-x: auto; white-space: nowrap; padding: 1rem 0; margin-bottom: 1rem;">
+                    <div style="display: inline-flex; gap: 1rem; min-width: max-content;">
+                """,
+                unsafe_allow_html=True,
+            )
+
+            # Display each Asian market in a card
+            for symbol in asian_symbols:
+                if symbol in current_prices:
+                    data = current_prices[symbol]
+                    change_color = (
+                        "#28a745" if data["change_percent"] >= 0 else "#dc3545"
+                    )
+                    change_icon = "📈" if data["change_percent"] >= 0 else "📉"
+
+                    st.markdown(
+                        f"""
+                        <div style="display: inline-block; min-width: 140px; text-align: center; 
+                                    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%); 
+                                    padding: 1.2rem; border-radius: 12px; 
+                                    margin-right: 1rem; border: 1px solid #e9ecef;
+                                    box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                            <div style="font-weight: bold; color: #2c3e50; margin-bottom: 0.5rem; font-size: 1rem;">{symbol}</div>
+                            <div style="font-size: 1.3rem; color: #1f77b4; margin-bottom: 0.25rem; font-weight: 600;">
+                                ${data['current_price']:.2f}
+                            </div>
+                            <div style="font-size: 0.9rem; color: {change_color}; font-weight: 500;">
+                                {change_icon} {data['change_percent']:+.2f}%
+                            </div>
+                        </div>
+                        """,
+                        unsafe_allow_html=True,
+                    )
+
+            st.markdown(
+                """
+                    </div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
 
     except Exception as e:
         st.error(f"Error loading market data: {e}")
