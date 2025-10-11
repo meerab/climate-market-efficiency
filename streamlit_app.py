@@ -269,14 +269,17 @@ def show_overview():
             st.subheader("Asian Market Indices")
             asian_symbols = market_summary["asian_symbols"]
 
-            # Use mobile-responsive display for Asian markets
-            from utils.mobile_display import create_mobile_market_display
-
-            asian_data = {}
-            for symbol in asian_symbols:
-                if symbol in current_prices:
-                    asian_data[symbol] = current_prices[symbol]
-            create_mobile_market_display(asian_data, "All Asian Markets")
+            # Create columns for Asian markets (same as US and EU)
+            cols = st.columns(len(asian_symbols))
+            for i, symbol in enumerate(asian_symbols):
+                with cols[i]:
+                    if symbol in current_prices:
+                        data = current_prices[symbol]
+                        st.metric(
+                            label=f"{symbol}",
+                            value=f"${data['current_price']:.2f}",
+                            delta=f"{data['change_percent']:.2f}%",
+                        )
 
     except Exception as e:
         st.error(f"Error loading market data: {e}")
@@ -974,14 +977,17 @@ def show_live_markets():
             st.subheader("Asian Market Indices")
             asian_symbols = market_summary["asian_symbols"]
 
-            # Use mobile-responsive display for Asian markets
-            from utils.mobile_display import create_mobile_market_display
-
-            asian_data = {}
-            for symbol in asian_symbols:
-                if symbol in current_prices:
-                    asian_data[symbol] = current_prices[symbol]
-            create_mobile_market_display(asian_data, "All Asian Markets")
+            # Create columns for Asian markets (same as US and EU)
+            cols = st.columns(len(asian_symbols))
+            for i, symbol in enumerate(asian_symbols):
+                with cols[i]:
+                    if symbol in current_prices:
+                        data = current_prices[symbol]
+                        st.metric(
+                            label=f"{symbol}",
+                            value=f"${data['current_price']:.2f}",
+                            delta=f"{data['change_percent']:.2f}%",
+                        )
 
     except Exception as e:
         st.error(f"Error loading market data: {e}")
