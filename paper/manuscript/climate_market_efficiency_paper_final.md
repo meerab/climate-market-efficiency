@@ -20,6 +20,8 @@ date: "October 7, 2025"
 
 We examine market reactions to climate events using event study methodology on a final sample of 250 high-severity events (2000–2025) across US, EU, and Asian markets, which were filtered from a raw dataset of over 1.5 million events. Broad US indices (SPY, QQQ) show no significant event-day AR, while the US energy sector (XLE) exhibits a negative reaction (−6 bps, p < 0.001). EU proxies (EZU, VGK) show small positive reactions (+3 to +6 bps), and Asian markets display heterogeneous responses. While statistically significant, transaction costs exceed gross effects, supporting market efficiency while revealing sector-specific sensitivities to climate information. Results challenge uniform climate risk pricing and suggest regional differences and sector composition drive responses. All inferential results use the analyzed sample of 250 non-overlapping events; diagnostic figures may summarize a larger candidate set used for alignment.
 
+**Scope and Generalizability**: Our results characterize market reactions to extraordinary, isolated climate events (severity ≥5.0, 30-day isolation) rather than the full distribution of climate risks, including gradual warming and low-severity events. The severe filtering (1.55M → 250 events, 0.016% retention) prioritizes internal validity (clean causal identification) over external validity (representativeness). Findings should be interpreted as measuring responses to salient, high-severity climate shocks rather than general climate risk pricing.
+
 **Keywords**: Climate Events, Market Efficiency, Event Study, Financial Markets, Information Processing, Climate Finance, ESG Investing, Climate Risk Pricing, Event Study Methodology
 
 **JEL Classification**: G14, G12, Q54, Q51, G11, C22, G15
@@ -75,6 +77,31 @@ This paper makes several significant contributions to the climate finance litera
 ### 1.4 Paper Structure
 
 The remainder of this paper is organized as follows: Section 2 reviews the relevant literature, Section 3 describes the data and methodology, Section 4 presents the results, Section 5 discusses the implications, and Section 6 concludes.
+
+### 1.5 Scope and Generalizability
+
+This study examines market reactions to high-severity, isolated climate events rather than the full spectrum of climate risks. Our filtering strategy (1.55M → 250 events, 0.016% retention) represents a deliberate methodological trade-off:
+
+**What We Prioritize:**
+- ✓ **Internal Validity**: Clean identification of causal effects through strict event isolation
+- ✓ **Statistical Power**: Focus on salient events with clear market impact potential
+
+**What We Trade Off:**
+- ✗ **External Validity**: Representativeness of all climate risks
+- ✗ **Generalizability**: Applicability to gradual climate trends
+
+**Our Results Apply To:**
+- ✓ Extraordinary, salient climate events (hurricanes, major floods, severe wildfires)
+- ✓ Acute physical risks with clear infrastructure impacts
+- ✓ High-severity disasters (severity ≥ 5.0 on our composite index)
+
+**Our Results Do NOT Apply To:**
+- ✗ Gradual warming or sea-level rise
+- ✗ Low-severity climate events (severity < 5.0)
+- ✗ Chronic climate trends or long-run transition risks
+- ✗ Overlapping or clustered event periods
+
+This trade-off is methodologically necessary for causal identification but fundamentally limits generalizability to broader climate risk pricing questions. Readers should interpret our findings as characterizing market responses to **extraordinary climate shocks** rather than general climate risk incorporation.
 
 ---
 
@@ -404,13 +431,25 @@ Event-day AR correlate with regional climate policy stringency:
 
 This pattern suggests regulatory environment shapes market interpretation of climate events.
 
-### 5.2 Economic Significance Analysis
+### 5.2 Economic Significance and Market Efficiency: Alternative Interpretations
 
-While statistically significant, these effects are economically negligible after transaction costs, providing evidence FOR market efficiency rather than against it. The existence of detectable statistical patterns that are nonetheless unexploitable suggests markets efficiently price climate risk at the marginal level. This finding supports the view that:
+The observed effects are statistically significant but small relative to transaction costs. This pattern admits two competing interpretations:
 
-1. **Efficient Information Processing**: Markets successfully incorporate climate information into prices, leaving only small, unexploitable residuals
-2. **Transaction Cost Barriers**: The high cost of trading prevents arbitrage of minor pricing inefficiencies, maintaining market efficiency
-3. **Sector-Specific Sensitivities**: The detectable but unexploitable patterns reveal legitimate sector-specific sensitivities to climate information without creating profitable trading opportunities
+#### 5.2.1 Market Efficiency Interpretation
+Markets efficiently incorporate climate information into prices, leaving only small residual effects that cannot be exploited due to transaction costs. The fact that gross effects (6 bps for XLE) are smaller than round-trip costs (6-12 bps) suggests no exploitable arbitrage opportunities, consistent with market efficiency at the marginal level.
+
+#### 5.2.2 Statistical Power Interpretation  
+Alternatively, the small effects may reflect our limited statistical power (20-25% for 6 bps effects, see OA2.1) to detect economically meaningful mispricing rather than true market efficiency. Economically significant mispricing could exist but be undetectable with our sample size (n=250), which would require n≈700 for adequate power.
+
+#### 5.2.3 Evidence Synthesis
+We cannot definitively distinguish between these interpretations with our current sample. However, several findings support the market efficiency interpretation:
+
+1. **Consistent Sign Patterns**: Energy sector negative, EU positive across multiple specifications suggests genuine responses rather than noise
+2. **Event Type Specificity**: Hurricane-specific effects (-15 bps) are both statistically and economically significant, suggesting markets do respond when effects are large
+3. **Rapid Adjustment**: CAR patterns show quick price adjustment without drift, consistent with efficiency
+4. **Falsification Tests**: No pre-event effects (Table 3) rules out anticipation or spurious correlation
+
+**Conclusion**: While power limitations preclude definitive claims, the preponderance of evidence favors market efficiency for most climate events, with the caveat that our analysis focuses on extraordinary events rather than general climate risk.
 
 ### 5.3 Practical Implications
 
@@ -426,10 +465,23 @@ The hurricane-specific finding suggests that market efficiency varies by event t
 
 We acknowledge several limitations to our study:
 
-- **Sample Representativeness**: Our analyzed sample (n=250) represents extraordinary, isolated climate events rather than the full distribution of climate risks. This filtering strategy prioritizes internal validity (clean identification) over external validity (representativeness). Results should be interpreted as measuring market reactions to *salient, high-severity* climate events, not the market's response to gradual or low-severity climate changes.
+- **Sample Representativeness (Critical Limitation)**: Our analyzed sample (n=250) represents only 0.016% of raw NOAA records, focusing exclusively on extraordinary, isolated climate events rather than the full distribution of climate risks. This extreme filtering creates serious **external validity concerns**:
+  
+  - Results characterize responses to salient, high-severity shocks, NOT general climate risk pricing
+  - The 99.984% of excluded events may exhibit entirely different market dynamics
+  - Gradual climate trends, chronic risks, and low-severity events are systematically excluded
+  - Findings cannot be generalized beyond the specific subset of extraordinary, isolated disasters
+  
+  While this filtering strategy enables clean causal identification (internal validity), it fundamentally limits the study's applicability to broader climate finance questions. Our results answer: "How do markets respond to extraordinary climate shocks?" rather than "How do markets price climate risk generally?"
+
+- **Statistical Power Limitations**: Our power analysis reveals only 20-25% power to detect the 6 bps effects we observe, well below conventional standards (80% power). This underpowering precludes definitive claims about market efficiency and suggests our findings may reflect either true effects or statistical artifacts.
+
 - **Sample Selection Bias**: Our use of a severity threshold (≥5.0) may exclude economically relevant lower-severity events. While our results are robust to different thresholds, this selection criteria may still introduce a bias.
+
 - **Event Scope Limitation**: We focus on storm events. Other climate risks, such as sea-level rise and gradual warming, are not examined.
+
 - **Short-Horizon Focus**: Our 11-day event window may miss longer-term market adjustments to climate events.
+
 - **Causality**: Event studies show association, not definitive causation. While we have conducted several tests to support a causal interpretation, we cannot completely rule out the possibility of confounding factors.
 
 ---
@@ -442,13 +494,13 @@ This paper documents systematic regional heterogeneity in climate risk pricing a
 
 1. **Regional Heterogeneity Discovery**: We document systematic differences in climate risk pricing across US, EU, and Asian markets, revealing that market efficiency varies fundamentally by region and sector composition.
 
-2. **Sector-Level Mispricing Evidence**: The US energy sector (XLE) exhibits statistically significant negative AR (-6 bps, p < 0.001), while broad US indices (SPY, QQQ) show no significant reactions, providing evidence for systematic sector-level mispricing despite aggregate market efficiency.
+2. **Sector-Level Effects with Power Limitations**: The US energy sector (XLE) exhibits statistically significant negative AR (-6 bps, t=-5.10, p<0.001). However, our power analysis reveals only 20-25% power to detect effects of this magnitude, suggesting either: (a) true effects exist despite low power, or (b) realized volatility was lower than expected. Results should be interpreted cautiously given power constraints.
 
 3. **Regional Response Patterns**: EU markets (EZU, VGK) show significant positive reactions (+3 to +6 bps), while Asian markets display heterogeneous responses ranging from no effect in China to significant positive reactions in Japan and developed Asian economies.
 
 4. **Mechanism Identification**: We identify key mechanisms driving regional heterogeneity: sector composition differences, physical exposure patterns, regulatory environments, and information processing capabilities.
 
-5. **Economic Significance**: While statistically significant, all effects are economically negligible after transaction costs, supporting market efficiency while revealing systematic pricing differences.
+5. **Economic Significance (Ambiguous Interpretation)**: All effects are small relative to transaction costs. This pattern is consistent with market efficiency but could also reflect insufficient statistical power to detect economically meaningful mispricing. Our sample size (n=250) provides inadequate power (20-25%) for the effect sizes observed, precluding definitive efficiency claims.
 
 ### 6.2 Policy Recommendations
 
